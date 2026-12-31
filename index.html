@@ -37,16 +37,6 @@
       <a href="#filingCard">申报清单</a>
       <a href="#policyCard">政策依据</a>
     </nav>
-    <nav class="topnav" id="regTopnav" aria-label="注册执照页内导航" hidden>
-      <a href="#reg-type">选主体</a>
-      <a href="#reg-steps">6 步流程</a>
-      <a href="#reg-policy">政策依据</a>
-    </nav>
-    <nav class="topnav" id="taxRegTopnav" aria-label="税务登记页内导航" hidden>
-      <a href="#tr-steps" data-tr-target="steps">5 步流程</a>
-      <a href="#tr-special" data-tr-target="special">特殊情况</a>
-      <a href="#tr-policy" data-tr-target="policy">政策依据</a>
-    </nav>
     <div class="top-meta"><span class="local-dot" aria-hidden="true"></span>数据仅保存在本机</div>
   </div>
 </header>
@@ -73,7 +63,7 @@
   </div>
   <div class="home-wrap">
     <div class="home-grid" id="homeGrid"></div>
-    <p class="home-foot">注册执照、税务登记与税务计算可直接使用；03–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
+    <p class="home-foot">注册执照、税务登记、税务申报与税务计算可直接使用；04–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
   </div>
 </section>
 
@@ -510,8 +500,8 @@
           <div>
             <h4>增值税：起征点与 1% 优惠</h4>
             <ul>
-              <li><strong>小规模纳税人：</strong>年应征增值税销售额不超过 500 万元。按季申报时，季度不含税销售额<strong>没到 30 万元</strong>免征增值税；<strong>到了 30 万元，整个季度全额计税</strong>，不是只对超出部分交。按月申报的起征点是 10 万元。依据：《中华人民共和国增值税法》（2026-01-01 施行）、<a href="https://szs.mof.gov.cn/zhengcefabu/202602/t20260204_3989587.htm" target="_blank" rel="noopener">财政部 税务总局公告 2026 年第 10 号</a>，执行至 2027-12-31。</li>
-              <li><strong>1% 征收率：</strong>2026-01-01 至 2027-12-31，除销售/出租不动产和转让土地使用权外，小规模纳税人 3% 的业务减按 1% 征收。本工具假设专票也按 1% 开具。另见<a href="https://szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899149.htm" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 19 号</a>。</li>
+              <li><strong>小规模纳税人：</strong>年应征增值税销售额不超过 500 万元。按季申报时，季度不含税销售额<strong>没到 30 万元</strong>免征增值税；<strong>到了 30 万元，整个季度全额计税</strong>，不是只对超出部分交。按月申报的起征点是 10 万元。依据：《中华人民共和国增值税法》（2026-01-01 施行）、<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html" target="_blank" rel="noopener">财政部 税务总局公告 2026 年第 10 号</a>，执行至 2027-12-31。</li>
+              <li><strong>1% 征收率：</strong>2026-01-01 至 2027-12-31，除销售/出租不动产和转让土地使用权外，小规模纳税人 3% 的业务减按 1% 征收。本工具假设专票也按 1% 开具。另见<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210457/content.html" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 19 号</a>。</li>
               <li><strong>专票不免税：</strong>没到起征点时，开专票的那部分也要按 1% 交增值税。</li>
               <li><strong>附加税费：</strong>城建税 7% / 5% / 1%，教育费附加 3%，地方教育附加 2%，基数是实际缴纳的增值税。小规模纳税人、小型微利企业、个体户可享“六税两费”减半（至 2027-12-31）；销售额不超过起征点的，免征教育费附加、地方教育附加（<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203698/content.html" target="_blank" rel="noopener">财税〔2016〕12 号</a>）。</li>
             </ul>
@@ -519,8 +509,8 @@
           <div>
             <h4>所得税：公司 5% 与个体户减半</h4>
             <ul>
-              <li><strong>公司（企业所得税）：</strong>符合小型微利条件——年应纳税所得额 ≤ 300 万元、员工 ≤ 300 人、资产总额 ≤ 5000 万元、非限制和禁止行业——减按 25% 计入应纳税所得额、按 20% 税率缴纳，实际税负 5%。超过 300 万元就不再符合，全额按 25%。依据：<a href="https://szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899155.htm" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 12 号</a>，执行至 2027-12-31。</li>
-              <li><strong>个体户（经营所得个税）：</strong>按 5%–35% 五级累进；年应纳税所得额不超过 200 万元的部分减半征收，查账、核定、定额都适用。依据：<a href="https://szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899155.htm" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 12 号</a>、国家税务总局公告 2023 年第 12 号。</li>
+              <li><strong>公司（企业所得税）：</strong>符合小型微利条件——年应纳税所得额 ≤ 300 万元、员工 ≤ 300 人、资产总额 ≤ 5000 万元、非限制和禁止行业——减按 25% 计入应纳税所得额、按 20% 税率缴纳，实际税负 5%。超过 300 万元就不再符合，全额按 25%。依据：<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 12 号</a>，执行至 2027-12-31。</li>
+              <li><strong>个体户（经营所得个税）：</strong>按 5%–35% 五级累进；年应纳税所得额不超过 200 万元的部分减半征收，查账、核定、定额都适用。依据：<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 12 号</a>、国家税务总局公告 2023 年第 12 号。</li>
               <li id="policyHalvingNote"></li>
               <li><strong>扣除限额：</strong>业务招待费按发生额 60% 扣，且不超过当年收入 5‰；广告推广费不超过收入 15% 的部分可扣，超出部分结转以后年度。</li>
               <li><strong>查账征收：</strong>收入 − 成本 − 费用 − 税金 − 以前年度亏损。老板没有其他综合所得时，可再扣 6 万元/年、个人社保公积金和专项附加扣除。</li>
@@ -547,12 +537,7 @@
     <p class="print-only-brand">轻税算 · 注册执照办理指南</p>
     <p class="eyebrow">经营主体准入 · 跟着步骤办执照</p>
     <h1>跟着 6 步，把执照办下来。</h1>
-    <p class="hero-lead">先花半分钟选好主体（有限公司 / 个体工商户），再照着 6 步做：每步要准备什么、在哪里点、注意什么，都写成了能直接照做的话。</p>
-    <div class="reg-hero-actions no-print">
-      <a href="#reg-steps" class="btn-solid-sm reg-jump-btn" data-jump-target="reg-steps">开始看步骤</a>
-      <button type="button" class="btn-outline" id="regPrintBtnHero">打印当前主体指南</button>
-      <button type="button" class="btn-outline" id="regGoCalcBtn">去 08 测算税费</button>
-    </div>
+    <p class="hero-lead">先花半分钟选好主体（有限公司 / 个体工商户），再照着 6 步做：每步要准备什么、在哪里点、注意什么，都写成了能直接照做的话，并配了真实界面截图——红框就是要点的地方。</p>
   </div>
 
   <div class="reg-layout">
@@ -588,7 +573,7 @@
           <div>
             <p class="eyebrow">02 · 6 步实操流程</p>
             <h3>照着做，就能把执照办下来</h3>
-            <p class="card-sub">点击每一步展开：要做什么、要哪些材料、具体怎么点。当前主体不同，内容和材料清单会自动切换。</p>
+            <p class="card-sub">点击每一步展开：要做什么、要哪些材料、具体怎么点，每一步都配了真实界面截图（红框是要点）。当前主体不同，截图和材料清单会自动切换；点图可放大、缩小。</p>
           </div>
           <div class="reg-step-tools no-print">
             <button type="button" class="btn-text" id="regExpandAll">全部展开</button>
@@ -596,6 +581,7 @@
           </div>
         </div>
         <div class="steps-list" id="regSteps"></div>
+        <p class="tr-shot-src">截图为政务系统真实界面，取自全国经营主体登记注册服务网官方操作指引、甘肃省市场监管局登记注册服务平台操作指南（个体户示例）、河南省企业登记全程电子化服务平台操作指南（公司示例）、电子营业执照服务专区公开指引；姓名、证件号、手机号已打码，名称、金额仅作演示。各省界面与菜单名略有差异，认准同名入口即可；其中「签名弹窗」一张为按原页面重绘的界面示意（原截图分辨率过低），已标注“界面示意”；点图可放大、缩小。</p>
       </section>
 
       <!-- 03 政策依据（仅作引用） -->
@@ -618,14 +604,33 @@
 <header class="tr-hero">
     <p class="eyebrow">经营主体开办 · 说的是“税务报到”</p>
     <h1>领了营业执照，税务上先做这一件事。</h1>
-    <p class="tr-lead">不用再办税务登记证。领照后 30 天内，在电子税务局做一次<b>“信息确认”</b>，按需把发票等事项勾选好，以后按期报税就行。</p>
-    <ul class="tr-facts"><li>官方不收费</li><li>信息确认即时办结</li><li>建议领照 30 天内办</li></ul>
+    <p class="tr-lead">不用再办税务登记证。领照后 30 日内（法定），在电子税务局做一次<b>“信息确认”</b>，按需把发票等事项勾选好，以后按期报税就行。</p>
+    <ul class="tr-facts"><li>官方不收费</li><li>信息确认即时办结</li><li>领照后 30 日内办理（法定）</li></ul>
   </header>
+
+  <div class="tr-wrap">
+
+  <!-- 主体切换：放在最上面并吸顶，先选主体再看内容 -->
+  <div class="tr-switch-row" id="tr-start">
+    <div class="tr-switch-inner">
+      <p class="tr-switch-label">先选你的主体，下面只显示对应的办理流程</p>
+      <div class="segment tr-subject-seg" id="trSubjectSeg" role="group" aria-label="选择主体查看对应办理流程">
+        <button type="button" class="seg-btn active" data-tr-board="individual" aria-pressed="true">
+          <span class="tr-seg-t">个体工商户</span>
+          <span class="tr-seg-d">经营者本人办 · 不交企业所得税</span>
+        </button>
+        <button type="button" class="seg-btn" data-tr-board="company" aria-pressed="false">
+          <span class="tr-seg-t">有限公司</span>
+          <span class="tr-seg-d">法代 / 财务负责人办 · 交企业所得税</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- 区别（折叠，简要说明） -->
   <section class="card tr-fold">
     <details id="trDiffFold">
-      <summary><span><strong>个体户和公司，税务登记有什么不同？</strong><small>不是重点，三句话看懂；具体步骤看下面切换后的板块</small></span><span class="tr-fold-hint">展开</span></summary>
+      <summary><span><strong>个体户和公司，税务登记有什么不同？</strong><small>不是重点，三句话看懂；具体步骤看上面选的主体</small></span><span class="tr-fold-hint">展开</span></summary>
       <div class="tr-fold-inner">
         <ul>
           <li><b>个体工商户：</b>办《个体工商户信息确认》，<b>经营者本人</b>办；不交企业所得税，业主交<b>经营所得个税</b>；没有股东、注册资本；常见可申请定额核定。</li>
@@ -635,15 +640,6 @@
       </div>
     </details>
   </section>
-
-  <!-- 切换 -->
-  <div class="tr-switch-row" id="tr-start">
-    <div class="segment" id="trSubjectSeg" role="group" aria-label="选择主体查看对应办理流程">
-      <button type="button" class="seg-btn active" data-tr-board="individual">个体工商户 <small>默认</small></button>
-      <button type="button" class="seg-btn" data-tr-board="company">有限公司</button>
-    </div>
-    <span class="tr-switch-hint">两个板块内容独立，点上面切换查看。</span>
-  </div>
 
   <!-- ============ 个体工商户板块 ============ -->
   <div class="tr-panel" id="tr-board-individual">
@@ -675,14 +671,14 @@
           <p>1. 手机装 <b>“电子税务局”APP</b>（应用商店搜“电子税务局”，认准国家税务总局）。</p>
           <p>2. 打开本省电子税务局官网（只认 <b>.gov.cn</b>）→【登录】→【自然人业务】→【用户注册】→ 按页面填信息、设密码 + 手机号 → 用 APP 扫码<b>刷脸</b> → 完成。</p>
           <div class="tr-shots">
-            <figure class="tr-shot"><img src="assets/tax-reg/reg-step1.jpg" decoding="async" alt="电子税务局账户注册第 1 步：选择注册方式，点“自然人在线注册”"><figcaption><b>① 选择注册方式：</b>点「自然人在线注册」，勾选两个协议 →【下一步】</figcaption></figure>
-            <figure class="tr-shot"><img src="assets/tax-reg/reg-step2.jpg" decoding="async" alt="账户注册第 2 步：填写姓名、证件类型、证件号码、性别、国籍"><figcaption><b>② 基本信息：</b>填姓名、证件类型、证件号、性别 →【下一步】；后面按提示设密码、用 APP 扫码刷脸</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step1.jpg" data-hd="assets/hd/tax-reg/reg-step1.webp" decoding="async" alt="电子税务局账户注册第 1 步：选择注册方式，点“自然人在线注册”"><figcaption><b>① 选择注册方式：</b>点「自然人在线注册」，勾选两个协议 →【下一步】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step2.jpg" data-hd="assets/hd/tax-reg/reg-step2.webp" decoding="async" alt="账户注册第 2 步：填写姓名、证件类型、证件号码、性别、国籍"><figcaption><b>② 基本信息：</b>填姓名、证件类型、证件号、性别 →【下一步】；后面按提示设密码、用 APP 扫码刷脸</figcaption></figure>
           </div>
           <p>3. 登录：<b>收到短信 →「企业业务」</b>（统一社会信用代码 + 经营者证件号/手机号 + <b>个人用户密码</b> + 验证码）；<b>没收到 →「自然人业务」</b>（身份证号/手机号 + 密码）。</p>
           <div class="tr-shots one narrow">
-            <figure class="tr-shot"><img src="assets/tax-reg/login-enterprise.jpg" decoding="async" alt="电子税务局登录页“企业业务”登录框：统一社会信用代码、证件号或手机号、个人用户密码"><figcaption><b>登录页：</b>收到短信点上方「企业业务」（图示）；没收到点「自然人业务」（第一次办先点左下「用户注册」）；忘记密码点【忘记密码】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/login-enterprise.jpg" data-hd="assets/hd/tax-reg/login-enterprise.webp" decoding="async" alt="电子税务局登录页“企业业务”登录框：统一社会信用代码、证件号或手机号、个人用户密码"><figcaption><b>登录页：</b>收到短信点上方「企业业务」（图示）；没收到点「自然人业务」（第一次办先点左下「用户注册」）；忘记密码点【忘记密码】</figcaption></figure>
           </div>
-          <div class="tr-tip"><b>密码：</b>企业业务的“个人用户密码”就是自然人账号密码；初始密码常见是经营者证件号后六位（以页面为准）；登不上就点【忘记密码】。</div>
+          <div class="tr-tip"><b>密码：</b>企业业务的“个人用户密码”就是你注册时自己设的账号密码，不是系统发的初始密码；忘记密码点登录页【忘记密码】重置。</div>
         </div>
       </details>
 
@@ -691,24 +687,24 @@
         <div class="tr-step-body">
           <p><b>A. 收到短信（智能开业）</b>：企业业务登录 → 弹《新办智能开业》通知 → 点【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认 → 完成 → 点【下一步】去套餐。<span style="color:var(--muted)">没弹窗：首页【待办】/【我的提醒】找，或搜“开业告知书”。</span></p>
           <div class="tr-shots one">
-            <figure class="tr-shot"><img src="assets/tax-reg/notice-smart.jpg" decoding="async" alt="登录后弹出的服务提醒“关于电子税务局新办智能开业的通知”，右下角红框标出“开业告知书”按钮"><figcaption><b>登录后弹这个窗：</b>点红框【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认；没弹窗去首页【待办】或搜“开业告知书”</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/notice-smart.jpg" data-hd="assets/hd/tax-reg/notice-smart.webp" decoding="async" alt="登录后弹出的服务提醒“关于电子税务局新办智能开业的通知”，右下角红框标出“开业告知书”按钮"><figcaption><b>登录后弹这个窗：</b>点红框【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认；没弹窗去首页【待办】或搜“开业告知书”</figcaption></figure>
           </div>
           <p><b>B. 没收到短信（自办开业）</b>：自然人业务登录 → <span class="tr-path">我要办税 › 综合信息报告 › 身份信息报告 › 新办纳税人开业</span> → 点你的个体户 → 补全带 * 项 →【确定】→ 看到“已完成”→【下一步】。</p>
           <div class="tr-shots">
-            <figure class="tr-shot"><img src="assets/tax-reg/menu-path.jpg" decoding="async" alt="我要办税菜单：综合信息报告 → 身份信息报告 → 新办纳税人开业（红框）"><figcaption><b>入口：</b>我要办税 → 综合信息报告 → 身份信息报告 →【新办纳税人开业】</figcaption></figure>
-            <figure class="tr-shot"><img src="assets/tax-reg/choose-ind.jpg" decoding="async" alt="新办纳税人开业“请选择纳税人”列表，统一社会信用代码一栏有红框"><figcaption><b>选择纳税人：</b>点你的个体户那一行（统一社会信用代码）；列表里没有就点【新办开业】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/menu-path.jpg" data-hd="assets/hd/tax-reg/menu-path.webp" decoding="async" alt="我要办税菜单：综合信息报告 → 身份信息报告 → 新办纳税人开业（红框）"><figcaption><b>入口：</b>我要办税 → 综合信息报告 → 身份信息报告 →【新办纳税人开业】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/choose-ind.jpg" data-hd="assets/hd/tax-reg/choose-ind.webp" decoding="async" alt="新办纳税人开业“请选择纳税人”列表，统一社会信用代码一栏有红框"><figcaption><b>选择纳税人：</b>点你的个体户那一行（统一社会信用代码）；列表里没有就点【新办开业】</figcaption></figure>
           </div>
           <table class="tr-mini">
-            <tr><th>组成形式</th><td>选“个人经营”或“家庭经营”（家庭经营要填参加经营的家人）</td></tr>
+            <tr><th>组成形式</th><td>选 <b>“个人经营”</b>（经营者本人登记即可）</td></tr>
             <tr><th>街道乡镇</th><td>先把上方“行政区划”选到<b>区县</b>，街道才能选</td></tr>
             <tr><th>国标行业</th><td>按主营/主要收入来源选（看执照经营范围第一项）</td></tr>
           </table>
           <p><b>不用找</b>股东、注册资本这两项（个体户没有）。</p>
           <div class="tr-shots one">
-            <figure class="tr-shot"><img src="assets/tax-reg/form-ind.jpg" decoding="async" alt="个体工商户信息确认表单：纳税人基本信息、地址及联系信息、家庭经营信息"><figcaption><b>《个体工商户信息确认》：</b>带 * 必填；核对业主姓名、组成形式、经营地址（“街道乡镇”空着要先选行政区划到区县）</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/form-ind.jpg" data-hd="assets/hd/tax-reg/form-ind.webp" decoding="async" alt="个体工商户信息确认表单：纳税人基本信息、地址及联系信息"><figcaption><b>《个体工商户信息确认》：</b>带 * 必填；核对业主姓名、组成形式、经营地址（“街道乡镇”空着要先选行政区划到区县）</figcaption></figure>
           </div>
           <div class="tr-shots one narrow">
-            <figure class="tr-shot"><img src="assets/tax-reg/done-ind.jpg" decoding="async" alt="信息确认完成页面：绿勾“已完成”，点击“下一步”继续办理推荐的新办纳税人开业其它业务"><figcaption><b>看到「已完成」</b> → 点【下一步】去套餐</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/done-ind.jpg" data-hd="assets/hd/tax-reg/done-ind.webp" decoding="async" alt="信息确认完成页面：绿勾“已完成”，点击“下一步”继续办理推荐的新办纳税人开业其它业务"><figcaption><b>看到「已完成」</b> → 点【下一步】去套餐</figcaption></figure>
           </div>
         </div>
       </details>
@@ -716,12 +712,12 @@
       <details class="tr-step" open>
         <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>勾“新办纳税人套餐”</strong><small>按需勾选，没办以后也能单独补</small></span><span class="tr-step-tags"><span class="tr-tag">约 15–30 分钟</span><span class="tr-tag">可后补</span></span></summary>
         <div class="tr-step-body">
-          <div class="tr-tip"><b>套餐不是一次性的：</b>关掉页面也没事，每项都能单独办（顶部搜索功能名）。没有“会计制度”项是正常的。</div>
+          <div class="tr-tip"><b>套餐不是一次性的：</b>关掉页面也没事，每项都能单独办（顶部搜索功能名）。套餐项因主体、省份不同会有差异（比如有的没有“会计制度”，有的没有“定额核定”），没看到某项是正常的，以页面为准。</div>
           <p style="margin-top:8px"><b>发票用票需求申请（要开票就勾）</b>：提交后系统一般带出“数电票”，确认提交；看额度到 <span class="tr-path">我要办税 › 发票使用 › 蓝字发票开具</span> 看“可用发票额度”，没有就回来提交，不够用【发票额度调整申请】。数电票分专票/普票，小规模可自开专票但专票不免税。</p>
           <div class="tr-shots one">
-            <figure class="tr-shot"><img src="assets/tax-reg/invoice-type.jpg" decoding="async" alt="新办纳税人套餐流程中的“发票票种核定信息”页面：选择发票种类、单张最高开票限额、数量"><figcaption><b>发票用票需求申请 / 票种核定：</b>选发票种类（数电票专票 / 普票）、单张开票限额、数量 →【确认】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/invoice-type.jpg" data-hd="assets/hd/tax-reg/invoice-type.webp" decoding="async" alt="新办纳税人套餐流程中的“发票票种核定信息”页面：选择发票种类、单张最高开票限额、数量"><figcaption><b>发票用票需求申请 / 票种核定：</b>选发票种类（数电票专票 / 普票）、单张开票限额、数量 →【确认】</figcaption></figure>
           </div>
-          <p><b>定额核定（想按定额缴税才勾）</b>：核定后仍要按期申报，实际收入超定额要据实报。</p>
+          <p><b>定额核定（想按定额缴税才勾，部分省份 / 个体户才有）</b>：核定后仍要按期申报，实际收入超定额要据实报。</p>
           <p><b>一般纳税人（按需）</b>：要开 13%/9%/6% 专票或抵扣进项才勾；<b>登记后一般不能转回小规模</b>。</p>
           <p style="margin-bottom:0"><b>税务文书电子送达（有就勾）</b>：勾选同意，通知在电子税务局收。</p>
         </div>
@@ -733,7 +729,7 @@
           <p>查：<span class="tr-path">我要查询 › 一户式查询 › 纳税人信息查询 › 税费种认定信息</span>。</p>
           <ul>
             <li><b>增值税及附加</b>：小规模通常按季申报（电子税务局）。</li>
-            <li><b>经营所得个税</b>：按季预缴，次年 3 月 31 日前汇算；年应纳税所得额 200 万元以内部分减半；在<b>自然人电子税务局（网页/个税 APP）</b>报。有员工再加“工资个税按月”。<b>不交企业所得税。</b></li>
+            <li><b>经营所得个税</b>：按季预缴，次年 3 月 31 日前汇算；年应纳税所得额（收入 − 成本 − 费用等）200 万元以内部分减半（至 2027-12-31）；在<b>自然人电子税务局（网页/个税 APP）</b>报。有员工再加“工资个税按月”。<b>不交企业所得税。</b></li>
             <li>记日历：按季 → 1/4/7/10 月 15 日前；按月 → 每月 15 日前（以【我的待办】为准）。</li>
           </ul>
         </div>
@@ -745,7 +741,7 @@
           <ul>
             <li><b>15 日内</b>：设置账簿；财务会计制度 / 核算软件备案（页面有就做）。</li>
             <li><b>按期申报</b>：没收入也要零申报；逾期影响纳税信用，长期可能变“非正常户”。</li>
-            <li><b>有员工</b>：做工资个税代扣代缴（最省事交会计；自己办看下方折叠）。</li>
+            <li><b>有员工</b>：做工资个税代扣代缴（最省事交会计；自己办看下方折叠【有员工：工资个税扣缴怎么弄】）。</li>
             <li>地址、经营者信息变了及时变更；官方全程不收费、账号本人使用、截图遮住身份证号/手机号/税号。</li>
             <li><b>留 3 张图</b>：信息确认“已完成”、税费种认定（申报日历）、发票额度页。</li>
           </ul>
@@ -758,7 +754,7 @@
       <div class="tr-card-head"><div><p class="tr-eyebrow2">个体户常见问题</p><h2>4 个最常问的</h2></div></div>
       <div class="tr-faq-grid">
         <div class="tr-faq"><strong>没收入也要办、也要报吗？</strong><p>要办信息确认；之后没收入也要零申报（进申报表填 0 提交）。</p></div>
-        <div class="tr-faq"><strong>个体户要交企业所得税吗？</strong><p>不交。业主按“经营所得”交个税，年应纳税所得额 200 万元以内部分减半（至 2027-12-31）。</p></div>
+        <div class="tr-faq"><strong>个体户要交企业所得税吗？</strong><p>不交。业主按“经营所得”交个税；年应纳税所得额（收入 − 成本 − 费用等）200 万元以内部分减半（至 2027-12-31）。</p></div>
         <div class="tr-faq"><strong>定额后是不是不用管了？</strong><p>仍要按期申报；实际收入超过定额要据实申报。</p></div>
         <div class="tr-faq"><strong>经营所得在哪报？</strong><p>自然人电子税务局（网页 / 个税 APP）；增值税在电子税务局。</p></div>
       </div>
@@ -795,12 +791,12 @@
           <p>1. 手机装 <b>“电子税务局”APP</b>（认准国家税务总局）。</p>
           <p>2. <b>法定代表人和财务负责人各自</b>打开本省电子税务局官网（只认 <b>.gov.cn</b>）→【登录】→【自然人业务】→【用户注册】→ 填信息、设密码 + 手机号 → APP 扫码<b>刷脸</b> → 完成。</p>
           <div class="tr-shots">
-            <figure class="tr-shot"><img src="assets/tax-reg/reg-step1.jpg" decoding="async" alt="电子税务局账户注册第 1 步：选择注册方式，点“自然人在线注册”"><figcaption><b>① 选择注册方式：</b>点「自然人在线注册」，勾选两个协议 →【下一步】</figcaption></figure>
-            <figure class="tr-shot"><img src="assets/tax-reg/reg-step2.jpg" decoding="async" alt="账户注册第 2 步：填写姓名、证件类型、证件号码、性别、国籍"><figcaption><b>② 基本信息：</b>填姓名、证件类型、证件号、性别 →【下一步】；后面按提示设密码、用 APP 扫码刷脸</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step1.jpg" data-hd="assets/hd/tax-reg/reg-step1.webp" decoding="async" alt="电子税务局账户注册第 1 步：选择注册方式，点“自然人在线注册”"><figcaption><b>① 选择注册方式：</b>点「自然人在线注册」，勾选两个协议 →【下一步】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step2.jpg" data-hd="assets/hd/tax-reg/reg-step2.webp" decoding="async" alt="账户注册第 2 步：填写姓名、证件类型、证件号码、性别、国籍"><figcaption><b>② 基本信息：</b>填姓名、证件类型、证件号、性别 →【下一步】；后面按提示设密码、用 APP 扫码刷脸</figcaption></figure>
           </div>
-          <p>3. 登录：<b>收到短信 →「企业业务」</b>（统一社会信用代码 + 法人证件号/手机号 + <b>个人用户密码</b> + 验证码）；<b>没收到 →「自然人业务」</b>。初始密码/忘记密码同个体户：常见证件号后六位（以页面为准），登不上点【忘记密码】。</p>
+          <p>3. 登录：<b>收到短信 →「企业业务」</b>（统一社会信用代码 + 法人证件号/手机号 + <b>个人用户密码</b> + 验证码）；<b>没收到 →「自然人业务」</b>。这里的“个人用户密码”就是各自注册时自己设的密码，不是系统发的初始密码；忘记密码点登录页【忘记密码】重置。</p>
           <div class="tr-shots one narrow">
-            <figure class="tr-shot"><img src="assets/tax-reg/login-enterprise.jpg" decoding="async" alt="电子税务局登录页“企业业务”登录框：统一社会信用代码、证件号或手机号、个人用户密码"><figcaption><b>登录页：</b>收到短信点上方「企业业务」（图示）；没收到点「自然人业务」（第一次办先点左下「用户注册」）；忘记密码点【忘记密码】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/login-enterprise.jpg" data-hd="assets/hd/tax-reg/login-enterprise.webp" decoding="async" alt="电子税务局登录页“企业业务”登录框：统一社会信用代码、证件号或手机号、个人用户密码"><figcaption><b>登录页：</b>收到短信点上方「企业业务」（图示）；没收到点「自然人业务」（第一次办先点左下「用户注册」）；忘记密码点【忘记密码】</figcaption></figure>
           </div>
         </div>
       </details>
@@ -810,12 +806,12 @@
         <div class="tr-step-body">
           <p><b>A. 收到短信（智能开业）</b>：企业业务登录 →【开业告知书】→ 核对基础信息/联系人/投资方（“街道乡镇”空着就选上）→ 确认 →【下一步】。<span style="color:var(--muted)">没弹窗：首页【待办】/【我的提醒】找，或搜“开业告知书”。</span></p>
           <div class="tr-shots one">
-            <figure class="tr-shot"><img src="assets/tax-reg/notice-smart.jpg" decoding="async" alt="登录后弹出的服务提醒“关于电子税务局新办智能开业的通知”，右下角红框标出“开业告知书”按钮"><figcaption><b>登录后弹这个窗：</b>点红框【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认；没弹窗去首页【待办】或搜“开业告知书”</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/notice-smart.jpg" data-hd="assets/hd/tax-reg/notice-smart.webp" decoding="async" alt="登录后弹出的服务提醒“关于电子税务局新办智能开业的通知”，右下角红框标出“开业告知书”按钮"><figcaption><b>登录后弹这个窗：</b>点红框【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认；没弹窗去首页【待办】或搜“开业告知书”</figcaption></figure>
           </div>
           <p><b>B. 没收到短信（自办开业）</b>：自然人业务登录 → <span class="tr-path">我要办税 › 综合信息报告 › 身份信息报告 › 新办纳税人开业</span> → 点你的公司 → 补全带 * 项 →【确定】→ 看到“已完成”→【下一步】。</p>
           <div class="tr-shots">
-            <figure class="tr-shot"><img src="assets/tax-reg/menu-path.jpg" decoding="async" alt="我要办税菜单：综合信息报告 → 身份信息报告 → 新办纳税人开业（红框）"><figcaption><b>入口：</b>我要办税 → 综合信息报告 → 身份信息报告 →【新办纳税人开业】</figcaption></figure>
-            <figure class="tr-shot"><img src="assets/tax-reg/choose-company.jpg" decoding="async" alt="新办纳税人开业“请选择纳税人”列表：纳税人名称与统一社会信用代码"><figcaption><b>选择纳税人：</b>点你的公司那一行（统一社会信用代码）；列表里没有就点【新办开业】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/menu-path.jpg" data-hd="assets/hd/tax-reg/menu-path.webp" decoding="async" alt="我要办税菜单：综合信息报告 → 身份信息报告 → 新办纳税人开业（红框）"><figcaption><b>入口：</b>我要办税 → 综合信息报告 → 身份信息报告 →【新办纳税人开业】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/choose-company.jpg" data-hd="assets/hd/tax-reg/choose-company.webp" decoding="async" alt="新办纳税人开业“请选择纳税人”列表：纳税人名称与统一社会信用代码"><figcaption><b>选择纳税人：</b>点你的公司那一行（统一社会信用代码）；列表里没有就点【新办开业】</figcaption></figure>
           </div>
           <table class="tr-mini">
             <tr><th>核算方式</th><td>选 <b>“独立核算”</b>（系统通常已默认）</td></tr>
@@ -825,10 +821,10 @@
             <tr><th>街道乡镇</th><td>先把上方“行政区划”选到<b>区县</b>，街道才能选</td></tr>
           </table>
           <div class="tr-shots one tight">
-            <figure class="tr-shot"><img src="assets/tax-reg/form-company.jpg" decoding="async" alt="一照一码户信息确认表单：纳税人基本信息、注册地信息、联系人信息、注册资本信息、投资方信息"><figcaption><b>《一照一码户信息确认》：</b>核对基础信息、联系人、股东（投资方）和注册资本；带 * 必填</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/form-company.jpg" data-hd="assets/hd/tax-reg/form-company.webp" decoding="async" alt="一照一码户信息确认（公司）填写核对示意：纳税人基本信息、联系人信息、注册资本信息、投资方信息，带 * 为必填（字段示意图，非系统截图）"><figcaption><b>《一照一码户信息确认》填写核对示意（字段图，非系统截图）：</b>核对基础信息、联系人、股东（投资方）和注册资本；带 * 必填</figcaption></figure>
           </div>
           <div class="tr-shots one narrow">
-            <figure class="tr-shot"><img src="assets/tax-reg/done-company.jpg" decoding="async" alt="信息确认完成页面：绿勾“已完成”，红框标出“下一步”按钮"><figcaption><b>看到「已完成」</b> → 点【下一步】去套餐</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/done-company.jpg" data-hd="assets/hd/tax-reg/done-company.webp" decoding="async" alt="信息确认完成页面：绿勾“已完成”，红框标出“下一步”按钮"><figcaption><b>看到「已完成」</b> → 点【下一步】去套餐</figcaption></figure>
           </div>
         </div>
       </details>
@@ -836,17 +832,17 @@
       <details class="tr-step" open>
         <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>勾“新办纳税人套餐”</strong><small>会计制度、发票、电子文书等，按需勾</small></span><span class="tr-step-tags"><span class="tr-tag">约 15–30 分钟</span><span class="tr-tag">可后补</span></span></summary>
         <div class="tr-step-body">
-          <div class="tr-tip"><b>套餐不是一次性的：</b>关掉页面也没事，每项都能单独办（顶部搜索功能名）。没有“定额核定”项是正常的。</div>
+          <div class="tr-tip"><b>套餐不是一次性的：</b>关掉页面也没事，每项都能单独办（顶部搜索功能名）。套餐项因主体、省份不同会有差异（比如个体户常有“定额核定”，公司一般没有），没看到某项是正常的，以页面为准。</div>
           <div class="tr-shots one">
-            <figure class="tr-shot"><img src="assets/tax-reg/package-company.jpg" decoding="async" alt="新办纳税人开业套餐菜单：我的银行、会计制度、一般纳税人、票种核定，红框标出“一键办理”"><figcaption><b>新办纳税人开业套餐：</b>勾要办的事项（如：我的银行、会计制度、票种核定）→【一键办理】；没勾的以后也能单独补</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/package-company.jpg" data-hd="assets/hd/tax-reg/package-company.webp" decoding="async" alt="新办纳税人开业套餐菜单：我的银行、会计制度、一般纳税人、票种核定，红框标出“一键办理”"><figcaption><b>新办纳税人开业套餐：</b>第一行【全选】<b>不要点</b>！只勾自己要办的事项（如：我的银行、会计制度、票种核定）→【一键办理】；没勾的以后也能单独补</figcaption></figure>
           </div>
           <p style="margin-top:8px"><b>会计制度</b>：多数新办小公司直接选 <b>《小企业会计准则》</b>；15 日内备案。</p>
           <p><b>发票用票需求申请（要开票就勾）</b>：提交后系统一般带出“数电票”；看额度到 <span class="tr-path">蓝字发票开具</span> 页看“可用发票额度”，没有就回来提交，不够用【发票额度调整申请】。小规模可自开专票但专票不免税。</p>
           <div class="tr-shots one">
-            <figure class="tr-shot"><img src="assets/tax-reg/invoice-type.jpg" decoding="async" alt="新办纳税人套餐流程中的“发票票种核定信息”页面：选择发票种类、单张最高开票限额、数量"><figcaption><b>发票用票需求申请 / 票种核定：</b>选发票种类（数电票专票 / 普票）、单张开票限额、数量 →【确认】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/invoice-type.jpg" data-hd="assets/hd/tax-reg/invoice-type.webp" decoding="async" alt="新办纳税人套餐流程中的“发票票种核定信息”页面：选择发票种类、单张最高开票限额、数量"><figcaption><b>发票用票需求申请 / 票种核定：</b>选发票种类（数电票专票 / 普票）、单张开票限额、数量 →【确认】</figcaption></figure>
           </div>
           <p><b>税务文书电子送达</b>：勾选 → 同意确认书 → 确认。</p>
-          <p style="margin-bottom:0"><b>一般纳税人（按需）</b>：客户要大额 13%/9%/6% 专票或你要抵扣进项才勾；<b>登记后一般不能转回小规模</b>。</p>
+          <p style="margin-bottom:0"><b>一般纳税人（拿不准就别勾）</b>：<b>点“全选”会把它一起勾上</b>；登记后一般不能转回小规模。只有客户要大额 13%/9%/6% 专票、或你要抵扣进项时才勾；只开普票或代开专票的小规模不用勾。</p>
         </div>
       </details>
 
@@ -856,7 +852,7 @@
           <p>查：<span class="tr-path">我要查询 › 一户式查询 › 纳税人信息查询 › 税费种认定信息</span>。</p>
           <ul>
             <li><b>增值税及附加</b>：小规模通常按季。</li>
-            <li><b>企业所得税</b>：按季预缴，次年 5 月 31 日前汇算；小型微利实际税负 5%，超 300 万元全额 25%。</li>
+            <li><b>企业所得税</b>：按季预缴，次年 5 月 31 日前汇算；符合小型微利条件（年应纳税所得额 ≤ 300 万元、从业人数 ≤ 300 人、资产总额 ≤ 5000 万元，非限制和禁止行业）实际税负 5%（至 2027-12-31）；超过 300 万元全额 25%。</li>
             <li><b>工资个税</b>：有员工按月代扣（新办常自动做工资薪金扣缴登记，以页面为准）。<b>股东分红</b>另代扣 20% 个税。</li>
             <li>记日历：按季 → 1/4/7/10 月 15 日前；按月 → 每月 15 日前（以【我的待办】为准）。增值税、企业所得税都在电子税务局报。</li>
           </ul>
@@ -869,14 +865,14 @@
           <ul>
             <li><b>15 日内</b>：设置账簿；财务会计制度 / 核算软件备案。</li>
             <li><b>按期申报</b>：没收入也要零申报；逾期影响纳税信用，长期可能变“非正常户”。</li>
-            <li><b>有员工</b>：工资个税代扣代缴（最省事交会计；自己办看下方折叠）。</li>
+            <li><b>有员工</b>：工资个税代扣代缴（最省事交会计；自己办看下方折叠【有员工：工资个税扣缴怎么弄】）。</li>
             <li>公司财产和老板个人财产分开；利润分配、借款按规定处理（详见 01 板块公司注意事项）。</li>
             <li>地址、法人、财务负责人等变了及时变更；官方不收费、账号本人使用、截图遮码。</li>
             <li><b>留 3 张图</b>：信息确认“已完成”、税费种认定（申报日历）、发票额度页。</li>
           </ul>
         </div>
       </details>
-      <p class="tr-shot-src">截图为全国统一规范电子税务局真实界面：总局《新办户一体式开业》操作指引（2024-11）、厦门税务·新办个体工商户税务信息确认（2025-04）、福建电子税务局实名注册实拍（2026-12）；敏感信息已遮挡，各省菜单名略有差异，以实际页面为准。</p>
+      <p class="tr-shot-src">截图为全国统一规范电子税务局真实界面：总局《新办户一体式开业》操作指引（2024-11）、厦门税务·新办个体工商户税务信息确认（2025-04）、福建电子税务局实名注册实拍（2026-12）；敏感信息已遮挡，各省菜单名略有差异，以实际页面为准。其中「一照一码户信息确认」一张为按页面字段整理的填写核对示意（字段图，非系统截图），已标注“字段示意”。</p>
     </section>
 
     <section class="card tr-card">
@@ -893,20 +889,22 @@
   <!-- ============ 共用折叠区 ============ -->
   <section class="card tr-fold" id="tr-special">
     <details id="trSpecialFold">
-      <summary><span><strong>特殊情况：开了对公户 / 想用银行卡自动扣税</strong><small>不开也能办税务登记、能报税；这块单独收进来，需要时点开</small></span><span class="tr-fold-hint">展开</span></summary>
+      <summary><span><strong>特殊情况：开了对公户 / 想用银行卡自动扣税</strong><small data-tr-only="individual">个体户：不强制开对公户，用经营者本人银行卡收付、开票就行；这块需要时再点开</small><small data-tr-only="company">公司：开不开对公户都行，看经营需要；开了或想用银行卡自动扣税再点开</small></span><span class="tr-fold-hint">展开</span></summary>
       <div class="tr-fold-inner">
-        <div class="tr-special-tip"><b>税务登记 / 信息确认不用先开对公户。</b>不开也能办、能报税；开了或想用银行卡自动扣税，再按下面补办。</div>
-        <p><b>个体工商户</b>：不强制开对公户，可用经营者本人银行卡收付、开票（广西税务口径）；暂不签三方协议也不影响申报，申报后可选其他方式缴税。</p>
-        <p><b>有限公司</b>：税务登记也不要求先开公户；公司可根据经营需要开对公户。以后开了（或个体户要用个人卡扣税），按下面做：</p>
+        <div class="tr-special-tip" data-tr-only="individual"><b>个体户不强制开对公户。</b>办税务登记、开票、申报都不受影响，用经营者本人银行卡收付就行。</div>
+        <div class="tr-special-tip" data-tr-only="company"><b>公司开不开对公户都可以，看经营需要。</b>办税务登记不用先开对公户，报税也不受影响。</div>
+        <p data-tr-only="individual"><b>个体工商户：</b>不强制开对公户，可用经营者本人银行卡收付、开票（以当地电子税务局 / 12366 口径为准）；暂不签三方协议也不影响申报，申报后可选微信 / 支付宝、云闪付 / 银联、银行端查询缴税等方式缴税（以页面为准）。</p>
+        <p data-tr-only="company"><b>有限公司：</b>开不开都可以，按公司经营需要决定；开了对公户（或想用银行卡自动扣税）的，按下面做：</p>
+        <p data-tr-only="individual"><b>想用银行卡自动扣税（或已经开了对公户）：</b>按下面做。</p>
         <ol>
-          <li><b>存款账户账号报告</b>（开立 / 变化之日起 <b>15 日内</b>）：<span class="tr-path">我要办税 › 综合信息报告 › 制度信息报告 › 存款账户账号报告</span> → 新增账户：账户名称（与执照一致）、账号、开户行、开户日期、<b>J 开头基本存款账户编号</b>（开户回执 / 银行 APP 查，找不到问银行）；“首选缴税账户”（只能一个）和“一般退税账户”都选“是”。个体户无公户时，可按页面填写经营者本人账户。</li>
-          <li><b>签三方协议</b>：先报告、再签（页面弹窗或【三方协议签订】）→ 提交验证 → 看到“验证通过”；失败：核对账户名/账号/行号，或打印纸质协议去银行签好再回税务局确认。个体户用个人卡签三方、经营所得个税三方，按本省页面或大厅办理（经营所得三方只能用业主个人账户签）。</li>
+          <li><b>存款账户账号报告</b>（开立 / 变化之日起 <b>15 日内</b>）：<span class="tr-path">我要办税 › 综合信息报告 › 制度信息报告 › 存款账户账号报告</span> → 新增账户：账户名称（与执照一致）、账号、开户行、开户日期、<b>J 开头基本存款账户编号</b>（开户回执 / 银行 APP 查，找不到问银行）；“首选缴税账户”（只能一个）和“一般退税账户”都选“是”。<span data-tr-only="individual">个体户无公户时，可按页面填写经营者本人账户。</span></li>
+          <li><b>签三方协议</b>：先报告、再签（页面弹窗或【三方协议签订】）→ 提交验证 → 看到“验证通过”；失败：核对账户名/账号/行号，或打印纸质协议去银行签好再回税务局确认。<span data-tr-only="individual">个体户用个人卡签三方、经营所得个税三方，按本省页面或大厅办理（经营所得三方只能用业主个人账户签）。</span></li>
           <li><b>没签三方怎么缴税</b>：申报后在“税费缴纳”里可选微信 / 支付宝扫码、云闪付 / 银联在线、银行端查询缴税等（以页面为准）。</li>
-          <li><b>公司提醒</b>：公户的钱不能随意转老板私卡——发工资（代扣个税）、报销（有票）、还借款（有协议记录）、合法服务费 / 货款（合同 + 发票）、分红（代扣 20% 个税）才行（详见 01 板块）。</li>
+          <li data-tr-only="company"><b>公司提醒</b>：公户的钱不能随意转老板私卡——发工资（代扣个税）、报销（有票）、还借款（有协议记录）、合法服务费 / 货款（合同 + 发票）、分红（代扣 20% 个税）才行（详见 01 板块）。</li>
         </ol>
         <div class="tr-shots mid">
-          <figure class="tr-shot"><img src="assets/tax-reg/bank-account.jpg" decoding="async" alt="“我的银行”存款账户账号信息表单：账号、基本存款账户编号、账户名称、开户行、首选缴税账户、一般退税账户标识"><figcaption><b>「我的银行」/ 存款账户账号报告：</b>填账号、基本存款账户编号（J 开头）、账户名称、开户行、开户日期；“首选缴税账户”只能选一个，“一般退税账户”选“是” →【确认】</figcaption></figure>
-          <figure class="tr-shot"><img src="assets/tax-reg/tripartite.jpg" decoding="async" alt="三方协议签订完成页面：绿勾“验证通过”，红框标出“下一步”按钮"><figcaption><b>三方协议：</b>先报告、再签；看到「验证通过」→【下一步】；没通过先核对账户名 / 账号 / 开户行</figcaption></figure>
+          <figure class="tr-shot"><img src="assets/tax-reg/bank-account.jpg" data-hd="assets/hd/tax-reg/bank-account.webp" decoding="async" alt="“我的银行”存款账户账号信息表单：账号、基本存款账户编号、账户名称、开户行、首选缴税账户、一般退税账户标识"><figcaption><b>「我的银行」/ 存款账户账号报告：</b>填账号、基本存款账户编号（J 开头）、账户名称、开户行、开户日期；“首选缴税账户”只能选一个，“一般退税账户”选“是” →【确认】</figcaption></figure>
+          <figure class="tr-shot"><img src="assets/tax-reg/tripartite.jpg" data-hd="assets/hd/tax-reg/tripartite.webp" decoding="async" alt="三方协议签订完成页面：绿勾“验证通过”，红框标出“下一步”按钮"><figcaption><b>三方协议：</b>先报告、再签；看到「验证通过」→【下一步】；没通过先核对账户名 / 账号 / 开户行</figcaption></figure>
         </div>
       </div>
     </details>
@@ -931,7 +929,7 @@
 
   <section class="card tr-fold">
     <details id="trRescueFold">
-      <summary><span><strong>卡住了怎么办？</strong><small>10 个常见卡点，对号入座直接处理</small></span><span class="tr-fold-hint">展开</span></summary>
+      <summary><span><strong>卡住了怎么办？</strong><small>13 个常见卡点，对号入座直接处理</small></span><span class="tr-fold-hint">展开</span></summary>
       <div class="tr-fold-inner">
         <table class="tr-rescue">
           <tr><th>现象</th><th>这样处理</th></tr>
@@ -945,6 +943,9 @@
           <tr><td>提示“未查询到关联关系”</td><td>自然人业务登录 →【账户中心】→【企业授权管理】→【申请企业授权】；或让法人/财务负责人添加办税人员</td></tr>
           <tr><td>首页找不到“套餐”</td><td>去【我要办税】→【综合信息报告】→【身份信息报告】→【新办纳税人开业】</td></tr>
           <tr><td>提示“已开清税证明”</td><td>线上办不了，带执照和身份证去主管税务机关大厅</td></tr>
+          <tr><td>提示“财务负责人手机号不是 11 位 / 身份证信息有误”</td><td>核对财务负责人身份证号和手机号（手机号须 11 位）；错了先在【个人信息管理】更正或换人，再重新提交</td></tr>
+          <tr><td>提示“该纳税人已办理信息确认”</td><td>说明已经办过，不用重复办；去【我要查询 › 纳税人信息查询】看税费种，或从【我的待办】继续做套餐</td></tr>
+          <tr><td>扫码后仍提示无权限</td><td>退出重新登录；还是不行，让法定代表人在【账户中心 › 人员权限管理】添加办税人员并确认</td></tr>
         </table>
       </div>
     </details>
@@ -972,10 +973,522 @@
       </div>
     </details>
   </section>
+  </div><!-- /.tr-wrap -->
+</section>
+
 <div class="tr-lightbox" id="trLightbox" role="dialog" aria-modal="true" aria-label="查看操作截图大图" hidden>
-  <img alt="">
+  <div class="tr-lb-stage" id="trLightboxStage">
+    <img id="trLightboxImg" alt="" draggable="false">
+  </div>
   <button type="button" class="tr-lightbox-close" id="trLightboxClose" aria-label="关闭大图">×</button>
+  <div class="tr-lb-bar" role="toolbar" aria-label="图片缩放">
+    <button type="button" class="tr-lb-btn" id="trZoomOut" aria-label="缩小" title="缩小（-）">−</button>
+    <span class="tr-lb-pct" id="trZoomPct" aria-live="polite">100%</span>
+    <button type="button" class="tr-lb-btn" id="trZoomIn" aria-label="放大" title="放大（+）">+</button>
+    <span class="tr-lb-sep" aria-hidden="true"></span>
+    <button type="button" class="tr-lb-textbtn" id="trZoomReset" aria-label="恢复适应屏幕" title="恢复适应屏幕（0）">适应屏幕</button>
+    <span class="tr-lb-hd" id="trLbHd" hidden>高清原图</span>
+    <span class="tr-lb-hint">滚轮 / 双指缩放 · 拖动平移 · 双击放大</span>
+  </div>
 </div>
+
+<section class="module-view" id="taxFilingView" data-module-view="tax-filing" aria-label="税务申报板块" hidden>
+
+  <header class="tr-hero">
+    <p class="eyebrow">经营主体开办 · 说的是“按期报税”</p>
+    <h1>到了申报期，照着 5 步把税报了。</h1>
+    <p class="tr-lead">理清开了票和没开票的收入，核对系统<b>预填的数</b>，确认、提交、缴款。没收入也要报；逾期每天万分之五滞纳金。</p>
+    <ul class="tr-facts"><li>官方不收费</li><li>按季：1、4、7、10 月申报</li><li>逾期每日万分之五滞纳金</li><li>小规模红线：连续 12 个月 ≤ 500 万</li></ul>
+  </header>
+
+  <div class="tr-wrap">
+
+  <!-- 主体切换：吸顶 -->
+  <div class="tr-switch-row" id="tf-start">
+    <div class="tr-switch-inner">
+      <p class="tr-switch-label">先选主体，下面只显示对应流程</p>
+      <div class="segment tr-subject-seg" id="tfSubjectSeg" role="group" aria-label="选择主体查看对应申报流程">
+        <button type="button" class="seg-btn active" data-tf-board="individual" aria-pressed="true">
+          <span class="tr-seg-t">个体工商户</span>
+          <span class="tr-seg-d">经营者本人办 · 增值税 + 经营所得个税</span>
+        </button>
+        <button type="button" class="seg-btn" data-tf-board="company" aria-pressed="false">
+          <span class="tr-seg-t">有限公司</span>
+          <span class="tr-seg-d">法代 / 财务负责人办 · 增值税 + 企业所得税</span>
+        </button>
+      </div>
+      <div class="tr-stepnav" id="tfStepNav" role="group" aria-label="跳到某一步">
+        <a href="#tf-steps" data-tf-step="0">1 看日历</a>
+        <a href="#tf-steps" data-tf-step="1">2 备数据</a>
+        <a href="#tf-steps" data-tf-step="2">3 增值税</a>
+        <a href="#tf-steps" data-tf-step="3">4 所得税</a>
+        <a href="#tf-steps" data-tf-step="4">5 缴款</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页内导航 -->
+  <nav class="subnav tr-subnav" id="taxFilingTopnav" aria-label="税务申报页内导航">
+    <a href="#tf-steps" data-tf-target="steps">5 步流程</a>
+    <a href="#tf-special" data-tf-target="special">特殊情况</a>
+    <a href="#tf-policy" data-tf-target="policy">政策依据</a>
+  </nav>
+
+  <!-- 区别（折叠） -->
+  <section class="card tr-fold">
+    <details id="tfDiffFold">
+      <summary><span><strong>个体户和公司，申报有什么不同？</strong><small>三句话看懂</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <ul>
+          <li><b>个体工商户：</b>增值税及附加 + 经营所得个税，<b>不交企业所得税</b>；定期定额户由系统批量报。</li>
+          <li><b>有限公司：</b>增值税及附加 + 企业所得税（都在电子税务局）；先报财报再报所得税；有员工按月报工资个税。</li>
+          <li><b>一样的：</b>按季在 1、4、7、10 月，季末后 15 日内；没收入也要报；官方不收费；<b>小规模红线：连续 12 个月销售额 ≤ 500 万（往来款不算）</b>，超了要转一般纳税人（建议找代账公司或会计）。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <span id="tf-steps" aria-hidden="true"></span>
+  <section class="card tr-card" id="tf-scope" aria-label="适用范围与小规模红线">
+    <div class="tr-warn" style="margin:0 0 8px"><b>小规模红线（个体户、公司都一样）：</b>连续 12 个月（不是自然年）累计销售额＝开票 + 未开票（贷款、借款等往来款不算），<b>不能超过 500 万元</b>；一旦超过，就要登记为一般纳税人，不能再按本页的 1% / 免税政策申报。请每月盯滚动 12 个月的累计数，快到 500 万提前找会计或代账公司规划。</div>
+    <div class="tr-tip" style="margin:0"><b>本页只服务小规模纳税人：</b>个体户、有限公司的小规模都按本页报。如果你已经是一般纳税人，建议直接<b>找代账公司或会计</b>处理，更保险，不要照本页自己报；<b>小规模按月申报</b>的：申报表相同，把期限改成每月 15 日前即可。</div>
+  </section>
+
+  <!-- ==================== 个体工商户 ==================== -->
+  <div class="tr-panel" id="tf-board-individual">
+    <div class="tr-panel-head">
+      <div class="tr-who"><h2>个体工商户 · 5 步报完一个季度</h2><span class="tr-pill">经营者本人办</span></div>
+      <p>报<b>增值税及附加</b> + <b>经营所得个税</b>，<b>不交企业所得税</b>。以下按小规模纳税人、按季申报。</p>
+      <p class="tr-route"><b>一句话路线：</b>看【我的待办】→ 理收入 → 报增值税 → 报经营所得 → 缴款。</p>
+    </div>
+
+    <section class="card tr-card">
+      <div class="tr-card-head"><div><p class="tr-eyebrow2">开始前备齐</p><h2>只要这几样</h2></div></div>
+      <div class="tr-prep">
+        <div class="tr-prep-row"><span class="tr-prep-k">开票数据</span><span class="tr-prep-v">本季专票、普票不含税金额（电子税务局可查）</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">未开票收入</span><span class="tr-prep-v">微信、支付宝、现金收的没开票的钱；÷ 1.01</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">成本费用</span><span class="tr-prep-v">进货、房租、水电、工资等（填本年累计）</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">两个账号</span><span class="tr-prep-v">电子税务局；自然人电子税务局（个税 APP 扫码）</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">缴款方式</span><span class="tr-prep-v">已签三方协议（银行扣款协议）的银行卡，或微信 / 支付宝 / 银联</span></div>
+      </div>
+    </section>
+
+    <section class="card tr-card tr-steps-card" id="tf-steps-individual">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">01 · 照着做</p><h2>5 步报完</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" data-tf-act="expand" data-tf-board="individual">全部展开</button><button class="tr-textbtn" data-tf-act="collapse" data-tf-board="individual">全部收起</button></div>
+      </div>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">1</span><span class="tr-step-t"><strong>看日历：这季要报哪几个税</strong><small>看【我的待办】，税种和截止日都在上面</small></span><span class="tr-step-tags"><span class="tr-tag">约 3 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p>本省电子税务局（.gov.cn）登录 → 首页【我的待办】，看要报的税种和期限。查不到：<span class="tr-path">我要查询 › 一户式查询（一站式查询）› 纳税人信息查询 › 税费种认定信息（税局核定的税种清单）</span>。</p>
+          <table class="tr-mini">
+            <tr><th>按季申报</th><td>增值税及附加、经营所得：<b>1 月 20 日、4 月 20 日、7 月 15 日、10 月 26 日</b>前（2027 年，节假日顺延，以【我的待办】为准）</td></tr>
+            <tr><th>按月申报</th><td>工资个税（有员工）：每月 15 日前（2027 年 2 月顺延至 26 日）</td></tr>
+            <tr><th>年度汇算</th><td>经营所得：次年 <b>3 月 31 日</b>前</td></tr>
+          </table>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="江苏"><img loading="lazy" src="assets/tax-filing/todo.webp" decoding="async" alt="电子税务局首页我的待办：本期应申报列表，显示事项名称、办理期限、未申报状态和填写申报表按钮"><figcaption><b>【我的待办】：</b>点「填写申报表」进入；已申报的可更正 / 作废</figcaption></figure>
+          </div>
+          <div class="tr-tip"><b>别等短信：</b>没收到也要自己看；没收入也要报（零申报）。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">2</span><span class="tr-step-t"><strong>备数据：算清开了票 + 没开票的收入</strong><small>系统只预填开票数据，没开票的自己补</small></span><span class="tr-step-tags"><span class="tr-tag">约 15 分钟</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>① 查开票</b>：<span class="tr-path">我要办税 › 发票使用 › 发票查询统计 › 全量发票查询</span> → 选本季起止 → 记下<b>专票</b>、<b>普票</b>不含税金额。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot" data-prov="山西"><img loading="lazy" src="assets/tax-filing/invoice-query.webp" decoding="async" alt="发票业务页面：发票查询统计入口用红框标出"><figcaption><b>红框处：</b>【发票查询统计】→ 全量发票查询</figcaption></figure>
+            <figure class="tr-shot" data-prov="山西"><img loading="lazy" src="assets/tax-filing/invoice-list.webp" decoding="async" alt="全量发票查询页面：开票日期选 2026-04-01 至 2026-06-30，查询按钮在右侧"><figcaption><b>全量发票查询：</b>选本季起止 →【查询】；票种选「全部」</figcaption></figure>
+          </div>
+          <p><b>② 算未开票收入</b>：微信、支付宝、现金、个人卡收的经营收入都要算；<b>不含税 = 含税 ÷ 1.01</b>（开 3% 专票的 ÷ 1.03）。</p>
+          <p><b>③ 交不交增值税</b>：专票 + 普票 + 未开票合计 ≤ 30 万 → 普票、未开票免，专票按 1% 交；＞ 30 万 → 全部按 1% 交。</p>
+          <p><b>④ 理成本费用</b>：进货、房租、水电、运费、工资等，记<b>本年 1 月至本期累计数</b>；无发票通常不能扣除。</p>
+          <div class="tr-tip"><b>最容易漏：</b>系统预填只有开票数据，<b>未开票收入必须自己补</b>。</div>
+          <div class="tr-warn"><b>500 万红线：</b>连续 12 个月（不是自然年）开票 + 未开票累计销售额 ≤ 500 万（贷款、借款等往来款不算）；超了要登记为一般纳税人，建议提前找代账公司或会计。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>报增值税及附加（电子税务局）</strong><small>核对预填 → 补未开票 → 核对减免 → 提交</small></span><span class="tr-step-tags"><span class="tr-tag">约 10 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>入口：</b><span class="tr-path">我要办税 › 税费申报及缴纳 › 增值税及附加税费申报（小规模纳税人）</span>；或【我的待办】点「填写申报表」。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山西"><img loading="lazy" src="assets/tax-filing/vat-entry.webp" decoding="async" alt="我要办税菜单：税费申报及缴纳下，增值税及附加税费申报（小规模纳税人）用红框标出"><figcaption><b>红框处为入口</b></figcaption></figure>
+          </div>
+          <div class="tr-tip"><b>2027 年起换新表：</b>所属期在 2027-01-01 后的用新版申报表，先核对<b>《业务信息表》</b>；2027 年 1 月报 2026 年四季度仍用旧表。</div>
+          <p style="margin-top:10px"><b>① 核对《业务信息表》</b>（新表才有）：确认「小规模纳税人」；有未开票收入勾「未开具发票销售业务」；减免默认勾选 → 进报表。漏选点【调整业务信息表】。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-bizinfo.webp" decoding="async" alt="新版增值税申报表的业务信息表页面：小规模纳税人、业务类型、适用政策类型勾选项"><figcaption><b>《业务信息表》：</b>按实际勾选，系统据此生成报表</figcaption></figure>
+          </div>
+          <p><b>② 补未开票收入</b>：左侧【附列资料（一）】（销售明细附表）→【附1 未开具发票销售情况明细】→ 征收率 1%，填正数销售额（不含税）→ 保存。没有就跳过。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-unbilled.webp" decoding="async" alt="附列资料（一）附1 未开具发票销售情况明细表：填税率征收率、本期正数销售额"><figcaption><b>【附1 未开具发票销售情况明细】：</b>没开票的收入补在这里，自动同步主表</figcaption></figure>
+          </div>
+          <p><b>③ 核对主表</b>（已按发票预填，只改错的）：</p>
+          <table class="tr-mini">
+            <tr><th>季度 ≤ 30 万<br>没开专票</th><td>销售额填<b>免税栏</b>（新表「未达到起征点免税销售额」；旧表个体户第 11 栏「未达起征点销售额」）→ 应交 <b>0</b></td></tr>
+            <tr><th>季度 ≤ 30 万<br>开了专票</th><td>专票填「增值税专用发票不含税销售额」，按 <b>1%</b> 交；其余填免税栏</td></tr>
+            <tr><th>季度 ＞ 30 万</th><td><b>全部销售额</b>填「应征增值税不含税销售额（3% 征收率）」，× <b>1%</b>（系统按 3% 算出，再少征 2%）</td></tr>
+            <tr><th>卖 / 租不动产</th><td>填「应征增值税不含税销售额（5% 征收率）」，× <b>5%</b>，不享受 1%</td></tr>
+          </table>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-main.webp" decoding="async" alt="新版增值税申报表主表：全部销售额 200000，未达到起征点免税销售额 100000，应纳税额合计 1000，城建税 25，提交申报按钮用红框标出"><figcaption><b>主表示例：</b>10 万专票 + 10 万普票 → 交 1,000 元 + 附加税 25 元 = 1,025 元</figcaption></figure>
+          </div>
+          <p><b>④ 核对减免和附加税</b>：系统一般自动带出（专票减按 1%、六税两费（城建税等 6 税 + 2 项附加）减半、季 ≤ 30 万免两项附加），核对【增值税减免税申报明细表】【附列资料（三）】（附加税费表）即可。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-exempt.webp" decoding="async" alt="增值税减免税申报明细表：减税项目为小规模纳税人减按1%征收，免税项目为未达起征点免征增值税"><figcaption><b>减免税申报明细表：</b>系统带出，核对即可</figcaption></figure>
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-surcharge.webp" decoding="async" alt="附列资料（三）附加税费情况表：城建税、教育费附加、地方教育附加，减征比例 50%"><figcaption><b>附加税费情况表：</b>六税两费（6 税 + 2 项附加）减半 50%，两项附加为 0</figcaption></figure>
+          </div>
+          <p><b>⑤ 提交</b>：核对「本期应补（退）税费额」→【提交申报】→ 依次输入「真、实、责、任」→【确定】→ 申报成功 → 有税款点【立即缴款】。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-confirm.webp" decoding="async" alt="信息确认弹框：依次输入真、实、责、任四个字，点确定提交申报"><figcaption><b>信息确认：</b>依次输入「真」「实」「责」「任」→【确定】</figcaption></figure>
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-success.webp" decoding="async" alt="申报成功页面：应补税费 1025 元，立即缴款按钮用红框标出"><figcaption><b>申报成功：</b>有税款点【立即缴款】</figcaption></figure>
+          </div>
+          <div class="tr-warn"><b>记住：</b>专票不免税；超 30 万<b>全额计税</b>。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">4</span><span class="tr-step-t"><strong>报经营所得个税（自然人电子税务局）</strong><small>季度预缴 A 表，减半优惠自动带出</small></span><span class="tr-step-tags"><span class="tr-tag">约 15 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>入口：</b>etax.chinatax.gov.cn → 个税 APP 扫码登录 → <span class="tr-path">我要办税 › 税费申报 › 经营所得（A表）</span>。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山东"><img loading="lazy" src="assets/tax-filing/ind-a-menu.webp" decoding="async" alt="自然人电子税务局首页菜单：我要办税 税费申报 经营所得A表用红框标出"><figcaption><b>红框处为入口</b>；经营者本人账号登录</figcaption></figure>
+          </div>
+          <p><b>① 选年度、添加个体户</b>：选年度 → 搜统一社会信用代码 →【确认添加】→ 核对征收方式，所属期止选 3 / 6 / 9 / 12 月 →【下一步】。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山东"><img loading="lazy" src="assets/tax-filing/ind-a-entity.webp" decoding="async" alt="经营所得A表录入被投资单位信息：统一社会信用代码搜索、确认添加、征收方式、税款所属期止"><figcaption><b>录入被投资单位信息：</b>搜信用代码 → 确认添加 → 选所属期止</figcaption></figure>
+          </div>
+          <p><b>② 填计税信息</b>：收入、成本都填<b>本年累计数</b>（不是单季数）。</p>
+          <table class="tr-mini">
+            <tr><th>收入总额</th><td>本年累计经营收入（含未开票）</td></tr>
+            <tr><th>成本费用</th><td>同期累计成本、费用、税金、损失</td></tr>
+            <tr><th>是否均在综合所得中扣除</th><td>没工资 → 选<b>「否」</b>；有工资可选「是」</td></tr>
+            <tr><th>弥补以前年度亏损</th><td>有亏损才填</td></tr>
+            <tr><th>投资者减除费用</th><td>每年 6 万元（每月 5,000），系统按经营月份折算；核对，别删</td></tr>
+            <tr><th>专项扣除</th><td>自己交的社保、公积金；系统一般带出，核对</td></tr>
+          </table>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山东"><img loading="lazy" src="assets/tax-filing/ind-a-calc.webp" decoding="async" alt="经营所得A表录入计税信息：收入总额、成本费用、是否均在综合所得中扣除选否，下一步"><figcaption><b>录入计税信息：</b>填本年累计；没工资时「是否均在综合所得中扣除」选「否」</figcaption></figure>
+          </div>
+          <p><b>③ 确认减免</b>：有税款时系统自动添加「个体工商户减半征收」（年应纳税所得额 200 万以内部分减半，至 2027-12-31）→【我知道了】；没税款跳过。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山东"><img loading="lazy" src="assets/tax-filing/ind-a-relief.webp" decoding="async" alt="填写减免税款信息弹窗：系统自动添加个体工商户减半征收经营所得个人所得税，减免税额"><figcaption><b>减免税额：</b>核对减免 →【我知道了】</figcaption></figure>
+          </div>
+          <p><b>④ 确认并提交</b>：核对应补税额 →【提交】。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山东"><img loading="lazy" src="assets/tax-filing/ind-a-confirm.webp" decoding="async" alt="经营所得A表确认申报信息：应补税额等于应纳税额减减免税额减已预缴税额，提交按钮"><figcaption><b>确认申报信息：</b>核对应补税额 →【提交】</figcaption></figure>
+          </div>
+          <p><b>⑤ 缴税</b>：需补税 →【立即缴税】→ 选支付方式 →【立即支付】。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山东"><img loading="lazy" src="assets/tax-filing/ind-a-pay.webp" decoding="async" alt="经营所得A表申报成功提示补缴税款，选择支付方式：三方协议支付、银联在线支付、银行柜台支付"><figcaption><b>选择支付方式：</b>已签三方协议选「三方协议支付」</figcaption></figure>
+          </div>
+          <div class="tr-tip"><b>三种征收方式：</b>查账征收按实际填；核定征收系统带出、不能改；定期定额未超定额且没开专票系统批量报，超了或有未开票收入走「定期定额户自行申报」。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">5</span><span class="tr-step-t"><strong>缴款、查结果、留凭证</strong><small>扣款成功才算报完</small></span><span class="tr-step-tags"><span class="tr-tag">约 5 分钟</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>缴增值税</b>：申报成功页点【立即缴款】；或 <span class="tr-path">我要办税 › 税费申报及缴纳 › 税费缴纳</span> → 勾选未缴记录 → 选方式 → 立即缴款。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-pay.webp" decoding="async" alt="税费缴纳页面：微信支付宝、银联缴款、银行端查询缴款、云闪付等支付方式，立即缴款按钮用红框标出"><figcaption><b>税费缴纳：</b>多种方式可缴；缴完状态变「已申报」</figcaption></figure>
+          </div>
+          <p><b>查结果</b>：首页【我的待办】；或 <span class="tr-path">我要查询 › 申报信息查询</span>。</p>
+          <p><b>留凭证</b>：申报表下载打印；完税证明在 <span class="tr-path">我要办税 › 证明开具 › 税收完税证明</span> 开具，存档。</p>
+          <div class="tr-tip"><b>有员工：</b>还要按月报工资个税（扣缴端，次月 15 日前）。<button type="button" data-tf-open="tfPayrollFold" style="border:0;background:none;padding:0;font:inherit;color:#0071e3;cursor:pointer;text-decoration:underline">点这里看工资个税 5 步</button></div>
+          <div class="tr-warn"><b>逾期：</b>按日加收<b>万分之五</b>滞纳金，还可能罚款、影响纳税信用。</div>
+        </div>
+      </details>
+
+      <p class="tr-shot-src">截图为全国统一规范电子税务局、自然人电子税务局真实界面（示例数据）：上海税务（2026-08）、山西税务（2026-07）、江苏税务（2026）、山东税务（2026-04）；图左上角为省份来源；敏感信息已遮挡，各省菜单名与表样略有差异，以实际页面为准。</p>
+    </section>
+  </div>
+
+  <!-- ==================== 有限公司 ==================== -->
+  <div class="tr-panel" id="tf-board-company" hidden>
+    <div class="tr-panel-head">
+      <div class="tr-who"><h2>有限公司 · 5 步报完一个季度</h2><span class="tr-pill">法定代表人或财务负责人办</span></div>
+      <p>报<b>增值税及附加</b> + <b>企业所得税</b>（都在电子税务局）；有员工按月报<b>工资个税</b>。以下按小规模纳税人、按季申报。</p>
+      <p class="tr-route"><b>一句话路线：</b>先报财报 → 核增值税及附加 → 报企业所得税 → 缴款（有员工再按月报工资个税）。</p>
+    </div>
+
+    <section class="card tr-card">
+      <div class="tr-card-head"><div><p class="tr-eyebrow2">开始前备齐</p><h2>只要这几样</h2></div></div>
+      <div class="tr-prep">
+        <div class="tr-prep-row"><span class="tr-prep-k">开票数据</span><span class="tr-prep-v">本季专票、普票不含税金额</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">未开票收入</span><span class="tr-prep-v">没开票的经营收入，含税 ÷ 1.01</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">财务报表</span><span class="tr-prep-v">资产负债表、利润表（先报财报再报所得税）</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">员工工资表</span><span class="tr-prep-v">有员工才备：工资、社保、公积金、个税</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">银行流水</span><span class="tr-prep-v">对账、确认缴款余额</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">两个入口</span><span class="tr-prep-v">电子税务局；自然人电子税务局（扣缴端）</span></div>
+      </div>
+    </section>
+
+    <section class="card tr-card tr-steps-card" id="tf-steps-company">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">01 · 照着做</p><h2>5 步报完</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" data-tf-act="expand" data-tf-board="company">全部展开</button><button class="tr-textbtn" data-tf-act="collapse" data-tf-board="company">全部收起</button></div>
+      </div>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">1</span><span class="tr-step-t"><strong>看日历：这季要报哪几个税</strong><small>看【我的待办】，税种和截止日都在上面</small></span><span class="tr-step-tags"><span class="tr-tag">约 3 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p>企业业务账号登录本省电子税务局 →【我的待办】，看要报的税种和期限。常见：增值税及附加、企业所得税、财务报表报送、工资个税（有员工）。</p>
+          <table class="tr-mini">
+            <tr><th>按季申报</th><td>增值税及附加、企业所得税预缴、财务报表：<b>1 月 20 日、4 月 20 日、7 月 15 日、10 月 26 日</b>前（2027 年，节假日顺延，以【我的待办】为准）</td></tr>
+            <tr><th>按月申报</th><td>工资个税（有员工）：每月 15 日前（2027 年 2 月顺延至 26 日）</td></tr>
+            <tr><th>年度汇算</th><td>企业所得税：次年 <b>5 月 31 日</b>前；员工综合所得汇算：次年 3 月 1 日—6 月 30 日（员工个人办）</td></tr>
+          </table>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="江苏"><img loading="lazy" src="assets/tax-filing/todo.webp" decoding="async" alt="电子税务局首页我的待办：财务报表报送、企业所得税月季报、增值税及附加税费申报，右侧填写申报表按钮"><figcaption><b>【我的待办】：</b>点对应行「填写申报表」进入</figcaption></figure>
+          </div>
+          <div class="tr-tip"><b>顺序建议：</b>先报财报，再报企业所得税（自动预填）；增值税先后不影响。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">2</span><span class="tr-step-t"><strong>备数据：先出财务报表，再理收入成本</strong><small>利润表、开票、未开票、工资四样对齐</small></span><span class="tr-step-tags"><span class="tr-tag">约 20 分钟</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>① 出财务报表</b>：备好利润表的营业收入、营业成本、利润总额，资产负债表的资产总额、从业人数（本年累计 / 季末数）。</p>
+          <p><b>② 查开票</b>：<span class="tr-path">我要办税 › 发票使用 › 发票查询统计 › 全量发票查询</span> → 选本季起止 → 记下专票、普票不含税金额。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot" data-prov="山西"><img loading="lazy" src="assets/tax-filing/invoice-query.webp" decoding="async" alt="发票业务页面：发票查询统计入口用红框标出"><figcaption><b>红框处：</b>【发票查询统计】→ 全量发票查询</figcaption></figure>
+            <figure class="tr-shot" data-prov="山西"><img loading="lazy" src="assets/tax-filing/invoice-list.webp" decoding="async" alt="全量发票查询页面：开票日期选本季起止，右侧查询按钮"><figcaption><b>全量发票查询：</b>选本季起止 →【查询】；票种选「全部」</figcaption></figure>
+          </div>
+          <p><b>③ 算未开票收入</b>：没开票收到的钱也要算，<b>不含税 = 含税 ÷ 1.01</b>；专票 + 普票 + 未开票合计 ≤ 30 万 → 普票、未开票免，专票按 1% 交；＞ 30 万 → 全部按 1% 交。</p>
+          <p><b>④ 小微自查</b>：年应纳税所得额 ≤ 300 万、从业人数 ≤ 300 人、资产总额 ≤ 5000 万、非限制或禁止行业 → 实际税负 <b>5%</b>（至 2027-12-31），系统自动判断。</p>
+          <div class="tr-tip"><b>先报财报：</b>企业所得税会自动预填营业收入、利润总额。</div>
+          <div class="tr-warn"><b>500 万红线：</b>连续 12 个月（不是自然年）开票 + 未开票累计销售额 ≤ 500 万（贷款、借款等往来款不算）；超了要登记为一般纳税人，建议提前找代账公司或会计。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>报增值税及附加（电子税务局）</strong><small>核对预填 → 补未开票 → 核对减免 → 提交</small></span><span class="tr-step-tags"><span class="tr-tag">约 10 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>入口：</b><span class="tr-path">我要办税 › 税费申报及缴纳 › 增值税及附加税费申报（小规模纳税人）</span>；或【我的待办】点「填写申报表」。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山西"><img loading="lazy" src="assets/tax-filing/vat-entry.webp" decoding="async" alt="我要办税菜单：税费申报及缴纳下，增值税及附加税费申报（小规模纳税人）用红框标出"><figcaption><b>红框处为入口</b></figcaption></figure>
+          </div>
+          <div class="tr-tip"><b>2027 年起换新表：</b>所属期在 2027-01-01 后的用新版申报表，先核对<b>《业务信息表》</b>（确认小规模，勾未开票 / 减税 / 免税）；2027 年 1 月报 2026 年四季度仍用旧表。</div>
+          <p style="margin-top:10px"><b>① 核对预填</b>：系统按开票预填，先核对；有未开票收入 → 左侧【附列资料（一）】（销售明细附表）→【附1 未开具发票销售情况明细】→ 征收率 1%，填正数销售额（不含税）→ 保存。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-unbilled.webp" decoding="async" alt="附列资料（一）附1 未开具发票销售情况明细表：填税率征收率、本期正数销售额"><figcaption><b>【附1 未开具发票销售情况明细】：</b>没开票的收入补在这里，自动同步主表</figcaption></figure>
+          </div>
+          <p><b>② 核对主表</b>（已按发票预填，只改错的）：</p>
+          <table class="tr-mini">
+            <tr><th>季度 ≤ 30 万<br>没开专票</th><td>销售额填<b>免税栏</b>（新表「未达到起征点免税销售额」；旧表公司第 10 栏「小微企业免税销售额」）→ 应交 <b>0</b></td></tr>
+            <tr><th>季度 ≤ 30 万<br>开了专票</th><td>专票填「增值税专用发票不含税销售额」，按 <b>1%</b> 交；其余填免税栏</td></tr>
+            <tr><th>季度 ＞ 30 万</th><td><b>全部销售额</b>填「应征增值税不含税销售额（3% 征收率）」，× <b>1%</b>（系统按 3% 算出，再少征 2%）</td></tr>
+          </table>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-main.webp" decoding="async" alt="新版增值税申报表主表：全部销售额 200000，未达到起征点免税销售额 100000，应纳税额 1000，提交申报按钮"><figcaption><b>主表示例：</b>10 万专票 + 10 万普票 → 交 1,000 元 + 附加税 25 元 = 1,025 元</figcaption></figure>
+          </div>
+          <p><b>③ 核对减免和附加税</b>：系统一般自动带出（专票减按 1%、六税两费（城建税等 6 税 + 2 项附加）减半、季 ≤ 30 万免两项附加），核对【增值税减免税申报明细表】【附列资料（三）】（附加税费表）即可。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-exempt.webp" decoding="async" alt="增值税减免税申报明细表：减税项目为小规模纳税人减按1%征收，免税项目为未达起征点免征增值税"><figcaption><b>减免税申报明细表：</b>系统带出，核对即可</figcaption></figure>
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-surcharge.webp" decoding="async" alt="附列资料（三）附加税费情况表：城建税、教育费附加、地方教育附加，减征比例 50%"><figcaption><b>附加税费情况表：</b>六税两费（6 税 + 2 项附加）减半 50%，两项附加为 0</figcaption></figure>
+          </div>
+          <p><b>④ 提交缴款</b>：核对「本期应补（退）税费额」→【提交申报】→ 输入「真、实、责、任」→【确定】→ 申报成功 →【立即缴款】。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-confirm.webp" decoding="async" alt="信息确认弹框：依次输入真、实、责、任四个字，点确定提交申报"><figcaption><b>信息确认：</b>依次输入「真」「实」「责」「任」→【确定】</figcaption></figure>
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-success.webp" decoding="async" alt="申报成功页面：应补税费 1025 元，立即缴款按钮用红框标出"><figcaption><b>申报成功：</b>有税款点【立即缴款】</figcaption></figure>
+          </div>
+          <div class="tr-warn"><b>记住：</b>专票不免税；超 30 万<b>全额计税</b>。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">4</span><span class="tr-step-t"><strong>报企业所得税（电子税务局，按季预缴）</strong><small>先报财报；小型微利 5% 系统自动算</small></span><span class="tr-step-tags"><span class="tr-tag">约 15 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>先报财报（很多人漏掉）</b>：<span class="tr-path">我要办税 › 税费申报及缴纳 › 财务报表报送</span> → 选本属期 → 在线填资产负债表、利润表 → 提交。没报就进企业所得税，系统弹提示：点【去报送】先补，或【继续办理】。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="江苏"><img loading="lazy" src="assets/tax-filing/cit-precheck.webp" decoding="async" alt="企业所得税申报前检测完成页面：提示未报送本属期财务报表，可点去报送或继续办理"><figcaption><b>检测完成：</b>未报财报提示先【去报送】，也可【继续办理】</figcaption></figure>
+          </div>
+          <p><b>入口：</b><span class="tr-path">我要办税 › 税费申报及缴纳 › 居民企业（查账征收）企业所得税月（季）度申报</span>；或【我的待办】→ 填写申报表。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="江苏"><img loading="lazy" src="assets/tax-filing/cit-menu.webp" decoding="async" alt="我要办税菜单：税费申报及缴纳下，居民企业查账征收企业所得税月（季）度申报用红框标出"><figcaption><b>红框处为入口</b></figcaption></figure>
+          </div>
+          <p><b>① 优惠及附报事项</b>：从业人数、资产总额（万元）填季初、季末；「国家限制或禁止行业」选「否」，符合条件「小型微利企业」自动显示「是」，不用备案。附报事项 1「职工薪酬」填<b>本年累计</b>；事项 3「资产损失」必选。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="江苏"><img loading="lazy" src="assets/tax-filing/cit-basic.webp" decoding="async" alt="企业所得税预缴申报表优惠及附报事项：从业人数、资产总额万元、小型微利企业自动判断、职工薪酬、出口方式、资产损失"><figcaption><b>优惠及附报事项：</b>人数、资产总额填准；小型微利自动判断；职工薪酬填本年累计</figcaption></figure>
+          </div>
+          <p><b>② 主表照利润表填本年累计</b>：</p>
+          <table class="tr-mini">
+            <tr><th>第 1、2 行</th><td>营业收入、营业成本（本年累计）</td></tr>
+            <tr><th>第 18 行</th><td>利润总额（亏损填负数）</td></tr>
+            <tr><th>第 25 行</th><td>实际利润额</td></tr>
+            <tr><th>第 28.1 行</th><td>小型微利减免所得税额（系统自动：实际利润额 × 20%）</td></tr>
+            <tr><th>第 32 行</th><td>本期应补（退）所得税额</td></tr>
+            <tr><th>举例</th><td>累计利润 10 万元 → 应纳 2.5 万 − 减免 2 万 = <b>实缴 0.5 万元（5%）</b></td></tr>
+          </table>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="江苏"><img loading="lazy" src="assets/tax-filing/cit-main.webp" decoding="async" alt="企业所得税主表第22至31行：免税收入、所得减免、减免所得税额、抵免所得税额旁的填写优惠事项按钮用红框标出"><figcaption><b>第 22–31 行：</b>有优惠才点【填写优惠事项】；小微减免在 28.1 行自动带出</figcaption></figure>
+          </div>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="江苏"><img loading="lazy" src="assets/tax-filing/cit-submit.webp" decoding="async" alt="企业所得税主表末尾：实际应补退所得税额，右下角提交申报按钮"><figcaption><b>主表末尾：</b>核对「实际应补（退）所得税额」→【提交申报】</figcaption></figure>
+          </div>
+          <p><b>③ 提交</b>：提示「营业收入小于同期增值税销售额」时，核对无误点【确定无误】写原因；再输入「真、实、责、任」→【确定】→ 申报成功 → 缴款。</p>
+          <div class="tr-tip"><b>亏损也要报：</b>利润总额填负数，应补 0；不报会逾期。不符合小微（所得额超 300 万、人数超 300 人或资产超 5000 万）按 25% 预缴；小微条件见第 2 步 ④。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">5</span><span class="tr-step-t"><strong>缴款、查结果；有员工按月报工资个税</strong><small>扣款成功才算报完</small></span><span class="tr-step-tags"><span class="tr-tag">约 10 分钟</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>缴款</b>：申报成功页点【立即缴款】；或 <span class="tr-path">我要办税 › 税费申报及缴纳 › 税费缴纳</span> → 勾选未缴记录 → 选方式 → 立即缴款。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-pay.webp" decoding="async" alt="税费缴纳页面：微信支付宝、银联缴款、银行端查询缴款、云闪付等支付方式，立即缴款按钮用红框标出"><figcaption><b>税费缴纳：</b>缴完回【我的待办】看状态变「已申报」</figcaption></figure>
+          </div>
+          <p><b>查结果、留凭证</b>：<span class="tr-path">我要查询 › 申报信息查询</span>；完税证明在 <span class="tr-path">我要办税 › 证明开具 › 税收完税证明</span> 开具。</p>
+          <div class="tr-sep"></div>
+          <p><b>有员工：工资个税按月报</b>（扣缴端）次月 15 日前：人员信息采集 → 综合所得申报 → 税款计算 → 提交申报 → 税款缴纳。首次使用看 02 板块。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot" data-prov="山西"><img loading="lazy" src="assets/tax-filing/payroll-home.webp" decoding="async" alt="自然人电子税务局扣缴端首页：常用功能人员信息采集、综合所得申报、税款缴纳"><figcaption><b>扣缴端首页：</b>先「人员信息采集」，再「综合所得申报」，每月报一次</figcaption></figure>
+          </div>
+          <div class="tr-warn"><b>2026 年 3 月起：</b>每月 5,000 元减除费用按实际申报月份累计——没发工资的月份也建议<b>零申报</b>，否则当月额度作废。</div>
+          <p style="margin-top:10px"><b>年度别忘：</b>企业所得税汇算（次年 5 月 31 日前）；员工综合所得汇算（次年 3 月 1 日—6 月 30 日，员工个人办）。</p>
+        </div>
+      </details>
+
+      <p class="tr-shot-src">截图为全国统一规范电子税务局、自然人电子税务局（扣缴端）真实界面（示例数据）：上海税务（2026-08）、江苏税务（2026）、山西税务（2026-07）；图左上角为省份来源；敏感信息已遮挡，各省菜单名与表样略有差异，以实际页面为准。</p>
+    </section>
+  </div>
+
+  <!-- ==================== 共用折叠区 ==================== -->
+  <section class="card tr-fold">
+    <details id="tfGapFold">
+      <summary><span><strong>这页没写到的 9 种情况</strong><small>对号入座，按一句话去办</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <table class="tr-rescue">
+          <tr><th>情形</th><th>怎么办</th></tr>
+          <tr><td>跨区域（建筑服务等）预缴</td><td>按项目所在地预缴增值税，回机构所在地申报；电子税务局搜「跨区域涉税事项」办理，拿不准拨 12366</td></tr>
+          <tr><td>差额征税（劳务派遣、旅游等）</td><td>先在第 3 步《业务信息表》勾「扣除项目」，再填【附2 扣除项目明细】按差额计税</td></tr>
+          <tr><td>股东分红</td><td>税后利润分红按「利息、股息、红利所得」代扣 20% 个税，在自然人电子税务局（扣缴端）申报</td></tr>
+          <tr><td>不符合小型微利</td><td>年应纳税所得额超 300 万、从业人数超 300 人或资产总额超 5000 万：企业所得税按 25% 预缴，不享受 5%</td></tr>
+          <tr><td>以前季度企业所得税更正</td><td>电子税务局 › 税费申报及缴纳 › 申报更正与作废，选对应所属期更正；补税带出滞纳金</td></tr>
+          <tr><td>出口 / 出口免税</td><td>小规模出口货物一般免征增值税，在申报表「出口免税销售额」栏填报；免抵退只适用一般纳税人</td></tr>
+          <tr><td>其他免税项目（古旧图书、农产品等）</td><td>先在《业务信息表》勾「免税项目」，再到《增值税减免税申报明细表》选免税性质代码</td></tr>
+          <tr><td>发票红冲 / 跨月作废</td><td>在开票系统开红字发票冲减，按冲减后的净额申报；当月作废的发票不进申报（详见 05 开票业务）</td></tr>
+          <tr><td>经营所得年度汇算（B 表）</td><td>次年 3 月 31 日前，自然人电子税务局 › 经营所得（B 表）按年填报，多退少补；先把累计收入、成本填准</td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold" id="tf-special">
+    <details id="tfSpecialFold">
+      <summary><span><strong>特殊情况：零申报、定期定额、报错了怎么办</strong><small>四种最常见的情况，对号入座</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <p><b>① 零申报：没收入、没开票</b></p>
+        <ul>
+          <li>增值税销售额填 0；经营所得 A 表收入、成本填 0；企业所得税填实际数，应补 0；公司财务报表照报。</li>
+          <li><b>注意：</b>季度有收入没超 30 万要填免税销售额，<b>不算零申报</b>；填 0 属少报。</li>
+          <li>连续多期零申报会被重点关注。</li>
+        </ul>
+        <p><b>② 定期定额户（个体户常见）</b></p>
+        <ul>
+          <li>没超核定经营额、没开专票：系统<b>批量申报</b>，不用操作，建议登录核对。</li>
+          <li>超了或有未开票收入：<span class="tr-path">我要办税 › 税费申报及缴纳 › 定期定额户自行申报</span>。</li>
+        </ul>
+        <p><b>③ 报错了 / 比对不通过</b></p>
+        <ul>
+          <li>申报期内：<span class="tr-path">税费申报及缴纳 › 申报更正与作废</span> → 作废重报或更正。</li>
+          <li>过了申报期：同入口选所属期 →【更正】→ 补税带出滞纳金；多缴可抵下期或退税。</li>
+          <li>提示「申报比对不通过」（申报数据和发票数据对不上）：先【修改报表】；强制类且确认无误才【强制提交】，写原因、传佐证。</li>
+        </ul>
+        <div class="tr-shots one">
+          <figure class="tr-shot" data-prov="上海"><img loading="lazy" src="assets/tax-filing/vat-compare.webp" decoding="async" alt="申报比对不通过弹窗：列出不通过原因，底部有强制提交和修改报表两个按钮"><figcaption><b>比对不通过：</b>先【修改报表】；确认无误才【强制提交】</figcaption></figure>
+        </div>
+        <p><b>④ 逾期了</b></p>
+        <ul>
+          <li>尽快补报补缴：按日加收<b>万分之五</b>滞纳金；可能处 2,000 元以下罚款（情节严重 2,000–10,000 元），影响纳税信用。</li>
+          <li>被认定「非正常户」需到主管税务机关解除；拿不准打 12366。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold">
+    <details id="tfPayrollFold">
+      <summary><span><strong>有员工：工资个税每月怎么报（5 步）</strong><small>没员工不用看；个体户、公司有雇员都适用</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <div class="tr-tip"><b>提醒：</b>扣缴端用<b>个税 APP 账号 + 申报密码</b>（不是电子税务局密码），仅支持 <b>Windows</b>；会计先在个税 APP 被授权（见 02 板块）。</div>
+        <ol>
+          <li><b>人员信息采集</b>：添加或导入员工 →【报送】。</li>
+          <li><b>专项附加扣除</b>：【专项附加扣除信息采集】→【下载更新】。</li>
+          <li><b>综合所得申报</b>：填「本期收入」、三险一金 →【税款计算】。</li>
+          <li><b>提交申报</b>：核对税额 →【提交申报】→ 有税款去【税款缴纳】。</li>
+          <li><b>截止</b>：次月 15 日前（节假日顺延）。<b>没发工资的月份也零申报</b>——2026 年 3 月起 5,000 元减除费用按实际申报月份累计，不申报当月作废。</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold">
+    <details id="tfSmallTaxFold">
+      <summary><span><strong>印花税、房产税这些小税种要报吗？</strong><small>看有没有税种认定，有就按期报</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <p>查【我的待办】或 <span class="tr-path">我要查询 › 一户式查询 › 纳税人信息查询 › 税费种认定信息（税局核定的税种清单）</span>：<b>有认定按期报，没认定不用报</b>。</p>
+        <ul>
+          <li><b>印花税：</b>签合同、营业账簿等要交；合同按季或按次、账簿按年（以认定为准）；小规模、小微企业、个体户减半（至 2027-12-31）。</li>
+          <li><b>房产税、城镇土地使用税：</b>自有房产 / 土地才涉及，按当地认定申报。</li>
+          <li>已认定的税种本期为 0 也要零申报。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold">
+    <details id="tfRescueFold">
+      <summary><span><strong>卡住了怎么办？</strong><small>12 个常见卡点，对号入座</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <table class="tr-rescue">
+          <tr><th>现象</th><th>这样处理</th></tr>
+          <tr><td>首页看不到要报的税</td><td>顶部搜功能名，或走【我要办税 › 税费申报及缴纳】；查税费种认定信息</td></tr>
+          <tr><td>预填收入跟我算的不一样</td><td>预填只取开票数据；用「全量发票查询」核对，未开票自己补</td></tr>
+          <tr><td>没超 30 万怎么还有税</td><td>专票部分按 1% 交，普票和未开票仍免</td></tr>
+          <tr><td>超 30 万税额比预想多</td><td>全额计税（全部销售额 × 1%），不是只交超出部分</td></tr>
+          <tr><td>提示申报比对不通过</td><td>数据与发票对不上：看原因 →【修改报表】；强制类且无误才【强制提交】，写原因传资料</td></tr>
+          <tr><td>附加税金额不对</td><td>看六税两费（6 税 + 2 项附加）是否减半、季 ≤ 30 万是否免两项附加</td></tr>
+          <tr><td>「是否均在综合所得中扣除」选什么</td><td>没工资选「否」；有工资可选「是」</td></tr>
+          <tr><td>经营所得收入填了单季数</td><td>填本年 1 月至本期累计数；所属期别选错</td></tr>
+          <tr><td>经营所得减免没带出</td><td>查征收方式、所属期；仍没有打 12366</td></tr>
+          <tr><td>扣款失败 / 余额不足</td><td>去【税费缴纳】重缴，可换微信 / 支付宝 / 银联</td></tr>
+          <tr><td>过了申报期 / 忘了报</td><td>尽快补报补缴，滞纳金每日万分之五，可能罚款并影响信用</td></tr>
+          <tr><td>要打完税证明</td><td>我要办税 › 证明开具 › 税收完税证明</td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold" id="tf-policy">
+    <details id="tfPolicyDetails">
+      <summary><span><strong>政策依据（仅作引用）</strong><small>文号、施行日期与官方原文链接</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <ul class="tr-policy-list">
+          <li><b>财政部 税务总局公告 2026 年第 10 号</b>：起征点月 10 万元 / 季 30 万元；3% 征收率减按 1%，至 2027-12-31。<a href="https://www.mof.gov.cn/jrttts/202602/t20260203_3983175.htm" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>国家税务总局公告 2026 年第 4 号</b>：未达起征点可放弃免税开专票；减按 1% 的按 1% 开票；2026-01-01 施行。<a href="https://anhui.chinatax.gov.cn/art/2026/1/30/art_10531_1292671.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>国家税务总局公告 2026 年第 6 号及解读</b>：旧表企业填第 10 栏「小微企业免税销售额」、个体户填第 11 栏「未达起征点销售额」；未开票收入补录口径。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100015/c5247510/content.html" target="_blank" rel="noopener">官方解读</a></li>
+          <li><b>国家税务总局公告 2026 年第 24 号</b>：2027-01-01 起，所属期在 2027 年后的启用新版申报表（新增《业务信息表》）。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>财政部 税务总局公告 2023 年第 12 号</b>：个体户年应纳税所得额 200 万元以内部分减半；六税两费减半；小型微利实际税负 5%；至 2027-12-31。<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>国家税务总局公告 2025 年第 17 号</b>：新版企业所得税预缴申报表（A200000），2025-10-01 起施行；新增职工薪酬、出口方式等附报事项。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5241820/content.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>税总办征科函〔2026〕52 号</b>：2027 年征期（1 月 20 日、4 月 20 日、7 月 15 日、10 月 26 日等）。<a href="https://fgk.chinatax.gov.cn/zcfgk/c102424/c5254657/content.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>税总办征科函〔2025〕64 号</b>：2026 年各月申报纳税期限。<a href="https://shanxi.chinatax.gov.cn/zdgk/detail/lf-11426010000-545-1815896" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>财税〔2016〕12 号</b>：月销售额 ≤ 10 万元（季 ≤ 30 万元）免征教育费附加、地方教育附加。<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203698/content.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《税收征收管理法》第 32 条、第 62 条</b>：滞纳金每日万分之五；逾期申报的罚款。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《个人所得税法》第 12 条；经营所得 A 表填表说明</b>：季度终了后 15 日内预缴，次年 3 月 31 日前汇算。<a href="https://12366.chinatax.gov.cn/fwtz/print?bh=0000000002019020300012&iszs=1" target="_blank" rel="noopener">填表说明</a></li>
+        </ul>
+        <p class="tr-note" style="margin-top:10px">仅作政策引用；以本省电子税务局、主管税务机关最新口径为准。菜单名各省略有不同，找不到就搜功能名或拨 12366。</p>
+      </div>
+    </details>
+  </section>
+
+  </div><!-- /.tr-wrap -->
+
 </section>
 
 <!-- ======================= 其余 5 个待填充板块容器 ======================= -->

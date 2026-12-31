@@ -17,7 +17,7 @@ const report = [];
 const pass = (m) => { report.push(m); console.log('PASS ' + m); };
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   await ctx.route('https://**', r => r.abort());
   const page = await ctx.newPage();

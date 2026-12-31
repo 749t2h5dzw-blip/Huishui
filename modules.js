@@ -15,6 +15,7 @@
   var STORAGE_PROFILE = 'qingshisuan-reg-profile-v1';
   var STORAGE_PROVINCE = 'qingshisuan-reg-province-v1';
   var STORAGE_TR_SUBJECT = 'qingshisuan-taxreg-subject-v1';
+  var STORAGE_TF_SUBJECT = 'qingshisuan-taxfiling-subject-v1';
 
   function $(id) { return document.getElementById(id); }
   function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -46,18 +47,7 @@
     {
       key: 'tax-reg', no: '02', name: '税务登记', filled: true
     },
-    {
-      key: 'tax-filing', no: '03', name: '税务申报', filled: false,
-      summary: '面向老板与财务的日常按期申报板块。本板块框架已就位，后续将按电子税务局最新申报表版本逐项核验填充。',
-      plans: [
-        { t: '增值税及附加税费申报', d: '拟梳理：小规模纳税人按季/按月申报口径、免税与减按征收开票对应填报栏次（正式填充时核对最新公告税率与期限）。' },
-        { t: '企业所得税预缴与汇算', d: '拟梳理：有限公司季度预缴申报与年度汇算清缴时间表、小型微利企业填报要点。' },
-        { t: '经营所得个人所得税申报', d: '拟梳理：个体户、个人独资企业经营所得预缴与年度汇算清缴、扣除与减免填报。' },
-        { t: '印花税及其他小税种申报', d: '拟梳理：营业账簿印花税按年申报、其他税费按期申报与零申报操作。' },
-        { t: '电子税务局实操与更正', d: '拟梳理：电子税务局申报全流程、申报作废与更正申报、税款缴纳与凭证打印。' },
-        { t: '零申报误区与逾期后果', d: '拟梳理：长期零申报风险监控口径、逾期申报罚款与纳税信用影响。' }
-      ]
-    },
+    { key: 'tax-filing', no: '03', name: '税务申报', filled: true },
     {
       key: 'annual-report', no: '04', name: '工商年报申报', filled: false,
       summary: '聚焦国家企业信用信息公示系统的年度报告与即时信息公示。本板块框架已就位，正式填充内容后续补充。',
@@ -115,7 +105,7 @@
   /* 主菜单卡片一句话说明（仅主菜单使用，不改动 8 个页签与 6 个占位页） */
   var HOME_DESC = {
     reg: '选有限公司还是个体户，照着 6 步把执照办下来。',
-    'tax-reg': '领照后 30 天内做一次“信息确认”：个体户、公司分开看，每步配操作截图。',
+    'tax-reg': '领照后 30 日内做一次“信息确认”：个体户、公司分开看，每步配操作截图。',
     'tax-filing': '增值税、企业所得税、经营所得个税按季怎么报、填哪张表。',
     'annual-report': '每年 1–6 月工商年报：怎么填、异常名录怎么移出。',
     invoicing: '数电发票怎么开、红冲、额度不够怎么办。',
@@ -131,10 +121,10 @@
       badge: '合伙、投标、融资、做大选它',
       rows: [
         ['责任', '按认缴出资比例承担有限责任，最多赔掉认缴的钱'],
-        ['注册资本', '认缴制，5 年内按股份占比把投资款汇入公户'],
+        ['注册资本', '认缴制：股东按认缴出资额，自公司成立之日起 5 年内缴足（货币或非货币财产均可）'],
         ['适合', '几个人合伙；招投标、接大企业订单；要融资做大']
       ],
-      tag: '个体户不能直接当公司股东；公户的钱不能随便转老板私卡。',
+      tag: '个体户本身不能以“个体户”名义持股，要入股公司需以经营者本人作为股东；公户的钱不能随便转老板私卡。',
       advice: '几个人合伙、要投标签大合同、打算融资做大 → 选有限公司。'
     },
     individual: {
@@ -145,51 +135,38 @@
         ['注册资本', '不用填，也不用实缴'],
         ['适合', '一个人或夫妻开店、餐饮、网店，做散客生意']
       ],
-      tag: '个体户不能作为股东入股公司。',
+      tag: '个体户不是法人，不能以“个体户”名义持股；要入股公司，以经营者本人作为股东。',
       advice: '自己或夫妻开小店、做餐饮、开网店，做散客生意 → 选个体户最省事。'
     }
   };
 
-  /* ---------- 第 2 步向导：三个小问题（只影响材料清单，不影响税额） ---------- */
+  /* ---------- 第 2 步向导：个体户只问经营场地（只影响材料清单；本站为自助办理，不设代办/中介选项） ---------- */
   var WIZ_QUESTIONS = [
     {
       key: 'venue', label: '经营场地', for: ['individual'],
       options: [{ v: 'physical', t: '有实体店/仓库' }, { v: 'online', t: '纯网店（没有实体场地）' }]
-    },
-    {
-      key: 'form', label: '组成形式', for: ['individual'],
-      options: [{ v: 'personal', t: '个人经营' }, { v: 'household', t: '家庭经营' }]
-    },
-    {
-      key: 'help', label: '谁来办', for: ['company', 'individual'],
-      options: [{ v: 'self', t: '自己办' }, { v: 'agent', t: '找代办/中介' }]
     }
   ];
   var WIZ_HINTS = {
-    venue: { online: '纯网店：用平台出具的“网络经营场所证明”，向经营者住所所在地登记。' },
-    form: { household: '家庭经营：要填参加经营的家庭成员信息，全体成员都要签名。' },
-    help: { agent: '找代办：要签授权委托书，中介须在登记系统备案代理身份。' }
+    venue: { online: '纯网店：用平台出具的“网络经营场所证明”，向经营者住所所在地登记；登记后经营范围会标注“（仅通过网络开展经营活动）”，属正常。' }
   };
 
   /* ---------- 第 2 步：材料清单（按主体 + 向导答案动态筛选） ---------- */
   var MATERIALS = {
     company: [
       { id: 'c-1', title: '全体股东身份证照片', tip: '手机拍正反面；法人股东交营业执照照片' },
-      { id: 'c-2', title: '注册地址证明：房产证 + 租赁合同', tip: '自有房只交房产证；园区/挂靠地址让园区或代办提供证明；住宅需有利害关系业主同意' },
-      { id: 'c-3', title: '法代、监事、财务负责人、联络员人选及身份证、实名手机号', tip: '股东可兼任；但法代/董事/经理不能兼任监事，小公司可全体股东同意不设监事' },
-      { id: 'c-4', title: '公司章程', tip: '系统自动生成模板，全体股东电子签，不用自己写' },
-      { id: 'c-5', title: '授权委托书（找代办才要）', tip: '自己办不用；找中介要签协议，中介须在登记系统备案代理身份', when: function (p) { return p.help === 'agent'; } }
+      { id: 'c-2', title: '注册地址证明：房产证 + 租赁合同', tip: '自有房只交房产证；园区/挂靠地址由园区提供证明；住宅需有利害关系业主同意；多地可用“住所（经营场所）申报承诺书”替代房产证，以当地登记系统为准' },
+      { id: 'c-3', title: '法代、监事、财务负责人、联络员人选及身份证、实名手机号', tip: '股东可兼任；但董事、高级管理人员（经理、财务负责人等）不能兼任监事；规模较小或股东人数较少的公司，经全体股东一致同意可以不设监事' },
+      { id: 'c-4', title: '公司章程', tip: '系统自动生成模板，全体股东电子签，不用自己写' }
     ],
     individual: [
       { id: 'i-1', title: '经营者身份证正反面照片 + 本人实名手机号', tip: '拍清楚，四角都在画面内' },
-      { id: 'i-2', title: '经营场所证明：房产证 + 租赁合同', tip: '住宅开店需有利害关系业主同意；餐饮要有实际场地', when: function (p) { return p.venue !== 'online'; } },
-      { id: 'i-3', title: '平台出具的“网络经营场所证明”', tip: '纯网店才要：找平台客服或商家后台开；向经营者住所所在地登记', when: function (p) { return p.venue === 'online'; } },
-      { id: 'i-4', title: '家庭经营：户口簿/结婚证 + 参加经营家人身份证', tip: '家庭经营才要：全体参加成员都要签名', when: function (p) { return p.form === 'household'; } },
-      { id: 'i-agent', title: '授权委托书（找代办才要）', tip: '自己办不用；找中介要签协议，中介须在登记系统备案代理身份', when: function (p) { return p.help === 'agent'; } }
+      { id: 'i-2', title: '经营场所证明：房产证 + 租赁合同', tip: '住宅开店需有利害关系业主同意；餐饮要有实际场地；多地可用“住所（经营场所）申报承诺书”替代房产证，以当地登记系统为准', when: function (p) { return p.venue !== 'online'; } },
+      { id: 'i-3', title: '平台出具的“网络经营场所证明”', tip: '纯网店才要：找平台客服或商家后台开；向经营者住所所在地登记', when: function (p) { return p.venue === 'online'; } }
     ]
   };
 
-  /* 领照后再办：注册时不交，不计入材料进度 */
+  /* 领照后再办：注册时不交，不计入材料进度（仅个体工商户展示，公司不显示） */
   var LATER_MATERIALS = [
     { title: '餐饮 / 现制现售食品', tip: '拿照后办《食品经营许可证》（需现场核查）；只卖预包装食品做备案即可' },
     { title: '卖烟', tip: '拿照后向烟草专卖局申请《烟草专卖零售许可证》' },
@@ -206,15 +183,39 @@
 
   /* 第 3 步折叠的“填表照抄卡”：只列最容易填错的字段 */
   var FIELD_CARD = [
-    { for: ['company', 'individual'], k: '名称', v: '公司：城市 + 字号 + 行业 + 有限公司（例：杭州晨光商贸有限公司）；个体户：城市 + 字号 + 行业 +（个体工商户），也可以不起名字。先在系统里做名称自主申报，被占用就换备选字号。' },
+    { for: ['company', 'individual'], k: '名称', v: '公司：城市 + 字号 + 行业 + 有限公司（例：杭州晨光商贸有限公司）；个体户：城市 + 字号 + 行业 +（个体工商户），也可以不起名字。行政区划写到县/区级，用市辖区名称要冠上所属设区市名（例：杭州市西湖区…）。先在系统里做名称自主申报，被占用就换备选字号。' },
     { for: ['company', 'individual'], k: '住所 / 经营场所', v: '写到门牌号（如“XX 区 XX 路 88 号 3 楼 305”），和房产证或租赁合同完全一致；住宅改经营要经有利害关系业主一致同意。个体户“经营者住所”和“经营场所”是两栏，别填成一个。' },
     { for: ['company', 'individual'], k: '经营范围', v: '在系统里搜关键词勾选标准条目，例如“商贸服务”“食品销售”“餐饮服务”；按实际主营选，别乱勾许可项目（许可项目要拿照后再办证）。' },
-    { for: ['company'], k: '注册资本与出资期限', v: '填认缴总额（写 10 万不丢人，认缴额就是责任上限）。各股东按占比 5 年内缴足；出资期限写“自公司成立之日起 X 年”或起止日期，起始日不能晚于登记日。' },
+    { for: ['company'], k: '注册资本与出资期限', v: '填认缴总额（写 10 万不丢人，认缴额就是责任上限）。股东按认缴出资额，自公司成立之日起 5 年内缴足（货币或实物、知识产权等非货币财产均可）；出资期限写“自公司成立之日起 X 年”或起止日期，起始日不能晚于登记日。' },
     { for: ['individual'], k: '经营场所面积 / 从业人数', v: '按实际填（如 60 平方米 / 2 人）。个体户没有注册资本栏，不用填也不用实缴。' },
     { for: ['company', 'individual'], k: '联络员', v: '1–3 名，第 1 名必填；填实名手机号，并在系统里指定 1 人代表公司登录公示系统。' }
   ];
 
-  /* ---------- 6 步实操流程（每步随主体切换） ---------- */
+  /* ---------- 01 注册执照配图：真实政务系统界面 + 红框标注（姓名/证件号/手机号已打码，名称/金额仅作演示） ---------- */
+  function regShot(file, alt, cap) {
+    var hd = file.replace(/\.jpg$/, '.webp');
+    return '<figure class="tr-shot"><img src="assets/reg/' + file + '" data-hd="assets/hd/reg/' + hd + '" decoding="async" alt="' + escapeHtml(alt) + '"><figcaption>' + cap + '</figcaption></figure>';
+  }
+  function regShots(list, cls) {
+    return '<div class="tr-shots' + (cls ? ' ' + cls : '') + '">' + list.map(function (it) { return regShot(it[0], it[1], it[2]); }).join('') + '</div>';
+  }
+  var REG_VERIFY_PHONE = [
+    ['verify-todo.jpg', '支付宝“登记注册身份验证”小程序首页：显示“已验证”，红框标出“查看待办事项”按钮', '<b>手机端实名认证：</b>支付宝搜「登记注册身份验证」小程序（或直接扫平台弹出的码）→ 填姓名、身份证号 →【查看待办事项】→ 找到你这笔业务点【业务确认】。'],
+    ['verify-sign.jpg', '“登记注册身份验证”小程序核验信息页：显示申请时间，页面下方“请签字以完成核验”签名框，红框标出“确认”按钮', '<b>刷脸后手写签名：</b>人脸识别通过 → 在签名框手写本人姓名 →【确认】，页面显示「核验完成」即可。']
+  ];
+  var REG_ELICENSE_PHONE = [
+    ['elicense-face.jpg', '电子营业执照小程序“申请使用”页：人脸识别验证身份信息，绿色“下一步”按钮', '<b>① 人脸识别：</b>微信 / 支付宝搜「电子营业执照」小程序 →【下载执照】→ 填姓名、身份证号 → 人脸识别。'],
+    ['elicense-place.jpg', '电子营业执照小程序“公司列表”：选择企业登记地（各省份按钮）', '<b>② 选登记地：</b>点你执照的登记省份。'],
+    ['elicense-done.jpg', '电子营业执照小程序“下载成功”提示：初始密码 123456，提示及时修改密码', '<b>③ 下载成功：</b>选中你的企业 → 阅读声明 →【下载】。初始密码 <b>123456</b>，进去先改密码。']
+  ];
+  function regEntryShots() {
+    return regShots([
+      ['entry-national.jpg', '全国经营主体登记注册服务网首页：“经营主体登记服务”下的“我要开办”按钮被红框标出', '<b>电脑打开全国入口：</b>搜索“全国经营主体登记注册服务网”（dj.samr.gov.cn）→ 点红框【我要开办】。也可以直接在本省政务服务网 / 省市场监管局官网搜“企业开办一网通办”。'],
+      ['entry-province.jpg', '全国平台“我要开办”省份选择页：顶部是注册登记、公章刻制、社保登记、公积金、银行预约开户、申领发票六个图标，下方按华北、东北、华东等列出各省份按钮', '<b>选你所在省份：</b>点省份名会自动跳到本省企业开办平台。顶部「一窗申请、一次领取」＝ 领照时能一起勾办的 6 件事：注册登记、公章刻制、社保登记、公积金、银行预约开户、申领发票。']
+    ], 'one');
+  }
+
+  /* ---------- 6 步实操流程（每步随主体切换，每步都配真实界面截图） ---------- */
   var STEPS = [
     {
       id: 1, title: '定主体、想好名字', time: '10 分钟',
@@ -222,15 +223,32 @@
       body: function (lic) {
         if (lic === 'company') {
           return '<p>公司名称固定四段：<b>城市 + 字号 + 行业 + 有限公司</b>（例：杭州晨光商贸有限公司）。准备 2–3 个备选字号（如“晨光”“晨晖”），提前定好：几个股东、各自认缴出资多少和占比、谁当法代/监事/财务负责人。</p>' +
-            '<div class="step-tip">名字被占用就换下一个备选字号；行业写主营业务（贸易、科技、餐饮等）。</div>';
+            '<div class="step-tip">名字被占用就换下一个备选字号；行业写主营业务（贸易、科技、餐饮等）；行政区划写到县/区级，用市辖区名称要冠上所属设区市名（例：杭州市西湖区…）。</div>' +
+            regShots([
+              ['name-co.jpg', '公司名称自主申报页：行政区划、字号、行业、组织形式四栏；红字标出“填入行政区划”“填入字号、行业、组织形式”“点击检查是否可用”', '<b>① 名称四段式：</b>行政区划（选到市 / 区）→ 字号（2 个字以上，如“晨光”）→ 行业（如“商贸”“餐饮”）→ 组织形式（如“有限公司”）；点【检查是否可用】，通过后【保存并下一步】。'],
+              ['type-co.jpg', '名称申报中点“下一步”后弹出企业类型与组织形式选择框，红框标出“有限责任公司”等选项并附红字说明', '<b>② 选企业类型：</b>几个自然人合伙 →「有限责任公司（自然人投资或控股）」；一个人独资 →「一人有限责任公司」；法人股东控股 →「其他有限责任公司」。']
+            ]);
         }
-        return '<p>个体户名称格式：<b>城市 + 字号 + 行业 + （个体工商户）</b>，也可以不起名字。准备 2–3 个备选字号，想清楚选“个人经营”还是“家庭经营”（家庭经营要填参加经营家人信息并共同签名）。</p>' +
-          '<div class="step-tip">名字被占用就换下一个备选字号；个体户名字里要有“（个体工商户）”四个字。</div>';
+        return '<p>个体户名称格式：<b>城市 + 字号 + 行业 + （个体工商户）</b>，也可以不起名字。准备 2–3 个备选字号；个体户按“个人经营”登记，经营者本人办理即可。</p>' +
+          '<div class="step-tip">名字被占用就换下一个备选字号；个体户名字结尾要有“（个体工商户）”五个字；行政区划写到县/区级，用市辖区名称要冠上所属设区市名。</div>' +
+          regShots([
+            ['name-ind.jpg', '个体工商户名称申报页：名称行政区划“定西市 / 安定区 / 福台路街道”、名称字号、行业表述、组织形式四栏和下方“请选择名称”、登记机关均用红框标出', '<b>名称自主申报（个体户）：</b>先选「名称行政区划」（选到区 / 县）→ 填「名称字号」（你的店名，2 个字以上）→ 选「行业表述」→ 选「组织形式」；在下方「请选择名称」里点系统拼好的完整名称（如“定西安定区XX餐饮店（个体工商户）”）→【下一步】。']
+          ], 'one');
       }
     },
     {
       id: 2, title: '按清单备齐材料', time: '半天', mats: true,
-      goal: '回答问题后照着清单拍照收集，只准备你真正要交的'
+      goal: '回答问题后照着清单拍照收集，只准备你真正要交的',
+      shots: function (lic) {
+        if (lic === 'company') {
+          return regShots([
+            ['mat-co.jpg', '公司设立“上传材料”页：材料清单列出公司登记（备案）申请书、公司章程、股东身份证明、住所使用证明等，每项右侧有“在线生成 / 上传”按钮', '<b>材料在「上传材料」页逐项传：</b>带 * 的必须传——身份证正反面、住所使用证明（房产证 + 租赁合同）、公司章程（系统自动生成后电子签名）等；传完状态会变成「已上传」。']
+          ]);
+        }
+        return regShots([
+          ['mat-ind-id.jpg', '添加人员弹窗：顶部红框“复用人员信息”，下方“上传身份证人像面 / 国徽面”，再填姓名、证件类型、证件号码、手机号', '<b>身份证这样传：</b>点「上传身份证人像面 / 国徽面」拍照；再填姓名、证件号、手机号。之前填过的人，点顶部【复用人员信息】可直接带入。地址证明（房产证 + 租赁合同，或纯网店的网络经营场所证明）同样先拍照备好。']
+        ]);
+      }
     },
     {
       id: 3, title: '网上填报设立申请', time: '20–30 分钟',
@@ -249,16 +267,23 @@
           '<p class="prov-print" id="regProvPrint">' + escapeHtml(provinceSummary()) + '</p>' +
           '<p class="prov-hint">打开政务服务网后，在页面顶部把地区切换到你所在省份，找“企业开办一网通办 / 企业设立登记”；电子税务局可从国家税务总局官网首页选择本省进入。</p>' +
         '</div>';
-        var stepsHtml;
+        var stepsHtml, shotsHtml;
         if (lic === 'company') {
           stepsHtml = '<ol>' +
             '<li>从上面的官方入口进入你所在省份的“政务服务网 / 企业开办一网通办”，用本人实名账号登录。</li>' +
             '<li>点“企业设立登记”→ 先做名称自主申报，输入备选字号。</li>' +
             '<li>填地址（写到门牌号，和房产证/租赁合同一致）；经营范围搜关键词勾选（如“商贸服务”“食品销售”）。</li>' +
-            '<li>填股东及出资比例、注册资本、法代、监事、联络员（可由全体股东同意不设监事）。</li>' +
+            '<li>填股东及认缴出资额、注册资本、法代、监事、联络员（经全体股东一致同意，也可以不设监事）。</li>' +
             '<li>上传身份证、地址证明照片 → 纸质执照选“邮寄”或“自取”，同时申领电子执照 → 提交。</li>' +
             '</ol>' +
-            '<div class="step-tip">注册资本要和各股东认缴能力匹配（写 10 万不丢人，别随手写 1000 万，认缴额度就是责任上限，且 5 年内要实缴到位）；经营范围按实际主营选，别乱勾许可项目。</div>';
+            '<div class="step-tip">注册资本要和各股东认缴能力匹配（写 10 万不丢人，别随手写 1000 万，认缴额度就是责任上限，且 5 年内要缴足）；经营范围按实际主营选，别乱勾许可项目。</div>';
+          shotsHtml = regShots([
+            ['entry-co.jpg', '河南省企业登记全程电子化服务平台首页：红框标出“个人登录”，红字提示新用户先下载掌上登记 APP 注册并实名认证', '<b>① 登录本省平台：</b>以河南省企业登记全程电子化服务平台为例 → 点【个人登录】，用手机 APP 扫码登录；新用户先【新用户注册】并完成实名认证。'],
+            ['basic-co.jpg', '公司设立“基本信息”页：企业住所地、注册资本、经营范围、登记机关等必填项，右侧红字提示“填写企业住所、注册资本信息”“点击添加经营范围”“根据行业类型和主营范围选择登记机关”', '<b>② 基本信息：</b>填企业住所地（写到门牌号，和房产证/租赁合同一致）、注册资本、登记机关；经营范围点「添加」去搜关键词勾选；填完【下一步】。'],
+            ['scope-co.jpg', '“添加经营范围规范表述”弹窗：左侧按行业列出可勾选的标准经营项目，右侧自动形成经营范围表述，红字提示“在左侧选择经营范围，右侧经营范围自动形成（经营范围首项与主营行业一致）”', '<b>③ 经营范围：</b>在左侧搜关键词（如“餐饮服务”“食品销售”）勾选标准条目，右侧自动生成规范表述；第一条要和主营行业一致；许可项目拿照后再去办证。'],
+            ['staff-co.jpg', '公司设立“人员信息”页：股东、董事 / 执行董事、监事、经理、联络员、财务负责人各栏，红框标出“新增”按钮并附红字说明', '<b>④ 人员信息：</b>按红框逐块点【新增】：股东（投资人）、董事 / 执行董事、监事、经理、联络员、财务负责人。股东可兼任；但董事、高级管理人员（经理、财务负责人等）不能兼任监事；规模较小或股东人数较少的公司，经全体股东一致同意可以不设监事。'],
+            ['charter-co.jpg', '公司设立“公司章程”页：红框标出“自动合成”选项，下方是系统生成的章程预览，红字提示“填写完毕后点击‘自动合成’，会自动生成并展示公司章程”', '<b>⑤ 公司章程：</b>选「自动合成」→ 点【自动合成】，系统按你填的信息生成章程；不用自己写，全体股东电子签名即可。']
+          ]);
         } else {
           stepsHtml = '<ol>' +
             '<li>从上面的官方入口进入你所在省份的“政务服务网 / 企业开办一网通办”，用本人实名账号登录。</li>' +
@@ -267,14 +292,22 @@
             '<li>填经营者、联络员信息；个体户<b>没有注册资本栏，不用填</b>。</li>' +
             '<li>上传身份证、地址证明照片 → 纸质执照选“邮寄”或“自取”，同时申领电子执照 → 提交。</li>' +
             '</ol>' +
-            '<div class="step-tip">“经营者住所”和“经营场所”是两栏，别填成一个；纯网店向经营者住所所在地登记；经营范围按实际主营选。</div>';
+            '<div class="step-tip">“经营者住所”和“经营场所”是两栏，别填成一个；纯网店向经营者住所所在地登记，登记后经营范围会标注“（仅通过网络开展经营活动）”，属正常；经营范围按实际主营选。</div>';
+          shotsHtml = regShots([
+            ['entry-ind.jpg', '甘肃政务服务网“特色服务”区：蓝色“高效办成一件事”横幅下方，红框标出“市场监管服务一网通办”入口', '<b>① 从本省政务服务网进（以甘肃为例）：</b>登录本省政务服务网 → 在「特色服务 / 高效办成一件事」里找【市场监管服务一网通办】→ 进【市场主体登记注册办理】→【企业开办一网通办】。'],
+            ['type-ind.jpg', '“业务办理选择”弹窗：红框标出“个体工商户”图标，旁边还有企业、农民专业合作社等选项', '<b>② 选主体类型：</b>弹窗里点【个体工商户】（红框）；公司就点【企业】。'],
+            ['basic-ind.jpg', '“个体工商户基本信息”表单：住所行政区划、申请机关、营业执照副本数、从业人数、组成形式（已选“个人经营”）、经营场所面积、经营方式等，红框标出“个人经营”“实体经营场所开展经营活动”等选项', '<b>③ 基本信息：</b>住所行政区划选到街道；组成形式选「个人经营」（红框）；经营方式按实际选（纯网店选“仅通过网络开展经营活动”）；经营场所面积、从业人数按实际填，再添加实体经营场所地址。'],
+            ['staff-ind.jpg', '“经营者”和“登记联络员信息”两个列表页，红框标出右侧“增加”“添加联络员”按钮', '<b>④ 经营者 / 联络员：</b>点红框【增加】/【添加联络员】，填经营者（本人）和联络员；联络员可以就是经营者本人。'],
+            ['mode-ind.jpg', '“后续办理方式”页：红框标出“全程网办（网上申报信息 + 网上提交材料 + 网上电子签名）”“不需要材料辅导”“到各登记机关领取纸质营业执照”等选项', '<b>⑤ 后续办理方式：</b>选「全程网办」＋「不需要材料辅导」；纸质执照选「到登记机关领取」或邮寄（个体户也可只领电子执照）→【下一步】。'],
+            ['mats-ind.jpg', '“材料预览”页：列出《个体工商户登记（备案）申请书》、经营者身份证明、经营场所使用文件等，红框标出“上传”按钮和“经营者住所相关文件”“经营场所使用文件”', '<b>⑥ 材料预览与提交：</b>系统自动生成申请书等；带 * 的「经营者住所相关文件」「经营场所使用文件」点【上传】（房产证、租赁合同拍照或 PDF）；核对无误点【提交】。']
+          ]);
         }
         var cardRows = FIELD_CARD.filter(function (f) { return f.for.indexOf(lic) >= 0; }).map(function (f) {
           return '<tr><th>' + escapeHtml(f.k) + '</th><td>' + escapeHtml(f.v) + '</td></tr>';
         }).join('');
         var card = '<details class="reg-field-card no-print"><summary>填表照抄卡（最容易填错的 ' + FIELD_CARD.filter(function (f) { return f.for.indexOf(lic) >= 0; }).length + ' 项，点开看）</summary>' +
           '<table class="field-card-table"><tbody>' + cardRows + '</tbody></table></details>';
-        return box + stepsHtml + card;
+        return box + regEntryShots() + stepsHtml + shotsHtml + card;
       }
     },
     {
@@ -282,12 +315,28 @@
       goal: '所有涉及人员在各自手机上扫脸、签名，然后提交',
       body: function (lic) {
         var who = lic === 'company'
-          ? '全体股东 + 法代 + 监事 + 联络员 + 经办人'
-          : '经营者 + 联络员（家庭经营全体参加成员）';
-        return '<p>提交后系统会发短信或二维码，需签名人员：<b>' + who + '</b>。</p>' +
+          ? '全体股东 + 法代 + 监事（不设监事则无）+ 联络员 + 经办人'
+          : '经营者 + 联络员';
+        var base = '<p>提交后系统会发短信或二维码，需签名人员：<b>' + who + '</b>。</p>' +
           '<ul><li>把链接/二维码转给对应的人，各自用本人手机扫码刷脸、电子签名。</li>' +
           '<li>全部签完后回到申请页面点提交，等待审核。</li></ul>' +
-          '<div class="step-tip">必须本人签，不要替签；股东有老人或外地人员的，提前教好手机操作。</div>';
+          '<div class="step-tip">必须本人签，不要替签；不设监事的公司没有监事签名；股东有老人或外地人员的，提前教好手机操作。</div>';
+        if (lic === 'company') {
+          return base +
+            regShots([
+              ['sign-co.jpg', '公司设立材料预览页：页面下方弹窗，红字提示“点击‘立刻签名’和‘实名认证’，用微信扫码签字”，二维码入口用红框标出', '<b>① 发起签名：</b>材料预览页点【签名】→ 弹出「签名 / 实名认证」二维码（红框）；把二维码发给需要签字的每个人。'],
+              ['submit-co.jpg', '签名列表页：每名人员显示“已签名 / 已认证”，下方红框标出变红的“提交”按钮', '<b>② 全部签完再提交：</b>名单里所有人都显示「已签名 / 已认证」后，点红框【提交】（按钮变红），申请才真正送审。']
+            ]) +
+            regShots(REG_VERIFY_PHONE, 'phone two');
+        }
+        return base +
+          regShots([
+            ['sign-entry-ind.jpg', '甘肃省市场监管局登记注册服务平台首页底部“我的服务”：红框标出“实名认证”“电子签名”两个入口', '<b>从平台首页进（以甘肃平台为例）：</b>下拉到「我的服务」，点红框【实名认证】用支付宝扫码核验身份；点【电子签名】找到你刚提交的业务。']
+          ], 'one') +
+          regShots(REG_VERIFY_PHONE, 'phone two') +
+          regShots([
+            ['sign-qr-ind.jpg', '电子签名弹窗示意（按原页面重绘）：页面中间显示签名二维码，红字提示“签名过程中请不要关闭二维码”，业务列表里的“签名”按钮用红框标出', '<b>微信扫码签名：</b>业务列表里点【签名】→ 弹出二维码（下图为界面示意）→ 用微信扫码 → 手机上勾选协议、预览文件、手绘签名 → 人脸认证，签名完成。']
+          ], 'one');
       }
     },
     {
@@ -300,36 +349,47 @@
           '<li><b>领电子执照：</b>' + who + '在微信/支付宝搜“电子营业执照”小程序，本人刷脸下载，立刻可用。</li>' +
           '<li><b>领纸质执照：</b>按提交时选的“邮寄”或到政务大厅自取。</li>' +
           '<li><b>被退回补正：</b>按短信提示改（最常见：地址证明照片糊、经营范围选错、身份证过期），改完重交即可。</li>' +
-          '</ul>';
+          '</ul>' +
+          regShots(REG_ELICENSE_PHONE, 'phone');
       }
     },
     {
-      id: 6, title: '领照后 30 天内必办这几件事', time: '按顺序办',
-      goal: '刻章、税务报到、开户、后置许可，别领完照就不管',
+      id: 6, title: '领照后 30 日内必办这几件事', time: '按顺序办',
+      goal: '刻章、税务信息确认、开户、后置许可，别领完照就不管',
       body: function (lic) {
         if (lic === 'company') {
           return '<ol>' +
-            '<li><b>刻章（1 天）：</b>公章、财务章、法代章。</li>' +
-            '<li><b>税务报到（领照 30 天内）：</b>登录电子税务局 →「一照一码户信息确认」→ 签三方扣税协议；带执照、法代/财务身份证、银行卡。之后没收入也要按期零申报。</li>' +
-            '<li><b>开对公账户（建议办）：</b>带执照、公章、法代身份证去银行开户；各股东按占比把认缴投资款从个人卡汇入公户，备注“投资款”。</li>' +
+            '<li><b>刻章（1 天，按需）：</b>公章、财务章、法代章；多地对新设企业首套印章免费，办之前先问当地政策。</li>' +
+            '<li><b>开对公账户（建议办）：</b>带执照、公章、法代身份证去银行开户；各股东按认缴出资额把投资款从个人卡汇入公户，备注“投资款”。暂时不开户，也可以先办下一步。</li>' +
+            '<li><b>税务信息确认（领照 30 日内，法定）：</b>登录电子税务局 →「一照一码户信息确认」→ 核对并补全信息 → 按需勾新办纳税人套餐；带执照、法代/财务负责人身份证、银行卡。之后没收入也要按期零申报。详细操作看「02 税务登记」板块的公司 5 步。</li>' +
+            '<li><b>存款账户账号报告（开户后 15 日内）：</b>在电子税务局做「存款账户账号报告」→ 再签三方扣税协议，验证通过即可；没签三方也能申报，申报后可选其他方式缴税。详细操作看「02 税务登记」板块的「特殊情况」折叠。</li>' +
             '<li><b>办后置许可（要经营才办）：</b>餐饮办《食品经营许可证》（需现场核查）；卖烟办烟草证；只卖预包装食品做备案；招人办社保登记。</li>' +
             '<li><b>明年 1–6 月报年报：</b>登录国家企业信用信息公示系统报送（刚领照当年不用报）。</li>' +
             '</ol>' +
+            regShots([
+              ['after-chop-co.jpg', '公司设立“刻章信息”页：红框标出“政府免费刻章”等选项，下方是选择刻章公司、选择章型与红字说明', '<b>刻章：</b>设立登记表里能勾「政府免费刻章」就勾上，选刻章店和章型（公章、财务章、法代章）；不能勾或想自己刻，领照后按当地指引刻即可。'],
+              ['after-bank-co.jpg', '公司设立“银行开户信息”页：红框标出“预约银行开户”等选项，下方填写开户银行、网点等信息', '<b>银行预约开户：</b>不少省份设立时可顺手勾「预约银行开户」→ 选银行网点；执照下来后银行会联系你带材料去开户。没勾也不影响，领照后再去银行开。'],
+              ['after-tax-co.jpg', '公司设立“办税信息”页：红框标出“预约税务开票 / 暂不预约税务开票”等选项，下方是办税人、会计制度、发票申领等填写项', '<b>税务信息：</b>设立时可顺手勾「预约税务开票」并填办税人；没勾也没关系，领照后按「02 税务登记」板块做「一照一码户信息确认」。']
+            ]) +
             '<div class="step-warn"><b>公司特别注意：公户上的钱不能随意转到老板个人卡。</b>对公账户的钱属于公司，不是老板个人的。只有“有合理理由”才能转私户，例如：① 发工资（有工资表、签劳动合同、按个税申报）；② 报销费用（有真实发票：差旅、采购、办公用品）；③ 还借款（须有当初的借款协议和转账记录，写清“借款”）；④ 支付合法的服务费/货款给对方个人，有合同有发票；⑤ 给股东分红——要依法代扣代缴 <b>20% 股息红利个税</b>。没有真实理由把钱转给自己，税务上会被当作“分红”，照样补 20% 个税，还可能被认定抽逃出资或公私财产混同。</div>' + goCalcLink();
         }
         return '<ol>' +
-          '<li><b>刻章（1 天）：</b>个体户至少刻公章；餐饮等需要开票的再刻发票章、财务章。</li>' +
-          '<li><b>税务报到（领照 30 天内）：</b>登录电子税务局 →「一照一码户信息确认」→ 签三方扣税协议；带执照、经营者身份证、银行卡。之后没收入也要按期零申报。</li>' +
-          '<li><b>开对公账户（可选）：</b>个体户可以用经营者个人银行卡收付；要开就带执照、公章、经营者身份证去银行。</li>' +
+          '<li><b>刻章（按需）：</b>要开票、签合同、开对公户时再刻公章；餐饮等需要开票的再刻发票章、财务章；很多地区对新设个体户首套印章免费，先问当地政策。</li>' +
+          '<li><b>税务信息确认（领照 30 日内，法定）：</b>登录电子税务局 →「个体工商户信息确认」→ 核对并补全信息 → 按需勾新办纳税人套餐；带执照、经营者身份证、银行卡。之后没收入也要按期零申报。详细操作看「02 税务登记」板块的个体户 5 步。</li>' +
+          '<li><b>开对公账户（可选）：</b>个体户可以用经营者个人银行卡收付；要开就带执照、公章、经营者身份证去银行。开了公户或想用银行卡自动扣税：开户后 15 日内做「存款账户账号报告」，再签三方协议（详见「02 税务登记」板块的「特殊情况」折叠）。</li>' +
           '<li><b>办后置许可（要经营才办）：</b>餐饮办《食品经营许可证》（需现场核查）；卖烟办烟草证；只卖预包装食品做备案；招人办社保登记。</li>' +
           '<li><b>明年 1–6 月报年报：</b>登录国家企业信用信息公示系统报送（刚领照当年不用报）。</li>' +
-          '</ol>' + goCalcLink();
+          '</ol>' +
+          regShots([
+            ['after-chop-ind.jpg', '个体户设立“刻章信息”页：红框标出“自费刻章，自行前往刻章点办理”等选项和“下一步”按钮', '<b>刻章：</b>个体户按需刻章；一网通办里选「自费刻章，自行前往刻章点办理」或「设立时暂不刻章」，领照后再刻也行。'],
+            ['after-bank-ind.jpg', '个体户设立“银行开户信息”页：红框标出“本次同步办理预约银行开户”授权书勾选项和“下一步”按钮', '<b>银行开户：</b>个体户可用经营者个人卡收付；要开对公户就在这一步勾「预约银行开户」，读并同意《授权书》；不开也可以。']
+          ]) + goCalcLink();
       }
     }
   ];
 
   function goCalcLink() {
-    return '<p class="step-go-calc no-print"><button type="button" class="btn-text reg-go-calc" data-go-calc="1">带着当前主体去 08 测算税费 →</button></p>';
+    return '<p class="step-go-calc no-print"><button type="button" class="btn-text reg-go-calc" data-go-calc="1">带着当前主体算算以后要交多少税 →</button></p>';
   }
 
   /* ---------- 政策依据（仅作引用，7 条） ---------- */
@@ -339,7 +399,7 @@
     { doc: '总局令第 103 号', note: '《个体工商户登记管理规定》· 2025-07-15 施行 → 个体户名称、住所、经营场所', url: 'https://www.gov.cn/gongbao/2025/issue_12206/202508/content_7035427.html' },
     { doc: '国务院令 784 号 / 总局令 95 号', note: '注册资本登记管理实施办法 → 住所证明、存量过渡', url: 'https://www.gov.cn/zhengce/content/202407/content_6960376.htm' },
     { doc: '总局令第 82 号', note: '《企业名称登记管理规定实施办法》→ 名称四段式与后缀规范', url: 'https://www.gov.cn/gongbao/2023/issue_10806/202311/content_6913825.html' },
-    { doc: '《税收征管法》第 15 条', note: '领照 30 日内办理税务登记（一照一码户信息确认）', url: 'https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html' },
+    { doc: '《税收征管法》第 15 条', note: '领照 30 日内办理税务登记（现为信息确认：个体户《个体工商户信息确认》/ 公司《一照一码户信息确认》）', url: 'https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html' },
     { doc: '总局令第 78 号', note: '《食品经营许可和备案管理办法》→ 食品许可与预包装备案', url: 'https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_91a91c26ae464a2f898952d5b84f62c6.html' }
   ];
 
@@ -351,13 +411,15 @@
     openSteps: { 1: true },
     done: {},
     checked: { company: [], individual: [] },
-    profile: { venue: 'physical', form: 'personal', help: 'self' },
+    profile: { venue: 'physical' },
     province: '',
-    trSubject: 'individual'
+    trSubject: 'individual',
+    tfBoard: 'individual'
   };
 
   var printBackup = null;
   var trPrintBackup = null;
+  var tfPrintBackup = null;
   var regSpyTicking = false;
 
   function loadSaved() {
@@ -395,8 +457,6 @@
       var prof = JSON.parse(safeGet(STORAGE_PROFILE) || 'null');
       if (prof && typeof prof === 'object') {
         if (prof.venue === 'online' || prof.venue === 'physical') state.profile.venue = prof.venue;
-        if (prof.form === 'household' || prof.form === 'personal') state.profile.form = prof.form;
-        if (prof.help === 'agent' || prof.help === 'self') state.profile.help = prof.help;
       }
     } catch (e) { /* 忽略 */ }
 
@@ -405,6 +465,9 @@
 
     var trs = safeGet(STORAGE_TR_SUBJECT);
     if (trs === 'company' || trs === 'individual') state.trSubject = trs;
+
+    var tfb = safeGet(STORAGE_TF_SUBJECT);
+    if (tfb === 'company' || tfb === 'individual') state.tfBoard = tfb;
 
     var m = safeGet(STORAGE_MODULE);
     if (m && MODULES.some(function (mod) { return mod.key === m; })) state.lastVisited = m;
@@ -439,12 +502,10 @@
   /* ---------- 注册向导辅助 ---------- */
   function effectiveProfile(lic) {
     if (lic === 'company') {
-      return { venue: 'physical', form: 'personal', help: state.profile.help === 'agent' ? 'agent' : 'self' };
+      return { venue: 'physical' };
     }
     return {
-      venue: state.profile.venue === 'online' ? 'online' : 'physical',
-      form: state.profile.form === 'household' ? 'household' : 'personal',
-      help: state.profile.help === 'agent' ? 'agent' : 'self'
+      venue: state.profile.venue === 'online' ? 'online' : 'physical'
     };
   }
   function applicableMaterials(lic) {
@@ -509,24 +570,26 @@
     $('taxCalcView').hidden = key !== 'tax-calc';
     $('regView').hidden = key !== 'reg';
     if ($('taxRegView')) $('taxRegView').hidden = key !== 'tax-reg';
-    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'home';
+    if ($('taxFilingView')) $('taxFilingView').hidden = key !== 'tax-filing';
+    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'home';
     $('placeholderView').hidden = !isPlaceholder;
     if ($('moduleBar')) $('moduleBar').hidden = key === 'home';
 
     if ($('taxCalcTopnav')) $('taxCalcTopnav').hidden = key !== 'tax-calc';
     if ($('regTopnav')) $('regTopnav').hidden = key !== 'reg';
-    if ($('taxRegTopnav')) $('taxRegTopnav').hidden = key !== 'tax-reg';
-    if (key !== 'tax-reg') closeTrLightbox();
+    if (key !== 'tax-reg' && key !== 'reg') closeTrLightbox();
 
     var skip = document.querySelector('.skip-link');
     if (skip) {
       if (key === 'tax-calc') { skip.setAttribute('href', '#calculator'); skip.textContent = '跳到测算区域'; }
       else if (key === 'reg') { skip.setAttribute('href', '#reg-type'); skip.textContent = '跳到注册执照内容'; }
       else if (key === 'tax-reg') { skip.setAttribute('href', '#tr-start'); skip.textContent = '跳到税务登记内容'; }
+      else if (key === 'tax-filing') { skip.setAttribute('href', '#tf-start'); skip.textContent = '跳到税务申报内容'; }
       else if (key === 'home') { skip.setAttribute('href', '#homeGrid'); skip.textContent = '跳到板块入口'; }
       else { skip.setAttribute('href', '#placeholderView'); skip.textContent = '跳到当前板块内容'; }
     }
 
+    if (key === 'tax-filing') updateTfStepNav();
     if (key === 'home') renderHome();
     if (isPlaceholder) renderPlaceholder(key);
 
@@ -546,7 +609,8 @@
     var el = $(id);
     if (!el) return;
     var topbarH = document.querySelector('.topbar') ? document.querySelector('.topbar').offsetHeight : 52;
-    var extra = (state.module === 'reg' && window.innerWidth <= 1060) ? 58 : 14;
+    var railEl = $('regRail');
+    var extra = railEl ? Math.round(railEl.getBoundingClientRect().height) + 14 : 14;
     var targetTop = Math.max(0, window.scrollY + el.getBoundingClientRect().top - topbarH - extra);
     window.scrollTo({ top: targetTop, behavior: 'smooth' });
   }
@@ -602,15 +666,6 @@
         scrollToId(id);
       });
     });
-    qa('.reg-jump-btn').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var id = a.getAttribute('data-jump-target');
-        setActiveRegNav(id);
-        scrollToId(id);
-      });
-    });
-
     window.addEventListener('scroll', function () {
       if (state.module !== 'reg' || regSpyTicking) return;
       regSpyTicking = true;
@@ -640,8 +695,6 @@
 
   function setProfile(key, val) {
     if (key === 'venue' && (val === 'physical' || val === 'online')) state.profile.venue = val;
-    if (key === 'form' && (val === 'personal' || val === 'household')) state.profile.form = val;
-    if (key === 'help' && (val === 'self' || val === 'agent')) state.profile.help = val;
     saveProfile();
   }
 
@@ -653,21 +706,248 @@
     var ind = $('tr-board-individual'), co = $('tr-board-company');
     if (ind) ind.hidden = key !== 'individual';
     if (co) co.hidden = key !== 'company';
+    qa('#taxRegView [data-tr-only]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-tr-only') !== key;
+    });
     qa('#trSubjectSeg .seg-btn').forEach(function (b) {
       var on = b.getAttribute('data-tr-board') === key;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
+  /* ---------- 03 税务申报：主体切换 / 吸顶步骤条 / 页内导航 ---------- */
+  function setTfBoard(key) {
+    if (key !== 'company') key = 'individual';
+    state.tfBoard = key;
+    safeSet(STORAGE_TF_SUBJECT, key);
+    qa('#tfSubjectSeg .seg-btn').forEach(function (b) {
+      var on = b.getAttribute('data-tf-board') === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    qa('.tr-panel', $('taxFilingView')).forEach(function (p) {
+      p.hidden = p.id !== ('tf-board-' + key);
+    });
+    closeTrLightbox();
+    updateTfStepNav();
+  }
 
-  function openTrLightbox(src, alt) {
+  function scrollToTfEl(el) {
+    if (!el) return;
+    var topbar = document.querySelector('.topbar');
+    var sw = $('tf-start');
+    var offset = (topbar ? topbar.offsetHeight : 52) + (sw ? sw.offsetHeight : 0) + 12;
+    var y = window.scrollY + el.getBoundingClientRect().top - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+
+  function updateTfStepNav() {
+    var view = $('taxFilingView');
+    if (!view || view.hidden) return;
+    var panel = qa('.tr-panel:not([hidden])', view)[0];
+    var links = qa('#tfStepNav a');
+    if (!panel || !links.length) return;
+    var steps = qa('details.tr-step', panel);
+    var sw = $('tf-start');
+    var off = (sw ? sw.getBoundingClientRect().bottom : 80) + 36;
+    var cur = 0;
+    steps.forEach(function (d, i) { if (d.getBoundingClientRect().top <= off) cur = i; });
+    links.forEach(function (a, i) {
+      var on = i === cur;
+      a.classList.toggle('is-cur', on);
+      if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function gotoTfStep(i) {
+    var view = $('taxFilingView');
+    if (!view || view.hidden) return;
+    var panel = qa('.tr-panel:not([hidden])', view)[0];
+    if (!panel) return;
+    var step = qa('details.tr-step', panel)[i];
+    if (!step) return;
+    step.open = true;
+    scrollToTfEl(step);
+    setTimeout(updateTfStepNav, 480);
+  }
+
+  var tfSpyTicking = false;
+  function setupTfNav() {
+    qa('#taxFilingTopnav a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (state.module !== 'tax-filing') switchModule('tax-filing', { history: 'push', keepScroll: true });
+        var target = a.getAttribute('data-tf-target');
+        var view = $('taxFilingView');
+        var panel = view ? qa('.tr-panel:not([hidden])', view)[0] : null;
+        if (target === 'steps') {
+          scrollToTfEl(panel ? panel.querySelector('.tr-steps-card') : null);
+        } else if (target === 'special') {
+          var sp = $('tf-special');
+          if (sp && sp.querySelector('details')) sp.querySelector('details').open = true;
+          scrollToTfEl(sp);
+        } else if (target === 'policy') {
+          var po = $('tf-policy');
+          if (po && po.querySelector('details')) po.querySelector('details').open = true;
+          scrollToTfEl(po);
+        }
+      });
+    });
+    qa('#tfStepNav a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        gotoTfStep(parseInt(a.getAttribute('data-tf-step'), 10) || 0);
+      });
+    });
+    window.addEventListener('scroll', function () {
+      if (state.module !== 'tax-filing' || tfSpyTicking) return;
+      tfSpyTicking = true;
+      requestAnimationFrame(function () { tfSpyTicking = false; updateTfStepNav(); });
+    }, { passive: true });
+    window.addEventListener('resize', updateTfStepNav);
+  }
+
+
+  /* 截图放大镜：内联 2x 图先显示，灯箱自动加载 4x 超分高清原图；最大倍率限制在“原图像素极限”内，放大后文字依旧清晰 */
+  var lbState = { z: 1, min: 1, max: 5, step: 0.25, tx: 0, ty: 0, dragged: false,
+    baseNW: 0, baseNH: 0, hdSrc: '', hdReady: false, hdFailed: false, token: 0, pendingZoom: 0 };
+  function lbDpr() { return window.devicePixelRatio || 1; }
+  /* 100% 时图片的显示宽度（与 CSS max-width/max-height 的适应屏幕结果一致） */
+  function lbFitWidth() {
+    var stage = $('trLightboxStage');
+    if (!stage || !lbState.baseNW || !lbState.baseNH) return 0;
+    var cs = window.getComputedStyle(stage);
+    var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    return Math.min(aw, ah * lbState.baseNW / lbState.baseNH);
+  }
+  /* 最大缩放：渲染所需像素 ≤ 可用原图像素 × 1.04。
+     高清原图（4x，为内联 2x 图的 2 倍）加载完成前，只按内联位图计算上限，保证任何时刻放大都不拉虚 */
+  function lbCap() {
+    var fitW = lbFitWidth();
+    if (!fitW) return 1;
+    var factor = lbState.hdReady ? 2 : 1;
+    var avail = (lbState.baseNW * factor * 1.04) / (fitW * lbDpr());
+    return Math.max(1, Math.min(lbState.max, Math.floor(avail * 4 + 1e-6) / 4));
+  }
+  function lbApply() {
+    var img = $('trLightboxImg'), stage = $('trLightboxStage'), pct = $('trZoomPct');
+    if (!img) return;
+    var cap = lbCap();
+    if (lbState.z > cap) lbState.z = cap;
+    img.style.transform = 'translate(' + lbState.tx + 'px, ' + lbState.ty + 'px) scale(' + lbState.z + ')';
+    if (pct) pct.textContent = Math.round(lbState.z * 100) + '%';
+    if (stage) stage.classList.toggle('is-zoomed', lbState.z > 1.001);
+    var zin = $('trZoomIn');
+    if (zin) {
+      var loadingHd = !!(lbState.hdSrc && !lbState.hdReady && !lbState.hdFailed);
+      var atMax = lbState.z >= cap - 0.001;
+      zin.classList.toggle('is-max', atMax);
+      zin.setAttribute('aria-disabled', atMax ? 'true' : 'false');
+      zin.title = atMax ? (loadingHd ? '高清原图加载中…' : ('已到原图极限（' + Math.round(cap * 100) + '%）')) : '放大（+）';
+    }
+    var hd = $('trLbHd');
+    if (hd) {
+      var showHd = !!(lbState.hdSrc && !lbState.hdFailed);
+      hd.hidden = !showHd;
+      hd.classList.toggle('is-loading', showHd && !lbState.hdReady);
+      hd.textContent = lbState.hdReady ? '高清原图' : '高清加载中…';
+    }
+  }
+  /* 放大后拖动时，图片不能整张被拖出视野（保持中心区域始终可见） */
+  function lbClampPan() {
+    var stage = $('trLightboxStage');
+    var fitW = lbFitWidth();
+    if (!stage || !fitW) { lbState.tx = 0; lbState.ty = 0; return; }
+    var cs = window.getComputedStyle(stage);
+    var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var fitH = fitW * lbState.baseNH / lbState.baseNW;
+    var maxX = Math.max(0, (fitW * lbState.z - aw) / 2);
+    var maxY = Math.max(0, (fitH * lbState.z - ah) / 2);
+    lbState.tx = Math.max(-maxX, Math.min(maxX, lbState.tx));
+    lbState.ty = Math.max(-maxY, Math.min(maxY, lbState.ty));
+  }
+  function lbReset() {
+    lbState.z = 1; lbState.tx = 0; lbState.ty = 0;
+    lbApply();
+  }
+  function lbSetZoom(z, clientX, clientY) {
+    var stage = $('trLightboxStage');
+    var cap = lbCap();
+    z = Math.round(z * 100) / 100;
+    // 高清原图还在加载、当前上限不够：记下这一下，等高清加载完成后自动放大到位（不丢点击）
+    if (lbState.hdSrc && !lbState.hdReady && !lbState.hdFailed && z > cap + 0.001) {
+      lbState.pendingZoom = Math.min(lbState.max, Math.max(lbState.pendingZoom || 0, z));
+      return;
+    }
+    z = Math.max(lbState.min, Math.min(cap, z));
+    if (z === lbState.z) { lbApply(); return; }
+    if (stage && typeof clientX === 'number') {
+      var r = stage.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var ratio = z / lbState.z;
+      var px = clientX - cx, py = clientY - cy;
+      lbState.tx = px - ratio * (px - lbState.tx);
+      lbState.ty = py - ratio * (py - lbState.ty);
+    }
+    lbState.z = z;
+    lbClampPan();
+    lbApply();
+  }
+  /* 悬停 / 触摸时提前把高清原图缓存进浏览器，点开时几乎即时替换 */
+  var lbHdCache = {};
+  function prefetchTrHd(hd) {
+    if (!hd || lbHdCache[hd]) return;
+    var im = new Image();
+    lbHdCache[hd] = im;
+    im.src = hd;
+  }
+  function openTrLightbox(src, alt, hdSrc, baseNW, baseNH) {
     var lb = $('trLightbox');
     if (!lb || !src) return;
-    var img = lb.querySelector('img');
+    var img = $('trLightboxImg') || lb.querySelector('img');
+    var token = ++lbState.token;
+    lbState.baseNW = baseNW || 0;
+    lbState.baseNH = baseNH || 0;
+    lbState.hdSrc = hdSrc || '';
+    lbState.hdReady = false;
+    lbState.hdFailed = false;
+    lbState.pendingZoom = 0;
     img.src = src;
     img.alt = alt || '操作截图';
     lb.hidden = false;
     document.body.classList.add('tr-lb-open');
+    lbState.z = 1; lbState.tx = 0; lbState.ty = 0;
+    if ((!lbState.baseNW || !lbState.baseNH) && img.naturalWidth) {
+      lbState.baseNW = img.naturalWidth; lbState.baseNH = img.naturalHeight;
+    }
+    lbApply();
+    if (lbState.hdSrc) {
+      var pre = lbHdCache[lbState.hdSrc] || new Image();
+      lbHdCache[lbState.hdSrc] = pre;
+      var doSwap = function () {
+        if (token !== lbState.token || lb.hidden || !pre.naturalWidth) return;
+        var im = $('trLightboxImg');
+        if (im) im.src = lbState.hdSrc;
+        lbState.hdReady = true;
+        lbApply();
+        if (lbState.pendingZoom) {
+          var pz = lbState.pendingZoom;
+          lbState.pendingZoom = 0;
+          lbSetZoom(pz);
+        }
+      };
+      var ready = function () {
+        if (pre.decode) pre.decode().then(doSwap, doSwap); else doSwap();
+      };
+      pre.onload = ready;
+      pre.onerror = function () {
+        if (token === lbState.token) { lbState.hdFailed = true; lbApply(); }
+      };
+      if (pre.complete && pre.naturalWidth) { ready(); }
+      else { pre.src = lbState.hdSrc; }
+    }
     var closeBtn = $('trLightboxClose');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
@@ -675,35 +955,12 @@
     var lb = $('trLightbox');
     if (!lb || lb.hidden) return;
     lb.hidden = true;
-    var img = lb.querySelector('img');
+    lbState.token++;
+    var img = $('trLightboxImg') || lb.querySelector('img');
     if (img) img.removeAttribute('src');
     document.body.classList.remove('tr-lb-open');
-  }
-
-  function scrollToEl(el) {
-    if (!el) return;
-    var topbarH = document.querySelector('.topbar') ? document.querySelector('.topbar').offsetHeight : 52;
-    var targetTop = Math.max(0, window.scrollY + el.getBoundingClientRect().top - topbarH - 14);
-    window.scrollTo({ top: targetTop, behavior: 'smooth' });
-  }
-
-  function setupTrNav() {
-    qa('#taxRegTopnav a').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var target = a.getAttribute('data-tr-target');
-        if (target === 'steps') {
-          var board = document.querySelector('.tr-panel:not([hidden]) .tr-steps-card');
-          if (board) scrollToEl(board);
-        } else if (target === 'special') {
-          var d = $('trSpecialFold');
-          if (d) { d.open = true; scrollToEl(d.closest('section') || d); }
-        } else if (target === 'policy') {
-          var p = $('trPolicyDetails');
-          if (p) { p.open = true; scrollToEl(p.closest('section') || p); }
-        }
-      });
-    });
+    lbState.z = 1; lbState.tx = 0; lbState.ty = 0;
+    lbState.hdReady = false; lbState.hdFailed = false; lbState.pendingZoom = 0;
   }
 
   function renderLicenseCards() {
@@ -725,10 +982,13 @@
 
   function renderWizard(lic) {
     var p = effectiveProfile(lic);
+    var qs = WIZ_QUESTIONS.filter(function (q) { return q.for.indexOf(lic) >= 0; });
+    if (!qs.length) {
+      return lic === 'company' ? '<div class="reg-wizard no-print"><p class="wiz-hint" style="padding-left:0;margin:0">公司必须有注册地址（不能用平台网络场所）。</p></div>' : '';
+    }
     var html = '<div class="reg-wizard no-print">' +
-      '<p class="reg-wizard-title">先点选下面几个问题，材料清单只列出你真正要交的</p>';
-    WIZ_QUESTIONS.forEach(function (q) {
-      if (q.for.indexOf(lic) < 0) return;
+      '<p class="reg-wizard-title">先点选下面的问题，材料清单只列出你真正要交的</p>';
+    qs.forEach(function (q) {
       var opts = q.options.map(function (o) {
         var on = p[q.key] === o.v;
         return '<button type="button" class="chip wiz-chip' + (on ? ' active' : '') + '" data-wiz-key="' + q.key + '" data-wiz-val="' + o.v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + escapeHtml(o.t) + '</button>';
@@ -737,9 +997,6 @@
       var hint = WIZ_HINTS[q.key] && WIZ_HINTS[q.key][p[q.key]];
       if (hint) html += '<p class="wiz-hint">' + escapeHtml(hint) + '</p>';
     });
-    if (lic === 'company') {
-      html += '<p class="wiz-hint">公司必须有注册地址（不能用平台网络场所）；个体户才有个人经营 / 家庭经营之分。</p>';
-    }
     html += '</div>';
     return html;
   }
@@ -758,10 +1015,10 @@
     return '<p class="step-mat-sum">当前主体：' + LICENSE_NAMES[lic] + ' · 按你的答案共需准备 <b>' + mats.length + '</b> 项，已备 <b id="regMatCount">' + cnt + '</b> / <b id="regMatTotal">' + mats.length + '</b> 项（点一下打勾，进度只存本机）</p>' +
       rows +
       (allDone ? '<p class="step-mat-done">材料都齐了，可以进入第 3 步网上填报。</p>' : '') +
-      '<div class="step-tip">照片要求：身份证拍全四角、不反光；线上一般直接传照片，数据能核验的免交纸质件；找代办别把身份证原件长期交出去。</div>' +
-      '<div class="step-later"><h5>领照后再办（注册时不交，不计入上面的进度）</h5><ul>' +
+      '<div class="step-tip">照片要求：身份证拍全四角、不反光；线上一般直接传照片，数据能核验的免交纸质件。</div>' +
+      (lic === 'individual' ? '<div class="step-later"><h5>领照后再办（注册时不交，不计入上面的进度）</h5><ul>' +
         LATER_MATERIALS.map(function (x) { return '<li><b>' + escapeHtml(x.title) + '</b>：' + escapeHtml(x.tip) + '</li>'; }).join('') +
-      '</ul></div>' +
+      '</ul></div>' : '') +
       '<div class="step-mat-actions no-print"><button type="button" class="btn-text" id="regCopyMaterials">复制材料清单</button><button type="button" class="btn-text" id="regResetMatChecks">清空勾选</button></div>';
   }
 
@@ -784,7 +1041,7 @@
       var bodyHtml = '';
       if (open) {
         if (st.mats) {
-          bodyHtml = '<div class="step-body">' + renderWizard(lic) + renderMaterialList(lic) + stepDoneBar(st) + '</div>';
+          bodyHtml = '<div class="step-body">' + renderWizard(lic) + renderMaterialList(lic) + (st.shots ? st.shots(lic) : '') + stepDoneBar(st) + '</div>';
         } else {
           bodyHtml = '<div class="step-body">' + st.body(lic) + stepDoneBar(st) + '</div>';
         }
@@ -898,8 +1155,10 @@
       var mark = done.indexOf(m.id) >= 0 ? '[已备妥]' : '[未备妥]';
       lines.push((i + 1) + '. ' + mark + ' ' + m.title + ' —— ' + m.tip);
     });
-    lines.push('', '二、领照后再办（注册时不交，不计入材料进度）');
-    LATER_MATERIALS.forEach(function (x, i) { lines.push((i + 1) + '. ' + x.title + ' —— ' + x.tip); });
+    if (lic === 'individual') {
+      lines.push('', '二、领照后再办（注册时不交，不计入材料进度）');
+      LATER_MATERIALS.forEach(function (x, i) { lines.push((i + 1) + '. ' + x.title + ' —— ' + x.tip); });
+    }
     lines.push('', '照片要求：身份证拍全四角、不反光；线上一般传照片，数据能核验的免交纸质件。');
     var text = lines.join('\n');
 
@@ -942,6 +1201,10 @@
         trPrintBackup = qa('#taxRegView details').map(function (d) { return { d: d, open: d.open }; });
         trPrintBackup.forEach(function (x) { x.d.open = true; });
         document.title = '轻税算-税务登记指南-' + (state.trSubject === 'company' ? '有限公司' : '个体工商户');
+      } else if (state.module === 'tax-filing') {
+        tfPrintBackup = qa('#taxFilingView details').map(function (d) { return { d: d, open: d.open }; });
+        tfPrintBackup.forEach(function (x) { x.d.open = true; });
+        document.title = '轻税算-税务申报指南-' + (state.tfBoard === 'company' ? '有限公司' : '个体工商户');
       } else {
         var cur = MODULES.filter(function (m) { return m.key === state.module; })[0];
         document.title = '轻税算-' + (cur ? cur.name : '');
@@ -961,6 +1224,10 @@
       if (trPrintBackup) {
         trPrintBackup.forEach(function (x) { x.d.open = x.open; });
         trPrintBackup = null;
+      }
+      if (tfPrintBackup) {
+        tfPrintBackup.forEach(function (x) { x.d.open = x.open; });
+        tfPrintBackup = null;
       }
     });
   }
@@ -1018,8 +1285,22 @@
       setRegLicense(card.getAttribute('data-license-card'));
     });
 
-    if ($('regGoCalcBtn')) {
-      $('regGoCalcBtn').addEventListener('click', function () { goToTaxCalc(state.license); });
+    ['regView', 'taxRegView'].forEach(function (vid) {
+      var v = $(vid);
+      if (!v) return;
+      var hover = function (e) {
+        var im = e.target && e.target.closest ? e.target.closest('figure.tr-shot img') : null;
+        if (im) prefetchTrHd(im.getAttribute('data-hd'));
+      };
+      v.addEventListener('pointerover', hover);
+      v.addEventListener('touchstart', hover, { passive: true });
+    });
+
+    if ($('regView')) {
+      $('regView').addEventListener('click', function (e) {
+        var rshot = e.target.closest('figure.tr-shot img');
+        if (rshot) openTrLightbox(rshot.getAttribute('src'), rshot.getAttribute('alt'), rshot.getAttribute('data-hd'), rshot.naturalWidth, rshot.naturalHeight);
+      });
     }
 
     $('regSteps').addEventListener('click', function (e) {
@@ -1118,15 +1399,43 @@
       });
     }
 
-    if ($('regPrintBtnHero')) {
-      $('regPrintBtnHero').addEventListener('click', function () { window.print(); });
-    }
-
     if ($('trSubjectSeg')) {
       $('trSubjectSeg').addEventListener('click', function (e) {
         var btn = e.target.closest('.seg-btn');
         if (!btn) return;
         setTrSubject(btn.getAttribute('data-tr-board'));
+      });
+    }
+    if ($('tfSubjectSeg')) {
+      $('tfSubjectSeg').addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        setTfBoard(btn.getAttribute('data-tf-board'));
+      });
+    }
+
+    if ($('taxFilingView')) {
+      $('taxFilingView').addEventListener('click', function (e) {
+        var actBtn = e.target.closest('[data-tf-act]');
+        if (actBtn) {
+          var boardEl = $('tf-steps-' + actBtn.getAttribute('data-tf-board'));
+          if (boardEl) {
+            var openAll = actBtn.getAttribute('data-tf-act') === 'expand';
+            qa('details.tr-step', boardEl).forEach(function (d) { d.open = openAll; });
+          }
+          return;
+        }
+        var openBtn = e.target.closest('[data-tf-open]');
+        if (openBtn) {
+          var fold = $(openBtn.getAttribute('data-tf-open'));
+          if (fold) {
+            fold.open = true;
+            scrollToTfEl(fold.closest('section') || fold);
+          }
+          return;
+        }
+        var shot = e.target.closest('figure.tr-shot img');
+        if (shot) { openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), '', shot.naturalWidth, shot.naturalHeight); }
       });
     }
 
@@ -1142,18 +1451,93 @@
           }
           return;
         }
-        if (e.target.closest('#trLightboxClose')) { closeTrLightbox(); return; }
         var shot = e.target.closest('figure.tr-shot img');
-        if (shot) { openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt')); }
+        if (shot) { openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), shot.getAttribute('data-hd'), shot.naturalWidth, shot.naturalHeight); }
       });
     }
     if ($('trLightbox')) {
-      $('trLightbox').addEventListener('click', function (e) {
-        if (e.target === this) closeTrLightbox();
+      var lbEl = $('trLightbox');
+      var stageEl = $('trLightboxStage');
+      lbEl.addEventListener('click', function (e) {
+        if (e.target.closest('#trLightboxClose')) { closeTrLightbox(); return; }
+        if (e.target === stageEl && lbState.dragged) { lbState.dragged = false; return; }
+        if (e.target === lbEl || e.target === stageEl) closeTrLightbox();
       });
+      var zIn = $('trZoomIn'), zOut = $('trZoomOut'), zReset = $('trZoomReset');
+      if (zIn) zIn.addEventListener('click', function () { lbSetZoom(lbState.z + lbState.step); });
+      if (zOut) zOut.addEventListener('click', function () { lbSetZoom(lbState.z - lbState.step); });
+      if (zReset) zReset.addEventListener('click', function () { lbReset(); });
+      lbEl.addEventListener('wheel', function (e) {
+        if (lbEl.hidden) return;
+        e.preventDefault();
+        lbSetZoom(lbState.z + (e.deltaY < 0 ? lbState.step : -lbState.step), e.clientX, e.clientY);
+      }, { passive: false });
+
+      if (stageEl) {
+        var lbPts = {}, lbDrag = null, lbPinch = null;
+        stageEl.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          lbPts[e.pointerId] = { x: e.clientX, y: e.clientY };
+          var ids = Object.keys(lbPts);
+          if (ids.length === 1) {
+            lbState.dragged = false;
+            if (lbState.z > 1.001) {
+              lbDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+              stageEl.classList.add('is-dragging');
+              try { stageEl.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+            }
+          } else if (ids.length === 2) {
+            lbDrag = null;
+            var a0 = lbPts[ids[0]], b0 = lbPts[ids[1]];
+            lbPinch = { d: Math.hypot(a0.x - b0.x, a0.y - b0.y), z: lbState.z };
+            lbState.dragged = true;
+          }
+        });
+        stageEl.addEventListener('pointermove', function (e) {
+          if (!lbPts[e.pointerId]) return;
+          lbPts[e.pointerId] = { x: e.clientX, y: e.clientY };
+          var ids = Object.keys(lbPts);
+          if (ids.length === 2 && lbPinch) {
+            var a = lbPts[ids[0]], b = lbPts[ids[1]];
+            var d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (lbPinch.d > 0 && d > 0) lbSetZoom(lbPinch.z * (d / lbPinch.d), (a.x + b.x) / 2, (a.y + b.y) / 2);
+            lbState.dragged = true;
+            return;
+          }
+          if (lbDrag && lbDrag.id === e.pointerId) {
+            var dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
+            if (Math.abs(dx) + Math.abs(dy) > 2) lbState.dragged = true;
+            lbState.tx += dx; lbState.ty += dy;
+            lbDrag.x = e.clientX; lbDrag.y = e.clientY;
+            lbClampPan();
+            lbApply();
+          }
+        });
+        var lbEndPointer = function (e) {
+          delete lbPts[e.pointerId];
+          if (lbDrag && lbDrag.id === e.pointerId) { lbDrag = null; stageEl.classList.remove('is-dragging'); }
+          if (Object.keys(lbPts).length < 2) lbPinch = null;
+        };
+        stageEl.addEventListener('pointerup', lbEndPointer);
+        stageEl.addEventListener('pointercancel', lbEndPointer);
+        stageEl.addEventListener('dblclick', function (e) {
+          if (lbState.z > 1.001) lbReset();
+          else lbSetZoom(2, e.clientX, e.clientY);
+        });
+      }
     }
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeTrLightbox();
+      if (e.key === 'Escape') { closeTrLightbox(); return; }
+      var lb = $('trLightbox');
+      if (!lb || lb.hidden) return;
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); lbSetZoom(lbState.z + lbState.step); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); lbSetZoom(lbState.z - lbState.step); }
+      else if (e.key === '0') { e.preventDefault(); lbReset(); }
+    });
+
+    window.addEventListener('resize', function () {
+      var lb = $('trLightbox');
+      if (lb && !lb.hidden) { lbState.z = Math.min(lbState.z, lbCap()); lbApply(); }
     });
 
     window.addEventListener('popstate', onLocationChange);
@@ -1197,9 +1581,10 @@
     renderHome();
     setRegLicense(state.license);
     setTrSubject(state.trSubject);
+    setTfBoard(state.tfBoard);
     bindEvents();
     setupRegNav();
-    setupTrNav();
+    setupTfNav();
     setupPrintForModules();
 
     // 每次打开默认先落主菜单；仅深链（#reg / #tax-calc 等）直接进入对应板块
@@ -1215,6 +1600,8 @@
       switchModule: switchModule,
       setRegLicense: setRegLicense,
       setTrSubject: setTrSubject,
+      setTfBoard: setTfBoard,
+      getTfBoard: function () { return state.tfBoard; },
       getActiveModule: function () { return state.module; },
       getRegLicense: function () { return state.license; },
       getTrSubject: function () { return state.trSubject; },

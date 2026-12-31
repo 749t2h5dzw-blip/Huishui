@@ -17,7 +17,7 @@ const report = [];
 const pass = (m) => { report.push(m); console.log('PASS ' + m); };
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 960 }, acceptDownloads: true });
   await ctx.route('https://**', r => r.abort());
   const page = await ctx.newPage();
@@ -37,7 +37,7 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert.strictEqual(await page.locator('.home-card').count(), 8);
   const homeNames = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(homeNames, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
-  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 3, '01、02 与 08 显示可直接使用');
+  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 4, '01、02、03 与 08 显示可直接使用');
   const homeText = await page.textContent('#homeView');
   assert(homeText.includes('从哪一步开始？') && homeText.includes('框架已建 · 内容完善中') && homeText.includes('上次查看') === false);
   assert(!(await page.isVisible('#moduleBar')));
@@ -108,7 +108,9 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.click('[data-step-toggle="2"]');
   await page.waitForTimeout(150);
   assert.strictEqual(await page.locator('.step-item.open').count(), 2);
-  assert.strictEqual(await page.locator('.wiz-row').count(), 3);
+  assert.strictEqual(await page.locator('.wiz-row').count(), 1, '个体户向导只保留经营场地一问');
+  assert.strictEqual(await page.locator('[data-wiz-key="form"]').count(), 0, '不再有组成形式（家庭经营）问题');
+  assert.strictEqual(await page.locator('[data-wiz-key="help"]').count(), 0, '不再有谁来办/找代办问题');
   assert.strictEqual(await page.locator('.step-mat').count(), 2, '实体店个人自办个体户只列 2 项必交材料');
   assert((await page.textContent('.step-mat-sum')).includes('共需准备 2'));
   assert((await page.textContent('#stepBody2')).includes('领照后再办（注册时不交'));
@@ -120,24 +122,15 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert.strictEqual(matTitles.length, 2);
   assert(matTitles.some(t => t.includes('平台出具的“网络经营场所证明”')) && !matTitles.some(t => t.includes('经营场所证明：房产证')), '纯网店不要求场地证明: ' + matTitles.join('|'));
   assert((await page.textContent('#stepBody2')).includes('纯网店：用平台出具的'));
-  // 家庭经营 → +1
-  await page.click('[data-wiz-key="form"][data-wiz-val="household"]');
-  await page.waitForTimeout(120);
-  assert.strictEqual(await page.locator('.step-mat').count(), 3);
-  assert((await page.textContent('#stepBody2')).includes('家庭经营：'));
-  // 找代办 → +1
-  await page.click('[data-wiz-key="help"][data-wiz-val="agent"]');
-  await page.waitForTimeout(120);
-  assert.strictEqual(await page.locator('.step-mat').count(), 4);
-  // 改回实体店 → 4 项（含家庭+代办）
+  // 改回实体店 → 2 项（个体户始终 2 项，无代办材料）
   await page.click('[data-wiz-key="venue"][data-wiz-val="physical"]');
-  await page.waitForTimeout(120);
-  assert.strictEqual(await page.locator('.step-mat').count(), 4);
-  // 改回自己办+个人经营 → 2 项
-  await page.click('[data-wiz-key="help"][data-wiz-val="self"]');
-  await page.click('[data-wiz-key="form"][data-wiz-val="personal"]');
   await page.waitForTimeout(150);
   assert.strictEqual(await page.locator('.step-mat').count(), 2);
+  // 个体户注册全程不再出现“家庭经营”与“代办/中介”
+  const regIndText = await page.textContent('#regView');
+  assert(!regIndText.includes('家庭经营'), '个体户注册内容不再出现家庭经营');
+  assert(!regIndText.includes('代办') && !regIndText.includes('中介'), '个体户注册内容不再出现代办/中介');
+  assert(!regIndText.includes('授权委托书'), '个体户注册内容不再出现授权委托书');
   // 勾选持久化 + 计数
   await page.locator('.step-mat input[data-mat-check]').first().check();
   await page.waitForTimeout(150);
@@ -159,22 +152,29 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForTimeout(120);
   assert.strictEqual((await page.textContent('#regMatCount')).trim(), '0');
 
-  // 公司：只有 1 个向导问题（谁来办），默认 4 项材料
+  // 公司：无需选择向导问题，固定 4 项材料（已去掉找代办/中介与授权委托书）
   await page.click('#regLicenseSeg button[data-license="company"]');
   await page.waitForTimeout(180);
-  assert.strictEqual(await page.locator('.wiz-row').count(), 1);
+  assert.strictEqual(await page.locator('.wiz-row').count(), 0);
   assert((await page.textContent('#stepBody2')).includes('公司必须有注册地址'));
+  const regCoText = await page.textContent('#stepBody2');
+  assert(!regCoText.includes('代办') && !regCoText.includes('中介') && !regCoText.includes('委托书'), '公司第 2 步不再出现代办/中介/委托书');
   assert.strictEqual(await page.locator('.step-mat').count(), 4);
-  await page.click('[data-wiz-key="help"][data-wiz-val="agent"]');
-  await page.waitForTimeout(120);
-  assert.strictEqual(await page.locator('.step-mat').count(), 5);
-  await page.click('[data-wiz-key="help"][data-wiz-val="self"]');
-  await page.waitForTimeout(120);
+  assert.strictEqual(await page.locator('#stepBody2 .step-later').count(), 0, '公司第 2 步没有“领照后再办”板块');
+  assert(!(await page.textContent('#stepBody2')).includes('领照后再办'), '公司不显示个体户的领照后再办内容');
+  await page.evaluate(() => { window.__copied = null; navigator.clipboard.writeText = function (t) { window.__copied = t; return Promise.resolve(); }; });
+  await page.click('#regCopyMaterials');
+  await page.waitForTimeout(100);
+  const copiedCo = await page.evaluate(() => window.__copied);
+  assert(copiedCo && copiedCo.includes('【轻税算 · 注册执照材料清单】主体：有限责任公司') && !copiedCo.includes('领照后再办') && !copiedCo.includes('餐饮 / 现制现售食品'), '公司复制清单不含个体户的领照后再办');
   await page.click('#regExpandAll');
   await page.waitForTimeout(150);
   assert((await page.textContent('#stepBody1')).includes('城市 + 字号 + 行业 + 有限公司'));
   assert((await page.textContent('#stepBody6')).includes('公户上的钱不能随意转到老板个人卡'));
   assert(await page.isVisible('#stepBody6 .step-warn'));
+  await page.waitForFunction(() => { const is = [...document.querySelectorAll('#regView figure.tr-shot img')]; return is.length === 20 && is.every(i => i.complete && i.naturalWidth > 0); }, { timeout: 15000 });
+  const coShots = await page.$$eval('#regView figure.tr-shot img', is => is.map(i => i.getAttribute('src')));
+  assert(coShots.includes('assets/reg/name-co.jpg') && coShots.includes('assets/reg/after-tax-co.jpg') && !coShots.some(src => src.includes('-ind.')), '公司视图 20 张配图全部加载且不混入个体户专属图');
   // 个体户无公户提醒、名称带（个体工商户）
   await page.click('#regCollapseAll');
   await page.waitForTimeout(100);
@@ -184,7 +184,25 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForTimeout(150);
   assert(!(await page.$('#stepBody6 .step-warn')), '个体户无公户转账提醒');
   assert((await page.textContent('#stepBody1')).includes('（个体工商户）'));
-  pass('3. 两主体对比仍个体户在前：默认只展开第 1 步；第 2 步三问向导只列适用材料（2/3/4/2 项随答案变化）并单列“领照后再办”；勾选/展开/向导刷新持久化，复制清单分两段');
+  await page.waitForFunction(() => { const is = [...document.querySelectorAll('#regView figure.tr-shot img')]; return is.length === 19 && is.every(i => i.complete && i.naturalWidth > 0); }, { timeout: 15000 });
+  const indShots = await page.$$eval('#regView figure.tr-shot img', is => is.map(i => i.getAttribute('src')));
+  assert(indShots.includes('assets/reg/name-ind.jpg') && indShots.includes('assets/reg/sign-qr-ind.jpg') && !indShots.some(src => src.includes('-co.')), '个体户视图 19 张配图全部加载且不混入公司专属图');
+  assert((await page.textContent('#stepBody1')).includes('名称自主申报（个体户）'), '个体户第 1 步配图图注：名称自主申报');
+  const capText3 = await page.textContent('#stepBody3');
+  assert(capText3.includes('组成形式选「个人经营」') && !capText3.includes('家庭经营'), '个体户第 3 步配图图注与现行口径一致（只有个人经营）');
+  // 01 配图：点击放大、缩放、Esc 关闭
+  await page.evaluate(() => { const el = document.querySelector('#regView figure.tr-shot img'); el.scrollIntoView({ block: 'center' }); });
+  await page.waitForTimeout(250);
+  await page.locator('#regView figure.tr-shot img').first().click();
+  await page.waitForSelector('#trLightbox:not([hidden])');
+  await page.waitForFunction(() => (document.getElementById('trLightboxImg').getAttribute('src') || '').includes('assets/hd/reg/name-ind.webp'), null, { timeout: 8000 });
+  assert(await page.isVisible('#trLbHd'), '01 配图灯箱自动加载 4x 高清原图并显示“高清原图”');
+  await page.click('#trZoomIn');
+  assert.strictEqual(await page.textContent('#trZoomPct'), '125%', '01 配图可放大');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(150);
+  assert(await page.isHidden('#trLightbox'), '01 配图灯箱 Esc 关闭');
+  pass('3. 两主体对比仍个体户在前：默认只展开第 1 步；第 2 步向导只保留个体户经营场地一问（已去掉组成形式/家庭经营与找代办/中介），个体户 2 项、公司 4 项，个体户单列“领照后再办”；勾选/展开/向导刷新持久化，复制清单分两段；01 配图个体户 19 张 / 公司 20 张全部加载，点击可放大缩放并关闭');
 
   // ================= 4. 步骤完成状态、焦点、政策引用 =================
   await page.click('#regCollapseAll');
@@ -254,7 +272,11 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForSelector('#regView:not([hidden])');
   await page.click('#regLicenseSeg button[data-license="company"]');
   await page.waitForTimeout(150);
-  await page.click('#regGoCalcBtn');
+  // 01 顶部按钮行已删除，改为使用第 6 步底部的“带着当前主体算算以后要交多少税”
+  assert.strictEqual(await page.locator('.reg-hero-actions').count(), 0, '01 顶部按钮行已删除');
+  await page.click('[data-step-toggle="6"]');
+  await page.waitForTimeout(200);
+  await page.click('#stepBody6 [data-go-calc]');
   await page.waitForSelector('#taxCalcView:not([hidden]) .summary-amount');
   await page.waitForTimeout(350);
   assert.strictEqual(await page.inputValue('#license'), 'company');
@@ -458,8 +480,8 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForTimeout(250);
   // 外链与页面源码检查
   const anchors = await page.$$eval('#policyCard a', as => as.map(a => a.getAttribute('href')));
-  assert(anchors.some(u => u.includes('szs.mof.gov.cn/zhengcefabu/202602/t20260204_3989587.htm')), '2026年第10号主站外链');
-  assert(anchors.some(u => u.includes('szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899155.htm')) && anchors.some(u => u.includes('szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899149.htm')) && anchors.some(u => u.includes('fgk.chinatax.gov.cn/zcfgk/c102416/c5203698/content.html')), '补充 2023年第12号/19号与财税〔2016〕12号外链');
+  assert(anchors.some(u => u.includes('fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html')), '2026年第10号主站外链（现行有效）');
+  assert(anchors.some(u => u.includes('fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html')) && anchors.some(u => u.includes('fgk.chinatax.gov.cn/zcfgk/c102416/c5210457/content.html')) && anchors.some(u => u.includes('fgk.chinatax.gov.cn/zcfgk/c102416/c5203698/content.html')), '补充 2023年第12号/19号与财税〔2016〕12号外链');
   assert(!anchors.some(u => u.includes('guangxi.chinatax.gov.cn')), '已移除广西子站链接');
   assert.strictEqual(await page.locator('#licenseSeg button').count(), 2);
   assert(!(await page.textContent('#taxCalcView')).includes('个人独资'), '税务计算已删个人独资');

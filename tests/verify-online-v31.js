@@ -36,7 +36,7 @@ const assert = require('assert');
   assert(!(await page.textContent('#regView')).includes('个人独资'));
   await page.click('[data-step-toggle="2"]');
   await page.waitForTimeout(200);
-  assert.strictEqual(await page.locator('.wiz-row').count(), 3);
+  assert.strictEqual(await page.locator('.wiz-row').count(), 1);
   assert.strictEqual(await page.locator('.step-mat').count(), 2);
   await page.click('[data-wiz-key="venue"][data-wiz-val="online"]');
   await page.waitForTimeout(200);

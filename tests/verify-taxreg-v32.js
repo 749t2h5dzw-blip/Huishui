@@ -25,7 +25,7 @@ async function waitImgs(page) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.route('https://**', r => r.abort());
   const page = await ctx.newPage();
@@ -40,7 +40,7 @@ async function waitImgs(page) {
   await page.waitForTimeout(250);
 
   // 1. 主菜单：02 卡变为可直接使用，点击进入
-  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 3, '01/02/08 三张卡可直接使用');
+  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 4, '01/02/03/08 四张卡可直接使用');
   const desc02 = await page.textContent('.home-card[data-home-module="tax-reg"]');
   assert(desc02.includes('可直接使用') && desc02.includes('信息确认'));
   await page.click('.home-card[data-home-module="tax-reg"]');
@@ -49,9 +49,9 @@ async function waitImgs(page) {
   assert.strictEqual(await page.getAttribute('body', 'data-active-module'), 'tax-reg');
   assert.strictEqual(await page.evaluate(() => location.hash), '#tax-reg');
   assert(await page.isHidden('#homeView') && await page.isHidden('#placeholderView') && await page.isHidden('#regView') && await page.isHidden('#taxCalcView'));
-  assert(await page.isVisible('#taxRegTopnav'));
+  assert.strictEqual(await page.locator('#taxRegTopnav').count(), 0, '02 页内快捷导航已删除');
   assert.strictEqual(await page.getAttribute('.module-tab.active', 'data-module-tab'), 'tax-reg');
-  pass('1. 主菜单 02 卡显示“可直接使用”，点击进入 #tax-reg，其余视图隐藏，02 页内导航显示');
+  pass('1. 主菜单 02 卡显示“可直接使用”，点击进入 #tax-reg，其余视图隐藏，02 页内快捷导航已删除');
 
   // 2. 默认个体户板块 + 截图全部加载 + 折叠默认收起
   const init = await page.evaluate(() => {
@@ -107,8 +107,37 @@ async function waitImgs(page) {
   await shot.scrollIntoViewIfNeeded();
   await shot.click();
   await page.waitForSelector('#trLightbox:not([hidden])');
-  assert((await page.getAttribute('#trLightbox img', 'src')).includes('assets/tax-reg/form-ind.jpg'));
+  await page.waitForFunction(() => (document.getElementById('trLightboxImg').getAttribute('src') || '').includes('assets/hd/tax-reg/form-ind.webp'), null, { timeout: 8000 });
+  assert(await page.isVisible('#trLbHd'), '02 配图灯箱自动加载 4x 高清原图并显示“高清原图”');
   await page.screenshot({ path: path.join(OUT_DIR, 'v32-desktop-lightbox.png') });
+  // 放大 / 缩小 / 恢复
+  assert.strictEqual(await page.textContent('#trZoomPct'), '100%');
+  await page.click('#trZoomIn');
+  await page.click('#trZoomIn');
+  assert.strictEqual(await page.textContent('#trZoomPct'), '150%');
+  assert((await page.getAttribute('#trLightboxImg', 'style')).includes('scale(1.5)'), '放大后图片应用 1.5 倍缩放');
+  await page.click('#trZoomOut');
+  assert.strictEqual(await page.textContent('#trZoomPct'), '125%');
+  await page.mouse.move(640, 420);
+  await page.mouse.wheel(0, -120);
+  await page.waitForTimeout(80);
+  assert(parseFloat(await page.textContent('#trZoomPct')) > 125, '滚轮可继续放大');
+  await page.click('#trZoomReset');
+  assert.strictEqual(await page.textContent('#trZoomPct'), '100%', '适应屏幕恢复 100%');
+  // 连续放大到上限：停在“原图像素极限”，渲染像素不超过原图（不虚）
+  for (let i = 0; i < 16; i++) {
+    const atMaxNow = await page.evaluate(() => document.getElementById('trZoomIn').classList.contains('is-max'));
+    if (atMaxNow) break;
+    await page.click('#trZoomIn');
+  }
+  const capInfo = await page.evaluate(() => {
+    const img = document.getElementById('trLightboxImg');
+    const r = img.getBoundingClientRect();
+    return { pct: parseFloat(document.getElementById('trZoomPct').textContent), ratio: (r.width * (window.devicePixelRatio || 1)) / img.naturalWidth, src: img.getAttribute('src'), atMax: document.getElementById('trZoomIn').classList.contains('is-max') };
+  });
+  assert(capInfo.pct >= 200 && capInfo.ratio <= 1.06 && capInfo.atMax, '放大到上限（' + capInfo.pct + '%）时仍按原图像素渲染（拉伸比 ' + capInfo.ratio.toFixed(2) + '），+ 号置灰');
+  assert(capInfo.src.includes('assets/hd/tax-reg/form-ind.webp'), '放大时使用的是 4x 高清原图');
+  await page.click('#trZoomReset');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(120);
   assert(await page.isHidden('#trLightbox'), 'Esc 关闭大图');
@@ -117,7 +146,7 @@ async function waitImgs(page) {
   await page.mouse.click(30, 30);
   await page.waitForTimeout(120);
   assert(await page.isHidden('#trLightbox'), '点遮罩关闭大图');
-  pass('5. 点截图放大（显示对应原图）、Esc 与点遮罩均可关闭');
+  pass('5. 点截图放大（显示对应原图）；放大/缩小/滚轮/恢复 100% 生效；Esc 与点遮罩均可关闭');
 
   // 6. 切公司 + 刷新记忆 + 切回个体户
   await page.click('#trSubjectSeg .seg-btn[data-tr-board="company"]');
@@ -125,6 +154,16 @@ async function waitImgs(page) {
   assert(await page.isHidden('#tr-board-individual') && await page.isVisible('#tr-board-company'));
   assert.strictEqual(await page.getAttribute('#trSubjectSeg .seg-btn[data-tr-board="company"]', 'aria-pressed'), 'true');
   assert((await page.textContent('#tr-board-company')).includes('一照一码户信息确认'));
+  const spCo = await page.evaluate(() => {
+    const q = s => document.querySelector('#trSpecialFold ' + s);
+    return {
+      coTip: q('.tr-special-tip[data-tr-only="company"]').hidden,
+      indTip: q('.tr-special-tip[data-tr-only="individual"]').hidden,
+      coLi: q('li[data-tr-only="company"]').hidden,
+      indSpan: q('li span[data-tr-only="individual"]').hidden
+    };
+  });
+  assert(spCo.coTip === false && spCo.indTip === true && spCo.coLi === false && spCo.indSpan === true, '公司主体下特殊情况折叠只显示公司说明');
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: path.join(OUT_DIR, 'v32-desktop-company-top.png') });
   await page.reload();
@@ -134,28 +173,30 @@ async function waitImgs(page) {
   await page.click('#trSubjectSeg .seg-btn[data-tr-board="individual"]');
   await page.waitForTimeout(200);
   assert(await page.isVisible('#tr-board-individual'));
-  pass('6. 切换公司板块正常、刷新保持上次主体、可切回个体户');
+  const spInd = await page.evaluate(() => {
+    const q = s => document.querySelector('#trSpecialFold ' + s);
+    return {
+      coTip: q('.tr-special-tip[data-tr-only="company"]').hidden,
+      indTip: q('.tr-special-tip[data-tr-only="individual"]').hidden,
+      coLi: q('li[data-tr-only="company"]').hidden,
+      indSpan: q('li span[data-tr-only="individual"]').hidden
+    };
+  });
+  assert(spInd.coTip === true && spInd.indTip === false && spInd.coLi === true && spInd.indSpan === false, '个体户主体下特殊情况折叠只显示个体户说明、不出现公司提醒');
+  pass('6. 切换公司板块正常、刷新保持上次主体、可切回个体户；特殊情况折叠内容随主体切换');
 
-  // 7. 页内导航：特殊情况自动展开、政策依据自动展开
-  await page.click('#taxRegTopnav a[data-tr-target="special"]');
-  await page.waitForTimeout(600);
+  // 7. 02 页内快捷导航已删除；折叠可手动展开、政策引用 12 条
+  assert.strictEqual(await page.locator('#taxRegTopnav').count(), 0, '02 页内快捷导航已删除');
+  await page.click('#trSpecialFold > summary');
+  await page.waitForTimeout(300);
   assert.strictEqual(await page.evaluate(() => document.getElementById('trSpecialFold').open), true);
   assert(await page.isVisible('#trSpecialFold figure.tr-shot img >> nth=0'));
   await page.screenshot({ path: path.join(OUT_DIR, 'v32-desktop-special.png') });
-  await page.click('#taxRegTopnav a[data-tr-target="policy"]');
-  await page.waitForTimeout(600);
+  await page.click('#trPolicyDetails > summary');
+  await page.waitForTimeout(300);
   assert.strictEqual(await page.evaluate(() => document.getElementById('trPolicyDetails').open), true);
   assert.strictEqual(await page.locator('#trPolicyDetails .tr-policy-list li').count(), 12, '政策引用 12 条');
-  // 5 步流程跳到当前板块步骤卡
-  await page.click('#taxRegTopnav a[data-tr-target="steps"]');
-  await page.waitForTimeout(600);
-  const stepsNear = await page.evaluate(() => {
-    const el = document.querySelector('.tr-panel:not([hidden]) .tr-steps-card');
-    const r = el.getBoundingClientRect();
-    return r.top >= 0 && r.top < 220;
-  });
-  assert(stepsNear, '点击“5 步流程”定位到当前板块步骤卡');
-  pass('7. 页内导航：特殊情况/政策依据自动展开并定位，政策引用 12 条；5 步流程定位当前板块步骤卡');
+  pass('7. 02 页内快捷导航已删除；特殊情况/政策依据折叠点击可展开，政策引用 12 条');
 
   // 8. 打印：beforeprint 展开并改标题，afterprint 恢复
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));

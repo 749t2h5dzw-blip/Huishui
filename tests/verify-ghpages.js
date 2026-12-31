@@ -31,7 +31,7 @@ const assert = require('assert');
   assert.strictEqual(await page.locator('.license-card').count(), 2);
   await page.click('[data-step-toggle="2"]');
   await page.waitForTimeout(200);
-  assert.strictEqual(await page.locator('.wiz-row').count(), 3);
+  assert.strictEqual(await page.locator('.wiz-row').count(), 1);
   assert.strictEqual(await page.locator('.step-mat').count(), 2);
   // 税务登记 02
   await page.click('[data-module-tab="tax-reg"]');
