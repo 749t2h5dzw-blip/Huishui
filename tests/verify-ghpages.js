@@ -34,7 +34,7 @@ const assert = require('assert');
   assert.strictEqual(await page.locator('.wiz-row').count(), 3);
   assert.strictEqual(await page.locator('.step-mat').count(), 2);
   // 税务登记 02
-  await page.click('.home-card[data-home-module="tax-reg"]');
+  await page.click('[data-module-tab="tax-reg"]');
   await page.waitForSelector('#taxRegView:not([hidden])');
   await page.waitForFunction(() => {
     const imgs = [...document.querySelectorAll('#taxRegView figure.tr-shot img')];
