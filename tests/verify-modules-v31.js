@@ -37,7 +37,7 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert.strictEqual(await page.locator('.home-card').count(), 8);
   const homeNames = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(homeNames, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
-  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 2, '01 与 08 显示可直接使用');
+  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 3, '01、02 与 08 显示可直接使用');
   const homeText = await page.textContent('#homeView');
   assert(homeText.includes('从哪一步开始？') && homeText.includes('框架已建 · 内容完善中') && homeText.includes('上次查看') === false);
   assert(!(await page.isVisible('#moduleBar')));
@@ -47,7 +47,7 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert((await page.getAttribute('#moduleBar .module-bar-inner', 'role')) === 'navigation');
   assert.strictEqual(await page.locator('#analytics, script[src*="@latest"]').count(), 0);
   assert((await page.getAttribute('script[src*="workbuddy-analytics"]', 'src')).includes('@0.1.4'));
-  pass('1. 默认先落主菜单：8 张入口卡（01/08 可直接使用，其余内容完善中），8 页签仍保留原顺序，模块栏在主菜单隐藏');
+  pass('1. 默认先落主菜单：8 张入口卡（01/02/08 可直接使用，其余内容完善中），8 页签仍保留原顺序，模块栏在主菜单隐藏');
 
   // ================= 2. 主菜单→注册→后退→主菜单、Logo 行为、深链兼容 =================
   await page.click('.home-card[data-home-module="reg"]');

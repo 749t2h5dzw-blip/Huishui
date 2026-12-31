@@ -1,6 +1,6 @@
 # 轻税算 · 经营主体办事指南与税费测算
 
-覆盖“注册执照、税务登记、税务申报、工商年报申报、开票业务、执照信息变更业务、注销执照业务、税务计算”八大板块的经营主体办事参考与小规模纳税人税费测算工具。其中**注册执照**（按 2026-05-01 施行的新版登记规范）与**税务计算**已完整可用，其余 6 个板块框架已就位、内容待后续填充。
+覆盖“注册执照、税务登记、税务申报、工商年报申报、开票业务、执照信息变更业务、注销执照业务、税务计算”八大板块的经营主体办事参考与小规模纳税人税费测算工具。其中**注册执照**（按 2026-05-01 施行的新版登记规范）、**税务登记**（个体户/公司分开的 5 步实操 + 操作截图）与**税务计算**已完整可用，其余 5 个板块框架已就位、内容待后续填充。
 
 > 本工具用于办事准备、经营预算与申报准备，不是纳税申报表，不构成税务鉴证、法律意见或任何“包过”承诺。实际办理与申报以登记机关、主管税务机关口径和官方平台为准。
 
@@ -8,13 +8,14 @@
 
 ```
 qingshisuan/
-├─ index.html      主菜单视图、顶层 8 板块导航、税务计算视图（含 12 个月输入）、注册执照 6 步指南视图、占位容器
-├─ styles.css      苹果式简约风格、响应式（iOS 安全区、移动端模块栏渐隐）、多板块打印样式（含命名 @page 页脚）
+├─ index.html      主菜单视图、顶层 8 板块导航、税务计算视图（含 12 个月输入）、注册执照 6 步指南视图、税务登记 5 步视图、占位容器
+├─ styles.css      苹果式简约风格、响应式（iOS 安全区、移动端模块栏渐隐）、多板块打印样式（含注册/税务登记命名 @page 页脚）
 ├─ engine.js       税费计算引擎（可独立用于 Node 测试）：真实按月 12 期判定、不含税 500 万口径、已移除个人独资
 ├─ app.js          税务计算表单交互、12 月/四季联动、输入冻结、结果渲染、摘要与 ICS 导出、受控 setLicense 接口
-├─ modules.js      主菜单 8 卡、单页路由前进/后退、注册向导问答、材料动态清单、步骤完成态、省份入口、占位页
-├─ tests/          验收脚本（税务回归、模块全量、线上冒烟；需要 Playwright，用法见 tests/README.md）
-├─ .github/        GitHub Pages 自动部署工作流（push main 触发）
+├─ modules.js      主菜单 8 卡、单页路由前进/后退、注册向导问答、材料动态清单、步骤完成态、省份入口、02 税务登记主体切换/放大/页内导航、占位页
+├─ assets/tax-reg/ 02 税务登记 15 张操作截图（JPEG，约 440KB，官方指引与实拍处理版）
+├─ tests/          验收脚本（税务回归、模块全量、02 税务登记专项、线上冒烟；需要 Playwright，用法见 tests/README.md）
+├─ .github/        GitHub Pages 自动部署工作流（push main 触发，含 assets 目录）
 └─ README.md
 ```
 
@@ -23,7 +24,7 @@ qingshisuan/
 - 双击 `index.html` 即可离线使用，无需安装依赖或联网。
 - 也可在本目录执行 `python -m http.server 8080`，访问 `http://localhost:8080/`。
 - 支持 Chromium / Edge / Firefox / Safari 等现代浏览器；适配手机、平板、桌面与打印 PDF。
-- 改动后自检：`node tests/verify-all.js`、`node tests/verify-modules-v31.js`（需要 Playwright，详见 `tests/README.md`）。
+- 改动后自检：`node tests/verify-all.js`、`node tests/verify-modules-v31.js`、`node tests/verify-taxreg-v32.js`（需要 Playwright，详见 `tests/README.md`）。
 
 ## 版本演进摘要
 
@@ -34,6 +35,7 @@ qingshisuan/
 - **v2.4**：14 项口径与体验修复（减半开关、临界悬崖常驻卡、可勾选申报清单、`.ics` 导出、季度预缴参考）。
 - **v3.0**：全站归为 8 大业务板块；注册执照改为极简 6 步实操（只留个体户 / 有限公司，个体户在前）。
 - **v3.1**：按 10 次新手测评修订——主菜单首页、真实按月 12 格、非法输入冻结、超 500 万三处提示、日历重写、注册向导问答与步骤完成态、政策外链换主站并合并公司法两条、删除个人独资等（详见下节）。
+- **v3.2**：填充 02 税务登记板块——个体户 / 公司两个独立板块各自 5 步 + 4 FAQ，公户内容撤出主流程仅留底部折叠「特殊情况」，正文插入 21 处真实操作截图（点图放大），「先看区别」改为默认折叠三句话，页内导航与命名打印页。
 
 ### v3.1 本次调整（按 10 次新手实操测评清单修订；已上线并推送 GitHub）
 
@@ -83,6 +85,25 @@ qingshisuan/
 - `verify-all.js`（已按冻结语义更新断言）：主回归默认组 ¥25,791.96 不变，14 项全部 PASS，精简 PDF 4 页。
 - `verify-modules-v31.js`（新）：默认主菜单/8 卡、pushState 后退与 Logo、深链与旧锚点、注册 2/3/4 项向导材料联动、完成态与焦点、7 条政策引用、31 省入口与照抄卡、跨板块带主体、按月 12 月计算 ¥7,920.80 / 12 柱图 / 12 期预缴 / ICS 不重复、冻结恢复、超限三处提示、全部文案口径、PDF 导出、手机 390px 无横滚与当前页签可见、0 JS 报错，全部 PASS。
 - PDF 实测（pypdfium2）：注册指南 3 页（个体户版与公司版各核验；打印展开全部步骤、显示短域名、不混入税务内容、无向导/按钮文本）；占位页 1 页；精简报告 4 页（已允许合规提醒/申报清单自然跨页并小幅压缩，消除第 3 页大段留白；未强压到 3 页以保留可读性）。
+
+### v3.2 本次调整（新增 02 税务登记板块；已上线并推送 GitHub）
+
+**内容（依据官方口径与真实界面整理）**
+- 顶部主体切换：**个体工商户（默认）/ 有限公司** 两个独立板块。个体户办《个体工商户信息确认》、经营者本人办、不交企业所得税、无股东/注册资本、可申请定额核定；公司办《一照一码户信息确认》、法定代表人/财务负责人办、交企业所得税 + 分红 20%、要填股东/注册资本/核算方式。
+- 每个板块 5 步：① 注册并登录 ② 做信息确认（A 收到短信智能开业 / B 自己办开业）③ 勾新办纳税人套餐 ④ 查税种记申报日 ⑤ 领照后别忘 + 4 条 FAQ；每步标时间与必办/可后补标签，支持“全部展开 / 全部收起”。
+- “公户”内容全部撤出主流程，只放在底部折叠「特殊情况：开了对公户 / 想用银行卡自动扣税」（存款账户账号报告 15 日、三方协议、没签三方怎么缴税、公司公户转私卡提醒）；另 4 个折叠：先看区别（三句话）、有员工工资个税扣缴 5 步、卡住了怎么办（10 条速查）、政策依据（12 条官方原文链接）。
+- 插入 21 处真实操作截图（15 张图，全部本地 `assets/tax-reg/`）：注册第 1/2 步（福建电子税务局实拍 2026-12）、企业业务登录框、智能开业通知弹窗、《个体工商户信息确认》表、选择纳税人、入口菜单、已完成、公司《一照一码户信息确认》表、公司套餐、发票票种核定、「我的银行」、三方协议验证通过等；点图放大、Esc 或点遮罩关闭。截图来源：国家税务总局《新办户一体式开业》操作指引（2024-11）、厦门税务新办个体户信息确认指引（2025-04）、福建实名注册实拍（2026-12）。
+- 交互与持久化：主体选择存 `qingshisuan-taxreg-subject-v1`；顶部页内导航（5 步流程 / 特殊情况 / 政策依据，自动展开并定位）；`#tax-reg` 深链直达；Logo / 后退回主菜单逻辑沿用；打印 `beforeprint` 展开全部详情、标题改“轻税算-税务登记指南-个体户/公司”、`afterprint` 恢复，命名 `@page tax-reg-guide` 页脚。
+- 主菜单：02 卡片改为“可直接使用”（01/02/08 共 3 张）；底部说明改为“03–07 框架已就位”。页脚版本 v3.2。
+- 未改动 08 计算引擎与主回归：默认组仍 ¥25,791.96。
+
+**文件**
+- `index.html`：新增 `#taxRegView` 视图与 `#taxRegTopnav` 页内导航；新增 `#trLightbox` 截图放大层。
+- `styles.css`：新增 `.tr-*` 样式（沿用 #f5f5f7 / 白卡 / 单一蓝 #0071e3，无渐变、无新增毛玻璃、无 emoji）、响应式（双列截图在手机自动单列）、打印规则与 `@page tax-reg-guide`。
+- `modules.js`：`MODULES` 02 置为 `filled: true`；新增 `setTrSubject / openTrLightbox / closeTrLightbox / setupTrNav`，`switchModule` 增加 02 视图与占位条件、页内导航显隐与跳转文案，`beforeprint/afterprint` 扩展 02，导出 `setTrSubject / getTrSubject`。
+- `assets/tax-reg/`：15 张 JPEG（`reg-step1/2`、`login-enterprise`、`notice-smart`、`menu-path`、`choose-ind/company`、`form-ind/company`、`done-ind/company`、`package-company`、`invoice-type`、`bank-account`、`tripartite`）。
+- `.github/workflows/deploy-pages.yml`：`Prepare site files` 增加 `cp -r assets _site/`。
+- 测试：`tests/verify-taxreg-v32.js` 新增（11 项）；`verify-modules-v31.js` 主菜单就绪卡 2→3；`verify-online-v31.js` 与 `verify-ghpages.js` 增加 02 板块 21 图加载与主体切换检查、页脚版本 v3.2。
 
 ## 核心功能
 
@@ -149,7 +170,7 @@ qingshisuan/
 ## 设计参考与验证
 
 - 功能边界与政策梳理参考开源项目 [tyjsnz/tax_assistant（税小智）](https://github.com/tyjsnz/tax_assistant)（Apache-2.0）的小规模纳税人全流程思路；本项目为独立实现的纯前端静态站点，未复制其源码，也不依赖 Python、Streamlit 或任何后端服务。
-- 站点不引用外部图片、字体、前端框架或 CDN；图标与图表均由原生 HTML/CSS/JS 实现（发布版仅在 `<head>` 中接入访问统计脚本）。
+- 站点不引用外部图片、字体、前端框架或 CDN；图标与图表均由原生 HTML/CSS/JS 实现（发布版仅在 `<head>` 中接入访问统计脚本）。02 税务登记的操作截图存放在本地 `assets/tax-reg/`，来源为税务官方操作指引与实拍，均经压缩且敏感信息已遮挡。
 - 数据只写入浏览器 `localStorage`：`qingshisuan-tax-v3` 保存当前草稿参数用于刷新后恢复，`qingshisuan-history-v1` 保存用户主动命名的历史方案（上限 10 个）；均不上传服务器。
 
 已执行验证：
@@ -162,7 +183,7 @@ qingshisuan/
 
 - 仓库地址：<https://github.com/749t2h5dzw-blip/Huishui>（Public，默认分支 `main`）
 - 已配置 GitHub Pages 自动部署工作流 `.github/workflows/deploy-pages.yml`：任何同事把修改 push 到 `main` 后，Actions 会自动把站点文件发布到 GitHub Pages。
-- 发布内容：`index.html`、`styles.css`、`engine.js`、`app.js`、`modules.js`、`manifest.webmanifest`、图标与 favicon、`README.md`；`*.miora`、`qa-output/`、`icon-candidates/` 等本地产物已写入 `.gitignore`，不进入仓库；验收脚本放在 `tests/`。
+- 发布内容：`index.html`、`styles.css`、`engine.js`、`app.js`、`modules.js`、`assets/`（02 板块截图）、`manifest.webmanifest`、图标与 favicon、`README.md`；`*.miora`、`qa-output/`、`icon-candidates/` 等本地产物已写入 `.gitignore`，不进入仓库；验收脚本放在 `tests/`。
 
 ### 同事首次使用（每台电脑一次）
 

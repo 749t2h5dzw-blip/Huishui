@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.ico?v=20261228" sizes="any">
 <link rel="manifest" href="manifest.webmanifest?v=20261228">
 <title>轻税算 · 经营主体办事指南与税费测算</title>
-<meta name="description" content="覆盖注册执照、税务登记、税务申报、工商年报、开票、执照变更、注销与税费测算的一站式经营主体办事参考工具。注册执照板块依据国市监注发〔2026〕5号最新规范整理。">
+<meta name="description" content="覆盖注册执照、税务登记、税务申报、工商年报、开票、执照变更、注销与税费测算的一站式经营主体办事参考工具。注册执照板块依据国市监注发〔2026〕5号整理，税务登记板块按电子税务局最新操作指引分个体户与公司整理。">
 <link rel="stylesheet" href="styles.css">
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
 </head>
@@ -41,6 +41,11 @@
       <a href="#reg-type">选主体</a>
       <a href="#reg-steps">6 步流程</a>
       <a href="#reg-policy">政策依据</a>
+    </nav>
+    <nav class="topnav" id="taxRegTopnav" aria-label="税务登记页内导航" hidden>
+      <a href="#tr-steps" data-tr-target="steps">5 步流程</a>
+      <a href="#tr-special" data-tr-target="special">特殊情况</a>
+      <a href="#tr-policy" data-tr-target="policy">政策依据</a>
     </nav>
     <div class="top-meta"><span class="local-dot" aria-hidden="true"></span>数据仅保存在本机</div>
   </div>
@@ -68,7 +73,7 @@
   </div>
   <div class="home-wrap">
     <div class="home-grid" id="homeGrid"></div>
-    <p class="home-foot">注册执照与税务计算可直接使用；02–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
+    <p class="home-foot">注册执照、税务登记与税务计算可直接使用；03–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
   </div>
 </section>
 
@@ -608,7 +613,372 @@
   </div>
 </section>
 
-<!-- ======================= 其余 6 个待填充板块容器 ======================= -->
+<!-- ======================= 02 税务登记板块（分主体 5 步 + 操作截图 + 折叠说明） ======================= -->
+<section class="module-view" id="taxRegView" data-module-view="tax-reg" aria-label="税务登记板块" hidden>
+<header class="tr-hero">
+    <p class="eyebrow">经营主体开办 · 说的是“税务报到”</p>
+    <h1>领了营业执照，税务上先做这一件事。</h1>
+    <p class="tr-lead">不用再办税务登记证。领照后 30 天内，在电子税务局做一次<b>“信息确认”</b>，按需把发票等事项勾选好，以后按期报税就行。</p>
+    <ul class="tr-facts"><li>官方不收费</li><li>信息确认即时办结</li><li>建议领照 30 天内办</li></ul>
+  </header>
+
+  <!-- 区别（折叠，简要说明） -->
+  <section class="card tr-fold">
+    <details id="trDiffFold">
+      <summary><span><strong>个体户和公司，税务登记有什么不同？</strong><small>不是重点，三句话看懂；具体步骤看下面切换后的板块</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <ul>
+          <li><b>个体工商户：</b>办《个体工商户信息确认》，<b>经营者本人</b>办；不交企业所得税，业主交<b>经营所得个税</b>；没有股东、注册资本；常见可申请定额核定。</li>
+          <li><b>有限公司：</b>办《一照一码户信息确认》，<b>法定代表人 / 财务负责人</b>办；交<b>企业所得税</b>，股东分红另扣 20%；要填股东、注册资本、核算方式。</li>
+          <li><b>一样的：</b>都要实名注册、按期申报（没收入也零申报）、官方不收费。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 切换 -->
+  <div class="tr-switch-row" id="tr-start">
+    <div class="segment" id="trSubjectSeg" role="group" aria-label="选择主体查看对应办理流程">
+      <button type="button" class="seg-btn active" data-tr-board="individual">个体工商户 <small>默认</small></button>
+      <button type="button" class="seg-btn" data-tr-board="company">有限公司</button>
+    </div>
+    <span class="tr-switch-hint">两个板块内容独立，点上面切换查看。</span>
+  </div>
+
+  <!-- ============ 个体工商户板块 ============ -->
+  <div class="tr-panel" id="tr-board-individual">
+    <div class="tr-panel-head">
+      <div class="tr-who"><h2>个体工商户 · 跟着 5 步办完税务登记</h2><span class="tr-pill">经营者本人办</span></div>
+      <p>你办的是《个体工商户信息确认》，交的是增值税及附加 + 经营所得个税，不交企业所得税。</p>
+      <p class="tr-route"><b>一句话路线：</b>收到“开业”短信 → 用<b>企业业务</b>登录确认；没收到 → 用<b>自然人业务</b>登录，点【新办纳税人开业】。</p>
+    </div>
+
+    <section class="card tr-card">
+      <div class="tr-card-head"><div><p class="tr-eyebrow2">开始前备齐</p><h2>只要这几样（都是信息）</h2></div></div>
+      <div class="tr-prep">
+        <div class="tr-prep-row"><span class="tr-prep-k">执照信息</span><span class="tr-prep-v">名称、统一社会信用代码、经营地址</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">经营者本人</span><span class="tr-prep-v">身份证 + 本人实名手机号</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">经营信息</span><span class="tr-prep-v">经营场所、街道乡镇、联系电话、从业人数</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">员工（有才备）</span><span class="tr-prep-v">姓名、身份证号、手机号</span></div>
+      </div>
+    </section>
+
+    <section class="card tr-card tr-steps-card">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">02 · 照着做</p><h2>5 步办完</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" data-tr-act="expand" data-tr-board="individual">全部展开</button><button class="tr-textbtn" data-tr-act="collapse" data-tr-board="individual">全部收起</button></div>
+      </div>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">1</span><span class="tr-step-t"><strong>注册并登录</strong><small>经营者本人实名账号，再选对入口</small></span><span class="tr-step-tags"><span class="tr-tag">约 5 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p>1. 手机装 <b>“电子税务局”APP</b>（应用商店搜“电子税务局”，认准国家税务总局）。</p>
+          <p>2. 打开本省电子税务局官网（只认 <b>.gov.cn</b>）→【登录】→【自然人业务】→【用户注册】→ 按页面填信息、设密码 + 手机号 → 用 APP 扫码<b>刷脸</b> → 完成。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step1.jpg" decoding="async" alt="电子税务局账户注册第 1 步：选择注册方式，点“自然人在线注册”"><figcaption><b>① 选择注册方式：</b>点「自然人在线注册」，勾选两个协议 →【下一步】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step2.jpg" decoding="async" alt="账户注册第 2 步：填写姓名、证件类型、证件号码、性别、国籍"><figcaption><b>② 基本信息：</b>填姓名、证件类型、证件号、性别 →【下一步】；后面按提示设密码、用 APP 扫码刷脸</figcaption></figure>
+          </div>
+          <p>3. 登录：<b>收到短信 →「企业业务」</b>（统一社会信用代码 + 经营者证件号/手机号 + <b>个人用户密码</b> + 验证码）；<b>没收到 →「自然人业务」</b>（身份证号/手机号 + 密码）。</p>
+          <div class="tr-shots one narrow">
+            <figure class="tr-shot"><img src="assets/tax-reg/login-enterprise.jpg" decoding="async" alt="电子税务局登录页“企业业务”登录框：统一社会信用代码、证件号或手机号、个人用户密码"><figcaption><b>登录页：</b>收到短信点上方「企业业务」（图示）；没收到点「自然人业务」（第一次办先点左下「用户注册」）；忘记密码点【忘记密码】</figcaption></figure>
+          </div>
+          <div class="tr-tip"><b>密码：</b>企业业务的“个人用户密码”就是自然人账号密码；初始密码常见是经营者证件号后六位（以页面为准）；登不上就点【忘记密码】。</div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">2</span><span class="tr-step-t"><strong>做《个体工商户信息确认》</strong><small>核对/补全信息，系统自动分配主管税务机关</small></span><span class="tr-step-tags"><span class="tr-tag">约 10 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>A. 收到短信（智能开业）</b>：企业业务登录 → 弹《新办智能开业》通知 → 点【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认 → 完成 → 点【下一步】去套餐。<span style="color:var(--muted)">没弹窗：首页【待办】/【我的提醒】找，或搜“开业告知书”。</span></p>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/tax-reg/notice-smart.jpg" decoding="async" alt="登录后弹出的服务提醒“关于电子税务局新办智能开业的通知”，右下角红框标出“开业告知书”按钮"><figcaption><b>登录后弹这个窗：</b>点红框【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认；没弹窗去首页【待办】或搜“开业告知书”</figcaption></figure>
+          </div>
+          <p><b>B. 没收到短信（自办开业）</b>：自然人业务登录 → <span class="tr-path">我要办税 › 综合信息报告 › 身份信息报告 › 新办纳税人开业</span> → 点你的个体户 → 补全带 * 项 →【确定】→ 看到“已完成”→【下一步】。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot"><img src="assets/tax-reg/menu-path.jpg" decoding="async" alt="我要办税菜单：综合信息报告 → 身份信息报告 → 新办纳税人开业（红框）"><figcaption><b>入口：</b>我要办税 → 综合信息报告 → 身份信息报告 →【新办纳税人开业】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/choose-ind.jpg" decoding="async" alt="新办纳税人开业“请选择纳税人”列表，统一社会信用代码一栏有红框"><figcaption><b>选择纳税人：</b>点你的个体户那一行（统一社会信用代码）；列表里没有就点【新办开业】</figcaption></figure>
+          </div>
+          <table class="tr-mini">
+            <tr><th>组成形式</th><td>选“个人经营”或“家庭经营”（家庭经营要填参加经营的家人）</td></tr>
+            <tr><th>街道乡镇</th><td>先把上方“行政区划”选到<b>区县</b>，街道才能选</td></tr>
+            <tr><th>国标行业</th><td>按主营/主要收入来源选（看执照经营范围第一项）</td></tr>
+          </table>
+          <p><b>不用找</b>股东、注册资本这两项（个体户没有）。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/tax-reg/form-ind.jpg" decoding="async" alt="个体工商户信息确认表单：纳税人基本信息、地址及联系信息、家庭经营信息"><figcaption><b>《个体工商户信息确认》：</b>带 * 必填；核对业主姓名、组成形式、经营地址（“街道乡镇”空着要先选行政区划到区县）</figcaption></figure>
+          </div>
+          <div class="tr-shots one narrow">
+            <figure class="tr-shot"><img src="assets/tax-reg/done-ind.jpg" decoding="async" alt="信息确认完成页面：绿勾“已完成”，点击“下一步”继续办理推荐的新办纳税人开业其它业务"><figcaption><b>看到「已完成」</b> → 点【下一步】去套餐</figcaption></figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>勾“新办纳税人套餐”</strong><small>按需勾选，没办以后也能单独补</small></span><span class="tr-step-tags"><span class="tr-tag">约 15–30 分钟</span><span class="tr-tag">可后补</span></span></summary>
+        <div class="tr-step-body">
+          <div class="tr-tip"><b>套餐不是一次性的：</b>关掉页面也没事，每项都能单独办（顶部搜索功能名）。没有“会计制度”项是正常的。</div>
+          <p style="margin-top:8px"><b>发票用票需求申请（要开票就勾）</b>：提交后系统一般带出“数电票”，确认提交；看额度到 <span class="tr-path">我要办税 › 发票使用 › 蓝字发票开具</span> 看“可用发票额度”，没有就回来提交，不够用【发票额度调整申请】。数电票分专票/普票，小规模可自开专票但专票不免税。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/tax-reg/invoice-type.jpg" decoding="async" alt="新办纳税人套餐流程中的“发票票种核定信息”页面：选择发票种类、单张最高开票限额、数量"><figcaption><b>发票用票需求申请 / 票种核定：</b>选发票种类（数电票专票 / 普票）、单张开票限额、数量 →【确认】</figcaption></figure>
+          </div>
+          <p><b>定额核定（想按定额缴税才勾）</b>：核定后仍要按期申报，实际收入超定额要据实报。</p>
+          <p><b>一般纳税人（按需）</b>：要开 13%/9%/6% 专票或抵扣进项才勾；<b>登记后一般不能转回小规模</b>。</p>
+          <p style="margin-bottom:0"><b>税务文书电子送达（有就勾）</b>：勾选同意，通知在电子税务局收。</p>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">4</span><span class="tr-step-t"><strong>查税种、记申报日</strong><small>知道自己要交哪些税、按季还是按月</small></span><span class="tr-step-tags"><span class="tr-tag">约 3 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p>查：<span class="tr-path">我要查询 › 一户式查询 › 纳税人信息查询 › 税费种认定信息</span>。</p>
+          <ul>
+            <li><b>增值税及附加</b>：小规模通常按季申报（电子税务局）。</li>
+            <li><b>经营所得个税</b>：按季预缴，次年 3 月 31 日前汇算；年应纳税所得额 200 万元以内部分减半；在<b>自然人电子税务局（网页/个税 APP）</b>报。有员工再加“工资个税按月”。<b>不交企业所得税。</b></li>
+            <li>记日历：按季 → 1/4/7/10 月 15 日前；按月 → 每月 15 日前（以【我的待办】为准）。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">5</span><span class="tr-step-t"><strong>领照后别忘</strong><small>15 日时限、零申报、有员工做扣缴</small></span><span class="tr-step-tags"><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <ul>
+            <li><b>15 日内</b>：设置账簿；财务会计制度 / 核算软件备案（页面有就做）。</li>
+            <li><b>按期申报</b>：没收入也要零申报；逾期影响纳税信用，长期可能变“非正常户”。</li>
+            <li><b>有员工</b>：做工资个税代扣代缴（最省事交会计；自己办看下方折叠）。</li>
+            <li>地址、经营者信息变了及时变更；官方全程不收费、账号本人使用、截图遮住身份证号/手机号/税号。</li>
+            <li><b>留 3 张图</b>：信息确认“已完成”、税费种认定（申报日历）、发票额度页。</li>
+          </ul>
+        </div>
+      </details>
+      <p class="tr-shot-src">截图为全国统一规范电子税务局真实界面：总局《新办户一体式开业》操作指引（2024-11）、厦门税务·新办个体工商户税务信息确认（2025-04）、福建电子税务局实名注册实拍（2026-12）；敏感信息已遮挡，各省菜单名略有差异，以实际页面为准。</p>
+    </section>
+
+    <section class="card tr-card">
+      <div class="tr-card-head"><div><p class="tr-eyebrow2">个体户常见问题</p><h2>4 个最常问的</h2></div></div>
+      <div class="tr-faq-grid">
+        <div class="tr-faq"><strong>没收入也要办、也要报吗？</strong><p>要办信息确认；之后没收入也要零申报（进申报表填 0 提交）。</p></div>
+        <div class="tr-faq"><strong>个体户要交企业所得税吗？</strong><p>不交。业主按“经营所得”交个税，年应纳税所得额 200 万元以内部分减半（至 2027-12-31）。</p></div>
+        <div class="tr-faq"><strong>定额后是不是不用管了？</strong><p>仍要按期申报；实际收入超过定额要据实申报。</p></div>
+        <div class="tr-faq"><strong>经营所得在哪报？</strong><p>自然人电子税务局（网页 / 个税 APP）；增值税在电子税务局。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 有限公司板块 ============ -->
+  <div class="tr-panel" id="tr-board-company" hidden>
+    <div class="tr-panel-head">
+      <div class="tr-who"><h2>有限公司 · 跟着 5 步办完税务登记</h2><span class="tr-pill">法定代表人 / 财务负责人办</span></div>
+      <p>你办的是《一照一码户信息确认》，交的是增值税及附加 + 企业所得税；有员工代扣工资个税，股东分红另扣 20% 个税。</p>
+      <p class="tr-route"><b>一句话路线：</b>收到“开业”短信 → 法定代表人/财务负责人用<b>企业业务</b>登录确认；没收到 → 用<b>自然人业务</b>登录，点【新办纳税人开业】。</p>
+    </div>
+
+    <section class="card tr-card">
+      <div class="tr-card-head"><div><p class="tr-eyebrow2">开始前备齐</p><h2>只要这几样（都是信息）</h2></div></div>
+      <div class="tr-prep">
+        <div class="tr-prep-row"><span class="tr-prep-k">执照信息</span><span class="tr-prep-v">名称、统一社会信用代码、注册地址</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">法定代表人和财务负责人</span><span class="tr-prep-v">身份证、手机号、邮箱</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">股东与注册资本</span><span class="tr-prep-v">股东名称/证件号、各自出资金额（单位：元）</span></div>
+        <div class="tr-prep-row"><span class="tr-prep-k">经营信息</span><span class="tr-prep-v">经营地址、街道乡镇、联系电话、人数、核算方式</span></div>
+      </div>
+    </section>
+
+    <section class="card tr-card tr-steps-card">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">02 · 照着做</p><h2>5 步办完</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" data-tr-act="expand" data-tr-board="company">全部展开</button><button class="tr-textbtn" data-tr-act="collapse" data-tr-board="company">全部收起</button></div>
+      </div>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">1</span><span class="tr-step-t"><strong>注册并登录</strong><small>法定代表人和财务负责人各自实名注册</small></span><span class="tr-step-tags"><span class="tr-tag">约 5 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p>1. 手机装 <b>“电子税务局”APP</b>（认准国家税务总局）。</p>
+          <p>2. <b>法定代表人和财务负责人各自</b>打开本省电子税务局官网（只认 <b>.gov.cn</b>）→【登录】→【自然人业务】→【用户注册】→ 填信息、设密码 + 手机号 → APP 扫码<b>刷脸</b> → 完成。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step1.jpg" decoding="async" alt="电子税务局账户注册第 1 步：选择注册方式，点“自然人在线注册”"><figcaption><b>① 选择注册方式：</b>点「自然人在线注册」，勾选两个协议 →【下一步】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/reg-step2.jpg" decoding="async" alt="账户注册第 2 步：填写姓名、证件类型、证件号码、性别、国籍"><figcaption><b>② 基本信息：</b>填姓名、证件类型、证件号、性别 →【下一步】；后面按提示设密码、用 APP 扫码刷脸</figcaption></figure>
+          </div>
+          <p>3. 登录：<b>收到短信 →「企业业务」</b>（统一社会信用代码 + 法人证件号/手机号 + <b>个人用户密码</b> + 验证码）；<b>没收到 →「自然人业务」</b>。初始密码/忘记密码同个体户：常见证件号后六位（以页面为准），登不上点【忘记密码】。</p>
+          <div class="tr-shots one narrow">
+            <figure class="tr-shot"><img src="assets/tax-reg/login-enterprise.jpg" decoding="async" alt="电子税务局登录页“企业业务”登录框：统一社会信用代码、证件号或手机号、个人用户密码"><figcaption><b>登录页：</b>收到短信点上方「企业业务」（图示）；没收到点「自然人业务」（第一次办先点左下「用户注册」）；忘记密码点【忘记密码】</figcaption></figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">2</span><span class="tr-step-t"><strong>做《一照一码户信息确认》</strong><small>核对公司、股东、地址等信息</small></span><span class="tr-step-tags"><span class="tr-tag">约 10 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>A. 收到短信（智能开业）</b>：企业业务登录 →【开业告知书】→ 核对基础信息/联系人/投资方（“街道乡镇”空着就选上）→ 确认 →【下一步】。<span style="color:var(--muted)">没弹窗：首页【待办】/【我的提醒】找，或搜“开业告知书”。</span></p>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/tax-reg/notice-smart.jpg" decoding="async" alt="登录后弹出的服务提醒“关于电子税务局新办智能开业的通知”，右下角红框标出“开业告知书”按钮"><figcaption><b>登录后弹这个窗：</b>点红框【开业告知书】→ 核对信息（“街道乡镇”空着就选上）→ 确认；没弹窗去首页【待办】或搜“开业告知书”</figcaption></figure>
+          </div>
+          <p><b>B. 没收到短信（自办开业）</b>：自然人业务登录 → <span class="tr-path">我要办税 › 综合信息报告 › 身份信息报告 › 新办纳税人开业</span> → 点你的公司 → 补全带 * 项 →【确定】→ 看到“已完成”→【下一步】。</p>
+          <div class="tr-shots">
+            <figure class="tr-shot"><img src="assets/tax-reg/menu-path.jpg" decoding="async" alt="我要办税菜单：综合信息报告 → 身份信息报告 → 新办纳税人开业（红框）"><figcaption><b>入口：</b>我要办税 → 综合信息报告 → 身份信息报告 →【新办纳税人开业】</figcaption></figure>
+            <figure class="tr-shot"><img src="assets/tax-reg/choose-company.jpg" decoding="async" alt="新办纳税人开业“请选择纳税人”列表：纳税人名称与统一社会信用代码"><figcaption><b>选择纳税人：</b>点你的公司那一行（统一社会信用代码）；列表里没有就点【新办开业】</figcaption></figure>
+          </div>
+          <table class="tr-mini">
+            <tr><th>核算方式</th><td>选 <b>“独立核算”</b>（系统通常已默认）</td></tr>
+            <tr><th>从业人数</th><td>算上老板本人（自己 + 1 个员工 = 2）</td></tr>
+            <tr><th>国标行业（主）</th><td>按主营/主要收入来源选（看执照经营范围第一项）</td></tr>
+            <tr><th>股东 / 注册资本</th><td>金额按<b>“元”</b>填；各股东金额相加 = 投资总额；非分支机构注册资本不能为 0</td></tr>
+            <tr><th>街道乡镇</th><td>先把上方“行政区划”选到<b>区县</b>，街道才能选</td></tr>
+          </table>
+          <div class="tr-shots one tight">
+            <figure class="tr-shot"><img src="assets/tax-reg/form-company.jpg" decoding="async" alt="一照一码户信息确认表单：纳税人基本信息、注册地信息、联系人信息、注册资本信息、投资方信息"><figcaption><b>《一照一码户信息确认》：</b>核对基础信息、联系人、股东（投资方）和注册资本；带 * 必填</figcaption></figure>
+          </div>
+          <div class="tr-shots one narrow">
+            <figure class="tr-shot"><img src="assets/tax-reg/done-company.jpg" decoding="async" alt="信息确认完成页面：绿勾“已完成”，红框标出“下一步”按钮"><figcaption><b>看到「已完成」</b> → 点【下一步】去套餐</figcaption></figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>勾“新办纳税人套餐”</strong><small>会计制度、发票、电子文书等，按需勾</small></span><span class="tr-step-tags"><span class="tr-tag">约 15–30 分钟</span><span class="tr-tag">可后补</span></span></summary>
+        <div class="tr-step-body">
+          <div class="tr-tip"><b>套餐不是一次性的：</b>关掉页面也没事，每项都能单独办（顶部搜索功能名）。没有“定额核定”项是正常的。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/tax-reg/package-company.jpg" decoding="async" alt="新办纳税人开业套餐菜单：我的银行、会计制度、一般纳税人、票种核定，红框标出“一键办理”"><figcaption><b>新办纳税人开业套餐：</b>勾要办的事项（如：我的银行、会计制度、票种核定）→【一键办理】；没勾的以后也能单独补</figcaption></figure>
+          </div>
+          <p style="margin-top:8px"><b>会计制度</b>：多数新办小公司直接选 <b>《小企业会计准则》</b>；15 日内备案。</p>
+          <p><b>发票用票需求申请（要开票就勾）</b>：提交后系统一般带出“数电票”；看额度到 <span class="tr-path">蓝字发票开具</span> 页看“可用发票额度”，没有就回来提交，不够用【发票额度调整申请】。小规模可自开专票但专票不免税。</p>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/tax-reg/invoice-type.jpg" decoding="async" alt="新办纳税人套餐流程中的“发票票种核定信息”页面：选择发票种类、单张最高开票限额、数量"><figcaption><b>发票用票需求申请 / 票种核定：</b>选发票种类（数电票专票 / 普票）、单张开票限额、数量 →【确认】</figcaption></figure>
+          </div>
+          <p><b>税务文书电子送达</b>：勾选 → 同意确认书 → 确认。</p>
+          <p style="margin-bottom:0"><b>一般纳税人（按需）</b>：客户要大额 13%/9%/6% 专票或你要抵扣进项才勾；<b>登记后一般不能转回小规模</b>。</p>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">4</span><span class="tr-step-t"><strong>查税种、记申报日</strong><small>增值税、企业所得税、工资个税、分红</small></span><span class="tr-step-tags"><span class="tr-tag">约 3 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <p>查：<span class="tr-path">我要查询 › 一户式查询 › 纳税人信息查询 › 税费种认定信息</span>。</p>
+          <ul>
+            <li><b>增值税及附加</b>：小规模通常按季。</li>
+            <li><b>企业所得税</b>：按季预缴，次年 5 月 31 日前汇算；小型微利实际税负 5%，超 300 万元全额 25%。</li>
+            <li><b>工资个税</b>：有员工按月代扣（新办常自动做工资薪金扣缴登记，以页面为准）。<b>股东分红</b>另代扣 20% 个税。</li>
+            <li>记日历：按季 → 1/4/7/10 月 15 日前；按月 → 每月 15 日前（以【我的待办】为准）。增值税、企业所得税都在电子税务局报。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="tr-step" open>
+        <summary><span class="tr-step-no">5</span><span class="tr-step-t"><strong>领照后别忘</strong><small>15 日时限、零申报、有员工做扣缴</small></span><span class="tr-step-tags"><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <ul>
+            <li><b>15 日内</b>：设置账簿；财务会计制度 / 核算软件备案。</li>
+            <li><b>按期申报</b>：没收入也要零申报；逾期影响纳税信用，长期可能变“非正常户”。</li>
+            <li><b>有员工</b>：工资个税代扣代缴（最省事交会计；自己办看下方折叠）。</li>
+            <li>公司财产和老板个人财产分开；利润分配、借款按规定处理（详见 01 板块公司注意事项）。</li>
+            <li>地址、法人、财务负责人等变了及时变更；官方不收费、账号本人使用、截图遮码。</li>
+            <li><b>留 3 张图</b>：信息确认“已完成”、税费种认定（申报日历）、发票额度页。</li>
+          </ul>
+        </div>
+      </details>
+      <p class="tr-shot-src">截图为全国统一规范电子税务局真实界面：总局《新办户一体式开业》操作指引（2024-11）、厦门税务·新办个体工商户税务信息确认（2025-04）、福建电子税务局实名注册实拍（2026-12）；敏感信息已遮挡，各省菜单名略有差异，以实际页面为准。</p>
+    </section>
+
+    <section class="card tr-card">
+      <div class="tr-card-head"><div><p class="tr-eyebrow2">公司常见问题</p><h2>4 个最常问的</h2></div></div>
+      <div class="tr-faq-grid">
+        <div class="tr-faq"><strong>没收入也要办、也要报吗？</strong><p>要办信息确认；之后没收入也要零申报。</p></div>
+        <div class="tr-faq"><strong>财务负责人填谁？</strong><p>可以填法人自己；让会计报税建议把会计加为“办税人员”并授权，不用改财务负责人。</p></div>
+        <div class="tr-faq"><strong>公司要交哪些税？</strong><p>增值税及附加、企业所得税；有员工代扣工资个税；股东分红 20% 个税。</p></div>
+        <div class="tr-faq"><strong>要开 13% 专票怎么办？</strong><p>先看客户要多少：长期大额专票或要抵进项，才登记一般纳税人（登记后一般不能转回小规模）。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 共用折叠区 ============ -->
+  <section class="card tr-fold" id="tr-special">
+    <details id="trSpecialFold">
+      <summary><span><strong>特殊情况：开了对公户 / 想用银行卡自动扣税</strong><small>不开也能办税务登记、能报税；这块单独收进来，需要时点开</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <div class="tr-special-tip"><b>税务登记 / 信息确认不用先开对公户。</b>不开也能办、能报税；开了或想用银行卡自动扣税，再按下面补办。</div>
+        <p><b>个体工商户</b>：不强制开对公户，可用经营者本人银行卡收付、开票（广西税务口径）；暂不签三方协议也不影响申报，申报后可选其他方式缴税。</p>
+        <p><b>有限公司</b>：税务登记也不要求先开公户；公司可根据经营需要开对公户。以后开了（或个体户要用个人卡扣税），按下面做：</p>
+        <ol>
+          <li><b>存款账户账号报告</b>（开立 / 变化之日起 <b>15 日内</b>）：<span class="tr-path">我要办税 › 综合信息报告 › 制度信息报告 › 存款账户账号报告</span> → 新增账户：账户名称（与执照一致）、账号、开户行、开户日期、<b>J 开头基本存款账户编号</b>（开户回执 / 银行 APP 查，找不到问银行）；“首选缴税账户”（只能一个）和“一般退税账户”都选“是”。个体户无公户时，可按页面填写经营者本人账户。</li>
+          <li><b>签三方协议</b>：先报告、再签（页面弹窗或【三方协议签订】）→ 提交验证 → 看到“验证通过”；失败：核对账户名/账号/行号，或打印纸质协议去银行签好再回税务局确认。个体户用个人卡签三方、经营所得个税三方，按本省页面或大厅办理（经营所得三方只能用业主个人账户签）。</li>
+          <li><b>没签三方怎么缴税</b>：申报后在“税费缴纳”里可选微信 / 支付宝扫码、云闪付 / 银联在线、银行端查询缴税等（以页面为准）。</li>
+          <li><b>公司提醒</b>：公户的钱不能随意转老板私卡——发工资（代扣个税）、报销（有票）、还借款（有协议记录）、合法服务费 / 货款（合同 + 发票）、分红（代扣 20% 个税）才行（详见 01 板块）。</li>
+        </ol>
+        <div class="tr-shots mid">
+          <figure class="tr-shot"><img src="assets/tax-reg/bank-account.jpg" decoding="async" alt="“我的银行”存款账户账号信息表单：账号、基本存款账户编号、账户名称、开户行、首选缴税账户、一般退税账户标识"><figcaption><b>「我的银行」/ 存款账户账号报告：</b>填账号、基本存款账户编号（J 开头）、账户名称、开户行、开户日期；“首选缴税账户”只能选一个，“一般退税账户”选“是” →【确认】</figcaption></figure>
+          <figure class="tr-shot"><img src="assets/tax-reg/tripartite.jpg" decoding="async" alt="三方协议签订完成页面：绿勾“验证通过”，红框标出“下一步”按钮"><figcaption><b>三方协议：</b>先报告、再签；看到「验证通过」→【下一步】；没通过先核对账户名 / 账号 / 开户行</figcaption></figure>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold">
+    <details id="trPayrollFold">
+      <summary><span><strong>有员工：工资个税扣缴怎么弄（5 步）</strong><small>没员工不用装；最省事交给代账会计</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <div class="tr-tip"><b>三个提醒：</b>扣缴端用<b>个人所得税 APP 账号 + 申报密码</b>，不是电子税务局密码；只支持 <b>Windows</b>；会计要先在个税 APP 被授权。个体户自己的经营所得不走这里。</div>
+        <ol>
+          <li>会计/办税人用「个人所得税」APP 实名注册（刷脸）。</li>
+          <li>法定代表人/财务负责人登录个税 APP →【个人中心】→【企业办税权限】→【新增授权人员】→ 给会计“办税权限”或“管理权限”。</li>
+          <li>省税务局官网下载“自然人电子税务局（扣缴端）”（Windows）→ 安装。</li>
+          <li>首次注册：录入单位信息 → 获取办税信息 → 备案办税人员 → 设登录密码 → 数据自动备份。</li>
+          <li>登录（个税 APP 扫码或账号密码）→ 选单位 → 输入<b>申报密码</b>（首次由法人/财务负责人在个税 APP“重置申报密码”设置）→【人员信息采集】添加/导入 →【报送】→ 次月【综合所得申报】。</li>
+        </ol>
+        <p><b>找代账</b>：不用改财务负责人。法定代表人/财务负责人在电子税务局【账户中心】→【人员权限管理】→【添加办税人员】加会计，会计登录确认；扣缴端权限另在个税 APP 授权。</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold">
+    <details id="trRescueFold">
+      <summary><span><strong>卡住了怎么办？</strong><small>10 个常见卡点，对号入座直接处理</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <table class="tr-rescue">
+          <tr><th>现象</th><th>这样处理</th></tr>
+          <tr><td>收不到验证码</td><td>核对预留手机号；别连续猛点；打 12366</td></tr>
+          <tr><td>刷脸总失败</td><td>换亮处、摘眼镜、换手机重试；不行去办税服务厅现场实名</td></tr>
+          <tr><td>没弹“开业告知书”</td><td>首页【待办】/【我的提醒】找；或顶部搜“开业告知书”</td></tr>
+          <tr><td>“街道乡镇”选不了</td><td>先把上方行政区划选到区县</td></tr>
+          <tr><td>投资额 / 注册资本报错</td><td>金额按“元”填；股东金额相加 = 投资总额；非分支机构注册资本不能为 0</td></tr>
+          <tr><td>登录后看不到企业 / 提示无权限</td><td>确认用的是本人实名账号；让法人/财务负责人在【账户中心】→【人员权限管理】添加办税人员并确认</td></tr>
+          <tr><td>看不到开票额度</td><td>看【蓝字发票开具】；没有就提交【发票用票需求申请】；不够用【发票额度调整申请】</td></tr>
+          <tr><td>提示“未查询到关联关系”</td><td>自然人业务登录 →【账户中心】→【企业授权管理】→【申请企业授权】；或让法人/财务负责人添加办税人员</td></tr>
+          <tr><td>首页找不到“套餐”</td><td>去【我要办税】→【综合信息报告】→【身份信息报告】→【新办纳税人开业】</td></tr>
+          <tr><td>提示“已开清税证明”</td><td>线上办不了，带执照和身份证去主管税务机关大厅</td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card tr-fold" id="tr-policy">
+    <details id="trPolicyDetails">
+      <summary><span><strong>政策依据（仅作引用）</strong><small>文号、施行日期与官方原文链接，点开查看</small></span><span class="tr-fold-hint">展开</span></summary>
+      <div class="tr-fold-inner">
+        <ul class="tr-policy-list">
+          <li><b>《税收征收管理法》第 15、17 条；《实施细则》第 17、22、24 条</b>领照 30 日内办理（现为信息确认）；15 日内报告账号、设账簿、备案财务制度。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html" target="_blank" rel="noopener">征管法</a> · <a href="https://www.chinatax.gov.cn/chinatax/n810214/c102374/c102377/c102378/c3575330/content.html" target="_blank" rel="noopener">实施细则</a></li>
+          <li><b>《一照一码户信息确认》办税指南（黑龙江省税务局，2026-01）</b>无需材料、即时办结、不收费。<a href="http://heilongjiang.chinatax.gov.cn/art/2026/1/5/art_7619_251107.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《12366 热线 2026 年 3 月热点问题》（河南省税务局）</b>无需单独办税务登记；智能开业 / 自办开业路径；即时办结。<a href="https://henan.chinatax.gov.cn/2026/04-21/132851.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《在线访谈：新办纳税人开业登记等》（西藏自治区税务局，2026-12）</b>存款账户报告 → 三方协议顺序；发票用票需求申请；会计制度备案。<a href="https://xizang.chinatax.gov.cn/vipchat/home/site/1/606/article.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《新办纳税人开业后，有哪些时限需要注意？》（上海市税务局，2026）</b>15 日时限；没收入也要零申报；税费种查询与新增。<a href="https://m.thepaper.cn/newsDetail_forward_33980656" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《防城港市小微企业全生命周期涉税合规实务手册》（广西税务局，2026-11）</b>一照一码不单独办税务登记；信息不真实影响税种与优惠。<a href="https://guangxi.chinatax.gov.cn/fangchenggang/tzgg_15261/tzgg_15262/202611/t20261112_443045.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>个体工商户是否必须开对公账户的答复（广西税务局，2024-03）</b>不强制；可用经营者个人银行账户开票和缴税。<a href="https://guangxi.chinatax.gov.cn/nsfw/bszx/nszx_detail.html?metadataid=3678" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《新办纳税人（个体工商户）开业电子税务局操作流程》（广东税务·肇庆，2026-04）</b>个体工商户开业全流程真实界面截图（38 页）。<a href="https://guangdong.chinatax.gov.cn/gdsw/wwkjxz/2026-04/10/05b4d4745cf546dfa69724a910f6a341/files/41e483843fbf42579ab5bf5292864458.pdf" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《电子税务局登录认证相关功能优化操作指引（企业业务）》（安徽税务）</b>企业业务登录用“个人用户密码”；忘记密码 / 关联关系处理。<a href="https://anhui.chinatax.gov.cn/module/download/downfile.jsp?classid=0&filename=fcd2a71a0821421885870219e77f628d.pdf" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《办税权限管理》（上海市税务局，2026-01）</b>办税人员由法定代表人或财务负责人添加、双向确认。<a href="https://shanghai.chinatax.gov.cn/zcfw/rdwd/202601/t479036.html" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>《扣缴客户端办税人员实名注册和办税授权操作指引》（辽宁税务）</b>扣缴端用个人所得税 APP 实名账号 + 申报密码。<a href="https://liaoning.chinatax.gov.cn/module/download/downfile.jsp?classid=0&filename=1767cb2404cb494a9ea92e620a8d92cb.pdf" target="_blank" rel="noopener">官方原文</a></li>
+          <li><b>国家税务总局《新办户一体式开业》操作指引（2024-11）</b>信息确认、套餐、票种核定等真实界面截图来源。<a href="https://static.tpass.chinatax.gov.cn/znhd/znzsNsrd/gy/v1/download/upload/material/148/20241113/A4416BCB970A44B6B3407BE611DAEE1D.pdf" target="_blank" rel="noopener">官方原文</a></li>
+        </ul>
+        <p class="tr-note" style="margin-top:10px">以上仅作政策引用；办理以本省电子税务局、主管税务机关最新口径为准。菜单名各省略有不同，找不到就在顶部搜功能名或拨 12366。</p>
+      </div>
+    </details>
+  </section>
+<div class="tr-lightbox" id="trLightbox" role="dialog" aria-modal="true" aria-label="查看操作截图大图" hidden>
+  <img alt="">
+  <button type="button" class="tr-lightbox-close" id="trLightboxClose" aria-label="关闭大图">×</button>
+</div>
+</section>
+
+<!-- ======================= 其余 5 个待填充板块容器 ======================= -->
 <section class="module-view" id="placeholderView" data-module-view="placeholder" aria-label="业务板块框架" hidden></section>
 
 <!-- A3：轻量测算口径弹层 -->
@@ -667,7 +1037,7 @@
   <div class="footer-inner">
     <div class="footer-brand"><strong>轻税算</strong><span>经营主体办事指南与税费测算</span></div>
     <p class="footer-disclaimer">登记政策与测算结果仅供办事准备、经营预算和申报准备参考，不构成税务鉴证、法律意见或任何“包过”承诺。政策可能调整，办理与申报前请以登记机关、主管税务机关最新口径为准。本工具不提供虚开发票、买卖发票、隐瞒收入或拆分收入等违规方案。</p>
-    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v3.1</p>
+    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v3.2</p>
   </div>
 </footer>
 

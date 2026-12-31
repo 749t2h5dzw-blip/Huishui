@@ -22,7 +22,7 @@ const assert = require('assert');
   const names = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(names, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
   const footer = (await page.textContent('.footer-meta')).trim();
-  assert(footer.includes('v3.1'), footer);
+  assert(footer.includes('v3.2'), footer);
   // 注册
   await page.click('.home-card[data-home-module="reg"]');
   await page.waitForSelector('#regView:not([hidden])');
@@ -33,6 +33,23 @@ const assert = require('assert');
   await page.waitForTimeout(200);
   assert.strictEqual(await page.locator('.wiz-row').count(), 3);
   assert.strictEqual(await page.locator('.step-mat').count(), 2);
+  // 税务登记 02
+  await page.click('.home-card[data-home-module="tax-reg"]');
+  await page.waitForSelector('#taxRegView:not([hidden])');
+  await page.waitForFunction(() => {
+    const imgs = [...document.querySelectorAll('#taxRegView figure.tr-shot img')];
+    return imgs.length === 21 && imgs.every(i => i.complete);
+  }, { timeout: 20000 });
+  const tr = await page.evaluate(() => ({
+    total: document.querySelectorAll('#taxRegView figure.tr-shot img').length,
+    broken: [...document.querySelectorAll('#taxRegView figure.tr-shot img')].filter(i => !i.naturalWidth).length
+  }));
+  assert.strictEqual(tr.total, 21);
+  assert.strictEqual(tr.broken, 0, '02 板块截图全部加载');
+  await page.click('#trSubjectSeg .seg-btn[data-tr-board="company"]');
+  await page.waitForTimeout(250);
+  assert(await page.isVisible('#tr-board-company'));
+  assert(await page.isHidden('#tr-board-individual'));
   // 税务计算
   await page.click('[data-module-tab="tax-calc"]');
   await page.waitForSelector('#taxCalcView:not([hidden]) .summary-amount', { timeout: 15000 });

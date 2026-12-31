@@ -1,5 +1,5 @@
 /* ==========================================================================
-   轻税算 v3.1 · 主菜单、多业务板块与注册执照办理指南模块
+   轻税算 v3.2 · 主菜单、多业务板块、注册执照指南与税务登记（02）模块
    纯原生 JavaScript（IIFE），不修改 app.js 计算引擎与既有存储结构
    注册执照整理依据：《经营主体登记文书规范（2026年版）》《经营主体登记提交材料规范（2026年版）》
    （国市监注发〔2026〕5号，2026-05-01 起施行）及相关现行法律法规
@@ -14,6 +14,7 @@
   var STORAGE_DONE = 'qingshisuan-reg-done-v1';
   var STORAGE_PROFILE = 'qingshisuan-reg-profile-v1';
   var STORAGE_PROVINCE = 'qingshisuan-reg-province-v1';
+  var STORAGE_TR_SUBJECT = 'qingshisuan-taxreg-subject-v1';
 
   function $(id) { return document.getElementById(id); }
   function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -43,16 +44,7 @@
       key: 'reg', no: '01', name: '注册执照', filled: true
     },
     {
-      key: 'tax-reg', no: '02', name: '税务登记', filled: false,
-      summary: '承接「注册执照」领照之后的税务初始化环节。本板块框架已就位，后续将按电子税务局最新办税指南与国家税务总局口径逐项核验填充。',
-      plans: [
-        { t: '“一照一码”户信息确认', d: '拟梳理：首次办理涉税事宜时的确认入口、30 日时限规则、信息有误如何更正、官方材料清单。' },
-        { t: '税费种认定与申报周期核定', d: '拟梳理：增值税、城建税及附加、企业所得税/经营所得个税、印花税的认定与按季/按月申报周期。' },
-        { t: '征收方式选择与适用', d: '拟梳理：查账征收、核定征收、定期定额的概念边界、适用条件与申请/核定流程。' },
-        { t: '财务制度备案与账户报告', d: '拟梳理：财务会计制度及核算软件备案、全部银行存款账号向税务机关报告、银税三方协议签订。' },
-        { t: '纳税人身份与发票资格衔接', d: '拟梳理：小规模纳税人与一般纳税人登记边界、数电发票开票前的权限与授信额度衔接。' },
-        { t: '常见异常：未按期确认与逾期风险', d: '拟梳理：逾期未确认税务信息、逾期未申报导致的非正常户认定与解除路径。' }
-      ]
+      key: 'tax-reg', no: '02', name: '税务登记', filled: true
     },
     {
       key: 'tax-filing', no: '03', name: '税务申报', filled: false,
@@ -123,7 +115,7 @@
   /* 主菜单卡片一句话说明（仅主菜单使用，不改动 8 个页签与 6 个占位页） */
   var HOME_DESC = {
     reg: '选有限公司还是个体户，照着 6 步把执照办下来。',
-    'tax-reg': '领照后 30 天内的“一照一码户信息确认”、税种核定与三方协议。',
+    'tax-reg': '领照后 30 天内做一次“信息确认”：个体户、公司分开看，每步配操作截图。',
     'tax-filing': '增值税、企业所得税、经营所得个税按季怎么报、填哪张表。',
     'annual-report': '每年 1–6 月工商年报：怎么填、异常名录怎么移出。',
     invoicing: '数电发票怎么开、红冲、额度不够怎么办。',
@@ -360,10 +352,12 @@
     done: {},
     checked: { company: [], individual: [] },
     profile: { venue: 'physical', form: 'personal', help: 'self' },
-    province: ''
+    province: '',
+    trSubject: 'individual'
   };
 
   var printBackup = null;
+  var trPrintBackup = null;
   var regSpyTicking = false;
 
   function loadSaved() {
@@ -408,6 +402,9 @@
 
     var prov = safeGet(STORAGE_PROVINCE);
     if (prov && PROVINCES.indexOf(prov) >= 0) state.province = prov;
+
+    var trs = safeGet(STORAGE_TR_SUBJECT);
+    if (trs === 'company' || trs === 'individual') state.trSubject = trs;
 
     var m = safeGet(STORAGE_MODULE);
     if (m && MODULES.some(function (mod) { return mod.key === m; })) state.lastVisited = m;
@@ -511,17 +508,21 @@
     if ($('homeView')) $('homeView').hidden = key !== 'home';
     $('taxCalcView').hidden = key !== 'tax-calc';
     $('regView').hidden = key !== 'reg';
-    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'home';
+    if ($('taxRegView')) $('taxRegView').hidden = key !== 'tax-reg';
+    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'home';
     $('placeholderView').hidden = !isPlaceholder;
     if ($('moduleBar')) $('moduleBar').hidden = key === 'home';
 
     if ($('taxCalcTopnav')) $('taxCalcTopnav').hidden = key !== 'tax-calc';
     if ($('regTopnav')) $('regTopnav').hidden = key !== 'reg';
+    if ($('taxRegTopnav')) $('taxRegTopnav').hidden = key !== 'tax-reg';
+    if (key !== 'tax-reg') closeTrLightbox();
 
     var skip = document.querySelector('.skip-link');
     if (skip) {
       if (key === 'tax-calc') { skip.setAttribute('href', '#calculator'); skip.textContent = '跳到测算区域'; }
       else if (key === 'reg') { skip.setAttribute('href', '#reg-type'); skip.textContent = '跳到注册执照内容'; }
+      else if (key === 'tax-reg') { skip.setAttribute('href', '#tr-start'); skip.textContent = '跳到税务登记内容'; }
       else if (key === 'home') { skip.setAttribute('href', '#homeGrid'); skip.textContent = '跳到板块入口'; }
       else { skip.setAttribute('href', '#placeholderView'); skip.textContent = '跳到当前板块内容'; }
     }
@@ -642,6 +643,67 @@
     if (key === 'form' && (val === 'personal' || val === 'household')) state.profile.form = val;
     if (key === 'help' && (val === 'self' || val === 'agent')) state.profile.help = val;
     saveProfile();
+  }
+
+  /* ---------- 02 税务登记：主体切换 / 截图放大 / 页内导航 ---------- */
+  function setTrSubject(key) {
+    if (key !== 'company') key = 'individual';
+    state.trSubject = key;
+    safeSet(STORAGE_TR_SUBJECT, key);
+    var ind = $('tr-board-individual'), co = $('tr-board-company');
+    if (ind) ind.hidden = key !== 'individual';
+    if (co) co.hidden = key !== 'company';
+    qa('#trSubjectSeg .seg-btn').forEach(function (b) {
+      var on = b.getAttribute('data-tr-board') === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function openTrLightbox(src, alt) {
+    var lb = $('trLightbox');
+    if (!lb || !src) return;
+    var img = lb.querySelector('img');
+    img.src = src;
+    img.alt = alt || '操作截图';
+    lb.hidden = false;
+    document.body.classList.add('tr-lb-open');
+    var closeBtn = $('trLightboxClose');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+  function closeTrLightbox() {
+    var lb = $('trLightbox');
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    var img = lb.querySelector('img');
+    if (img) img.removeAttribute('src');
+    document.body.classList.remove('tr-lb-open');
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    var topbarH = document.querySelector('.topbar') ? document.querySelector('.topbar').offsetHeight : 52;
+    var targetTop = Math.max(0, window.scrollY + el.getBoundingClientRect().top - topbarH - 14);
+    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+  }
+
+  function setupTrNav() {
+    qa('#taxRegTopnav a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = a.getAttribute('data-tr-target');
+        if (target === 'steps') {
+          var board = document.querySelector('.tr-panel:not([hidden]) .tr-steps-card');
+          if (board) scrollToEl(board);
+        } else if (target === 'special') {
+          var d = $('trSpecialFold');
+          if (d) { d.open = true; scrollToEl(d.closest('section') || d); }
+        } else if (target === 'policy') {
+          var p = $('trPolicyDetails');
+          if (p) { p.open = true; scrollToEl(p.closest('section') || p); }
+        }
+      });
+    });
   }
 
   function renderLicenseCards() {
@@ -876,6 +938,10 @@
         renderSteps();
         if ($('regPolicyDetails')) $('regPolicyDetails').open = true;
         document.title = '轻税算-注册执照办理指南-' + LICENSE_NAMES[state.license];
+      } else if (state.module === 'tax-reg') {
+        trPrintBackup = qa('#taxRegView details').map(function (d) { return { d: d, open: d.open }; });
+        trPrintBackup.forEach(function (x) { x.d.open = true; });
+        document.title = '轻税算-税务登记指南-' + (state.trSubject === 'company' ? '有限公司' : '个体工商户');
       } else {
         var cur = MODULES.filter(function (m) { return m.key === state.module; })[0];
         document.title = '轻税算-' + (cur ? cur.name : '');
@@ -891,6 +957,10 @@
         state.openSteps = b.openSteps;
         renderSteps();
         if ($('regPolicyDetails')) $('regPolicyDetails').open = b.policyOpen;
+      }
+      if (trPrintBackup) {
+        trPrintBackup.forEach(function (x) { x.d.open = x.open; });
+        trPrintBackup = null;
       }
     });
   }
@@ -1052,6 +1122,40 @@
       $('regPrintBtnHero').addEventListener('click', function () { window.print(); });
     }
 
+    if ($('trSubjectSeg')) {
+      $('trSubjectSeg').addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        setTrSubject(btn.getAttribute('data-tr-board'));
+      });
+    }
+
+    if ($('taxRegView')) {
+      $('taxRegView').addEventListener('click', function (e) {
+        var actBtn = e.target.closest('[data-tr-act]');
+        if (actBtn) {
+          var boardKey = actBtn.getAttribute('data-tr-board');
+          var boardEl = $('tr-board-' + boardKey);
+          if (boardEl) {
+            var openAll = actBtn.getAttribute('data-tr-act') === 'expand';
+            qa('details.tr-step', boardEl).forEach(function (d) { d.open = openAll; });
+          }
+          return;
+        }
+        if (e.target.closest('#trLightboxClose')) { closeTrLightbox(); return; }
+        var shot = e.target.closest('figure.tr-shot img');
+        if (shot) { openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt')); }
+      });
+    }
+    if ($('trLightbox')) {
+      $('trLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeTrLightbox();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeTrLightbox();
+    });
+
     window.addEventListener('popstate', onLocationChange);
     window.addEventListener('hashchange', onLocationChange);
   }
@@ -1092,8 +1196,10 @@
     renderPolicyRefs();
     renderHome();
     setRegLicense(state.license);
+    setTrSubject(state.trSubject);
     bindEvents();
     setupRegNav();
+    setupTrNav();
     setupPrintForModules();
 
     // 每次打开默认先落主菜单；仅深链（#reg / #tax-calc 等）直接进入对应板块
@@ -1108,8 +1214,10 @@
     window.QingshisuanModules = {
       switchModule: switchModule,
       setRegLicense: setRegLicense,
+      setTrSubject: setTrSubject,
       getActiveModule: function () { return state.module; },
       getRegLicense: function () { return state.license; },
+      getTrSubject: function () { return state.trSubject; },
       getProfile: function () { return effectiveProfile(state.license); }
     };
   }
