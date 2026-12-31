@@ -11,7 +11,7 @@ const assert = require('assert');
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', e => errs.push(String(e)));
-  const url = 'https://qingshisuan-tax.app.workbuddy.host/?sharecode=F67HAUS7ZU';
+  const url = 'https://qingshisuan.app.workbuddy.host/?sharecode=IXYW664JDJ';
   const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   console.log('HTTP', resp.status());
   await page.waitForSelector('#homeView:not([hidden])', { timeout: 25000 });
