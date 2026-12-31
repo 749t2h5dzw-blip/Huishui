@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="application-name" content="轻税算">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="轻税算">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261228">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261228">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261228">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261228">
+<link rel="icon" href="favicon.ico?v=20261228" sizes="any">
+<link rel="manifest" href="manifest.webmanifest?v=20261228">
+<title>轻税算 · 经营主体办事指南与税费测算</title>
+<meta name="description" content="覆盖注册执照、税务登记、税务申报、工商年报、开票、执照变更、注销与税费测算的一站式经营主体办事参考工具。注册执照板块依据国市监注发〔2026〕5号最新规范整理。">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#homeView">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" id="brandHomeLink" aria-label="轻税算主菜单">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="30" height="30"><rect width="36" height="36" rx="9" fill="#1d1d1f"/><path d="M11.5 10.5 18 18l6.5-7.5M18 18v8M12.5 20h11M12.5 24h11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">轻税算</span>
+    </a>
+    <nav class="topnav" id="taxCalcTopnav" aria-label="税务计算页内导航">
+      <a href="#calculator">开始测算</a>
+      <a href="#results">测算结果</a>
+      <a href="#filingCard">申报清单</a>
+      <a href="#policyCard">政策依据</a>
+    </nav>
+    <nav class="topnav" id="regTopnav" aria-label="注册执照页内导航" hidden>
+      <a href="#reg-type">选主体</a>
+      <a href="#reg-steps">6 步流程</a>
+      <a href="#reg-policy">政策依据</a>
+    </nav>
+    <div class="top-meta"><span class="local-dot" aria-hidden="true"></span>数据仅保存在本机</div>
+  </div>
+</header>
+
+<div class="module-bar" id="moduleBar">
+  <div class="module-bar-inner" role="navigation" aria-label="业务板块导航">
+    <button type="button" class="module-tab" id="tab-reg" data-module-tab="reg"><span class="mt-no">01</span>注册执照</button>
+    <button type="button" class="module-tab" id="tab-tax-reg" data-module-tab="tax-reg"><span class="mt-no">02</span>税务登记</button>
+    <button type="button" class="module-tab" id="tab-tax-filing" data-module-tab="tax-filing"><span class="mt-no">03</span>税务申报</button>
+    <button type="button" class="module-tab" id="tab-annual-report" data-module-tab="annual-report"><span class="mt-no">04</span>工商年报申报</button>
+    <button type="button" class="module-tab" id="tab-invoicing" data-module-tab="invoicing"><span class="mt-no">05</span>开票业务</button>
+    <button type="button" class="module-tab" id="tab-biz-change" data-module-tab="biz-change"><span class="mt-no">06</span>执照信息变更业务</button>
+    <button type="button" class="module-tab" id="tab-biz-cancel" data-module-tab="biz-cancel"><span class="mt-no">07</span>注销执照业务</button>
+    <button type="button" class="module-tab" id="tab-tax-calc" data-module-tab="tax-calc"><span class="mt-no">08</span>税务计算</button>
+  </div>
+</div>
+
+<!-- ======================= 主菜单：8 大板块入口 ======================= -->
+<section class="module-view" id="homeView" data-module-view="home" aria-label="主菜单" hidden>
+  <div class="home-hero">
+    <p class="eyebrow">轻税算 · 经营主体办事与税费测算</p>
+    <h1>从哪一步开始？</h1>
+    <p class="hero-lead">按开店到注销的 8 个环节整理。选一个进入，数据和进度只保存在本机。</p>
+  </div>
+  <div class="home-wrap">
+    <div class="home-grid" id="homeGrid"></div>
+    <p class="home-foot">注册执照与税务计算可直接使用；02–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
+  </div>
+</section>
+
+<div class="module-view" id="taxCalcView" data-module-view="tax-calc">
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">小规模纳税人 · 2026 口径</p>
+    <h1>算清税费，安心经营。</h1>
+    <p class="hero-lead">写给个体户老板和财务的测算工具。填几项经营数据，就能看到一年要交多少税、哪里可以合规省、接下来怎么申报。</p>
+    <ol class="flow-steps" aria-label="使用步骤">
+      <li><span>1</span><div><strong>填基础数据</strong><small>01–03 主体、流水、成本</small></div></li>
+      <li><span>2</span><div><strong>定税费方案</strong><small>04 征收方式与省税推演</small></div></li>
+      <li><span>3</span><div><strong>按清单申报</strong><small>明细、提醒与申报时间</small></div></li>
+    </ol>
+  </div>
+</section>
+
+<main class="layout" id="calculator">
+  <!-- ======================= 最左侧：板块直达导航 ======================= -->
+  <nav class="section-rail" id="sectionRail" aria-label="信息填写与结果板块跳转">
+    <p class="rail-caption">填写导航</p>
+    <a href="#sec-business" class="rail-link active" data-section="sec-business"><span class="rail-no">01</span><span class="rail-text">经营情况</span></a>
+    <a href="#sec-revenue" class="rail-link" data-section="sec-revenue"><span class="rail-no">02</span><span class="rail-text">年度流水情况</span></a>
+    <a href="#sec-cost" class="rail-link" data-section="sec-cost"><span class="rail-no">03</span><span class="rail-text">年度成本情况</span></a>
+    <a href="#sec-tax" class="rail-link" data-section="sec-tax"><span class="rail-no">04</span><span class="rail-text">税费计算</span></a>
+    <p class="rail-caption rail-caption-sub">测算结果</p>
+    <a href="#summaryCard" class="rail-link rail-link-result" data-section="summaryCard"><span class="rail-text">全年总税费</span></a>
+    <a href="#billCard" class="rail-link rail-link-result" data-section="billCard"><span class="rail-text">税费明细</span></a>
+    <a href="#adviceCard" class="rail-link rail-link-result" data-section="adviceCard"><span class="rail-text">合规提醒</span></a>
+    <a href="#filingCard" class="rail-link rail-link-result" data-section="filingCard"><span class="rail-text">申报清单</span></a>
+    <a href="#policyCard" class="rail-link rail-link-result" data-section="policyCard"><span class="rail-text">政策依据</span></a>
+  </nav>
+
+  <!-- ======================= 左侧：01–03 经营数据 ======================= -->
+  <aside class="input-panel card" aria-label="经营数据填写">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">01 – 03 信息填写</p>
+        <h2>填写基础数据</h2>
+      </div>
+      <button class="btn-text" id="resetBtn" type="button">恢复默认</button>
+    </div>
+
+    <div class="panel-tools">
+      <button type="button" class="tool-btn" id="saveSchemeBtn">
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        保存方案
+      </button>
+      <button type="button" class="tool-btn" id="openHistoryBtn">
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 6.5h12M4 10h12M4 13.5h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        历史方案 <span class="history-count" id="historyCount">0</span>
+      </button>
+    </div>
+
+    <form id="taxForm" novalidate autocomplete="off">
+      <!-- 01 经营情况 -->
+      <section class="form-section" id="sec-business">
+        <div class="section-head"><span class="section-no">01</span><h3>经营情况</h3></div>
+
+        <div class="field">
+          <div class="field-label">营业执照类型</div>
+          <div class="segment" id="licenseSeg" role="group" aria-label="营业执照类型">
+            <button type="button" class="seg-btn active" data-value="individual">个体工商户</button>
+            <button type="button" class="seg-btn" data-value="company">有限责任公司</button>
+          </div>
+          <input type="hidden" id="license" value="individual">
+          <p class="help" id="licenseHint">个体户按“经营所得”交个税，不交企业所得税；年应纳税所得额不超过 200 万元的部分可减半。</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label">做什么生意</div>
+          <div class="industry-grid" id="industrySeg" role="group" aria-label="所属行业">
+            <button type="button" class="industry-btn active" data-group="network">
+              <span class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c3 2.8 3 14.2 0 17M12 3.5c-3 2.8-3 14.2 0 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span><strong>网络行业</strong><small>电商 · 娱乐网络</small></span>
+            </button>
+            <button type="button" class="industry-btn" data-group="catering">
+              <span class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 11h16a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 5v3M12 4v4M16 5v3M3 20h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span><strong>餐饮店</strong><small>堂食 · 堂食 + 外卖</small></span>
+            </button>
+            <button type="button" class="industry-btn" data-group="offline">
+              <span class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 10v9h16v-9M3 10l1.8-5h14.4L21 10M4 10c0 1.3 1 2.2 2.4 2.2S8.8 11.3 8.8 10c0 1.3 1 2.2 2.4 2.2s2.4-.9 2.4-2.2c0 1.3 1 2.2 2.4 2.2S18.4 11.3 18.4 10M9.5 19v-5.5h5V19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><strong>其他行业</strong><small>纯线下生意</small></span>
+            </button>
+          </div>
+          <input type="hidden" id="industryGroup" value="network">
+          <input type="hidden" id="subType" value="ecommerce_pure">
+        </div>
+
+        <div class="sub-block" id="subTypeBlock">
+          <div class="field-label" id="subTypeLabel">具体做哪一类</div>
+          <div id="subTypeSeg"></div>
+        </div>
+
+        <div class="sub-block" id="platformBlock">
+          <div class="field-label" id="platformLabel">用到哪些平台 <span class="label-hint">选填 · 可多选</span></div>
+          <div class="chip-grid" id="platformChips"></div>
+          <p class="help" id="platformHint"></p>
+          <p class="platform-note"><strong>平台选择只用于生成对账与合规提醒，不会改变任何税额。</strong></p>
+        </div>
+
+        <p class="help" id="industryHint"></p>
+      </section>
+
+      <!-- 02 年度流水情况 -->
+      <section class="form-section" id="sec-revenue">
+        <div class="section-head">
+          <span class="section-no">02</span><h3>年度流水情况</h3>
+          <button type="button" class="caliber-btn" id="caliberTrigger" aria-expanded="false" aria-controls="caliberPopover">口径：按季申报 · 市区7% ▾</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="revenue">一年含税营业额 <span class="label-hint">开票和没开票的都算</span></label>
+          <div class="input-money">
+            <span>¥</span>
+            <input type="number" id="revenue" min="0" step="1000" inputmode="decimal" value="1000000" aria-describedby="ceilingText">
+            <em>元</em>
+          </div>
+          <div class="wan-line"><span class="wan-hint" data-wan-for="revenue">≈ 100 万元</span><span class="wan-side">改总额按季度比例联动</span></div>
+          <div class="ceiling-meter" id="ceilingMeter">
+            <div class="ceiling-track"><div class="ceiling-fill" id="ceilingBar"></div><span class="ceiling-mark" style="left:84%"></span><span class="ceiling-mark" style="left:100%"></span></div>
+            <div class="ceiling-text"><span id="ceilingText">占 500 万上限 20%</span><span class="ceiling-note">小规模纳税人上限：500 万元 / 年</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="specialRate">客户要开专票的比例</label>
+            <output class="slider-output" id="specialOut" for="specialRange specialRate">5%</output>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="specialRange" min="0" max="100" step="1" value="5" aria-label="专票比例滑块">
+            <div class="suffix-input"><input type="number" id="specialRate" min="0" max="100" step="1" value="5" aria-label="专票比例"><span>%</span></div>
+          </div>
+          <p class="help">开了专票的部分不能免税，即使没到起征点也要按 1% 交增值税；没有专票就填 0%。</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <span class="field-label" id="periodTitle">四个季度分别卖了多少</span>
+            <span class="label-hint">单位：元（含税）</span>
+          </div>
+          <div class="quarter-grid" id="quarterGrid">
+            <label><span>第 1 季</span><input type="number" id="q1" min="0" step="1000" inputmode="decimal" value="320000"></label>
+            <label><span>第 2 季</span><input type="number" id="q2" min="0" step="1000" inputmode="decimal" value="280000"></label>
+            <label><span>第 3 季</span><input type="number" id="q3" min="0" step="1000" inputmode="decimal" value="180000"></label>
+            <label><span>第 4 季</span><input type="number" id="q4" min="0" step="1000" inputmode="decimal" value="220000"></label>
+          </div>
+          <div class="month-grid" id="monthGrid" hidden>
+            <label><span>1 月</span><input type="number" id="m1" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>2 月</span><input type="number" id="m2" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>3 月</span><input type="number" id="m3" min="0" step="1000" inputmode="decimal" value="83334"></label>
+            <label><span>4 月</span><input type="number" id="m4" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>5 月</span><input type="number" id="m5" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>6 月</span><input type="number" id="m6" min="0" step="1000" inputmode="decimal" value="83334"></label>
+            <label><span>7 月</span><input type="number" id="m7" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>8 月</span><input type="number" id="m8" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>9 月</span><input type="number" id="m9" min="0" step="1000" inputmode="decimal" value="83334"></label>
+            <label><span>10 月</span><input type="number" id="m10" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>11 月</span><input type="number" id="m11" min="0" step="1000" inputmode="decimal" value="83333"></label>
+            <label><span>12 月</span><input type="number" id="m12" min="0" step="1000" inputmode="decimal" value="83334"></label>
+          </div>
+          <div class="grid-errors" id="periodErrors" hidden role="status"></div>
+          <div class="dist-row">
+            <button type="button" class="chip dist-btn" data-dist="even">均分</button>
+            <button type="button" class="chip dist-btn" data-dist="ecommerce">电商大促</button>
+            <button type="button" class="chip dist-btn" data-dist="catering">餐饮节庆</button>
+            <button type="button" class="chip dist-btn" data-dist="building">建材旺季</button>
+            <span class="quarter-total"><span id="periodTotalLabel">四季合计</span> <strong id="quarterTotal">¥1,000,000</strong></span>
+          </div>
+          <p class="help" id="periodHelp">修改全年营业额时，四季按当前比例同步缩放，保留你的旺淡季分布；需要平分可点“均分”。手动改任一季度时，全年营业额自动汇总。</p>
+          <p class="quarter-note" id="quarterNote" hidden></p>
+        </div>
+      </section>
+
+      <!-- 03 年度成本情况 -->
+      <section class="form-section" id="sec-cost">
+        <div class="section-head"><span class="section-no">03</span><h3>年度成本情况</h3><span class="section-tag">金额填含税价</span></div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="purchase">采购成本 <span class="tag">有发票</span></label>
+            <div class="input-money compact"><span>¥</span><input type="number" id="purchase" min="0" step="1000" inputmode="decimal" value="380000"><em>元</em></div>
+            <span class="wan-hint" data-wan-for="purchase"></span>
+            <p class="help" id="purchaseHint">进货、食材、建材等</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="opex">日常经营费用 <span class="tag">有发票</span></label>
+            <div class="input-money compact"><span>¥</span><input type="number" id="opex" min="0" step="1000" inputmode="decimal" value="110000"><em>元</em></div>
+            <span class="wan-hint" data-wan-for="opex"></span>
+            <p class="help">房租、水电、运费、平台佣金</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="advertising">广告推广费 <span class="tag">有发票</span></label>
+            <div class="input-money compact"><span>¥</span><input type="number" id="advertising" min="0" step="1000" inputmode="decimal" value="90000"><em>元</em></div>
+            <span class="wan-hint" data-wan-for="advertising"></span>
+            <p class="help">投流、推广；最多按收入 15% 扣</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="entertainment">业务招待费 <span class="tag">有发票</span></label>
+            <div class="input-money compact"><span>¥</span><input type="number" id="entertainment" min="0" step="500" inputmode="decimal" value="8000"><em>元</em></div>
+            <span class="wan-hint" data-wan-for="entertainment"></span>
+            <p class="help">请客吃饭等；只能按 60% 扣，且不超收入 5‰</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="wages">员工工资 <span class="tag tag-plain" id="wagesTag">不含老板</span></label>
+            <div class="input-money compact"><span>¥</span><input type="number" id="wages" min="0" step="1000" inputmode="decimal" value="80000"><em>元</em></div>
+            <span class="wan-hint" data-wan-for="wages"></span>
+            <p class="help" id="wagesHelp">老板自己的工资不能算成本</p>
+            <p class="help social-note">单位承担的社保、公积金未纳入本测算，<a href="#policyCard">查看未纳入项</a>。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="nonInvoice">没有发票的支出 <span class="tag tag-warn">影响税前扣除</span></label>
+            <div class="input-money compact warn-input"><span>¥</span><input type="number" id="nonInvoice" min="0" step="1000" inputmode="decimal" value="20000"><em>元</em></div>
+            <span class="wan-hint" data-wan-for="nonInvoice"></span>
+            <p class="help">花了钱但没票：一般不得税前扣除（每次 ≤500 元、对方为未办证自然人的小额零星支出，可凭写清姓名、身份证号、金额的收款凭证扣除），只用来提醒你</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="priorLoss">以前年度可弥补亏损 <span class="label-hint">选填 · 只有查账征收用得上</span></label>
+          <div class="input-money compact"><span>¥</span><input type="number" id="priorLoss" min="0" step="1000" inputmode="decimal" value="0"><em>元</em></div>
+          <span class="wan-hint" data-wan-for="priorLoss"></span>
+        </div>
+
+        <button type="button" class="next-step-btn" id="nextStepBtn">下一步：定税怎么交 →</button>
+      </section>
+    </form>
+
+    <div class="panel-foot">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>数据与历史方案只保存在你的浏览器里，不会上传。</span>
+    </div>
+  </aside>
+
+  <!-- ======================= 右侧：测算结果与合并的 04 税费计算 ======================= -->
+  <section class="results" id="results" aria-label="测算结果与税费方案">
+    <div class="print-only-head" id="printHead"></div>
+    <div class="freeze-bar" id="freezeBar" hidden role="status" aria-live="polite"></div>
+    <div class="result-top">
+      <div>
+        <p class="eyebrow">测算结果</p>
+        <h2>先看总税费，再定方案</h2>
+      </div>
+    </div>
+
+    <nav class="result-nav" aria-label="结果导航">
+      <a href="#summaryCard">总览</a>
+      <a href="#sec-tax">04 税费计算</a>
+      <a href="#billCard">税费明细</a>
+      <a href="#adviceCard">合规提醒</a>
+      <a href="#filingCard">申报清单</a>
+      <a href="#policyCard">政策依据</a>
+    </nav>
+
+    <div id="summaryCard"></div>
+
+    <div class="action-bar result-actions">
+      <button class="btn-outline" id="downloadBtn" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        下载摘要
+      </button>
+      <button class="btn-outline btn-print-primary" id="printBtn" type="button" title="只印当前方案相关政策，精简排版">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        打印精简报告
+      </button>
+      <button class="btn-outline" id="printFullBtn" type="button" title="包含全部政策依据与完整口径说明">
+        打印完整版
+      </button>
+    </div>
+
+    <div id="inputNotices"></div>
+    <div id="alerts"></div>
+    <div id="cliffAlert"></div>
+
+    <!-- 04 税费计算：把“税怎么交”和“税费方案”合并在同一板块 -->
+    <section class="card tax-combined" id="sec-tax" aria-labelledby="secTaxTitle">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">04 · 税费计算</p>
+          <h3 id="secTaxTitle">税费计算与方案</h3>
+          <p class="card-sub">选择征收方式与扣除口径，测算成本票或利润目标对所得税的影响。</p>
+        </div>
+      </div>
+
+      <div class="tax-live-bar" id="taxLiveBar" aria-label="当前测算税费结果">
+        <div class="ltb-main"><span>当前全年税费合计</span><strong id="ltbTotal">¥0.00</strong></div>
+        <div class="ltb-items">
+          <div><span>增值税及附加</span><b id="ltbVatSur">¥0</b></div>
+          <div><span>所得税</span><b id="ltbIncome">¥0</b></div>
+          <div><span>平均每月</span><b id="ltbMonth">¥0</b></div>
+        </div>
+        <span class="ltb-mode" id="ltbMode">查账征收</span>
+      </div>
+
+      <div class="tax-merge-grid">
+        <div class="tax-mode-pane" aria-label="税怎么交">
+          <div class="pane-head"><h4>税怎么交</h4><span>征收方式</span></div>
+
+          <div id="companyBlock" hidden>
+            <label class="switch-line card-line" for="smallLowProfit">
+              <input type="checkbox" id="smallLowProfit" checked>
+              <span><strong>预计符合小型微利企业条件</strong><small>年利润 ≤ 300 万、员工 ≤ 300 人、资产 ≤ 5000 万、非限制行业。符合时企业所得税实际税负 5%，超过 300 万则全额按 25%。</small></span>
+            </label>
+          </div>
+
+          <div id="businessBlock">
+            <div class="mode-grid" id="modeSeg" role="group" aria-label="经营所得征收方式">
+              <button type="button" class="mode-btn active" data-mode="audit"><strong>查账征收</strong><small>按真实利润交税，成本票越全越省</small></button>
+              <button type="button" class="mode-btn" data-mode="assessedRate"><strong>核定应税所得率</strong><small>税务局按收入定一个利润率来算</small></button>
+              <button type="button" class="mode-btn" data-mode="deemedLevy"><strong>核定征收率</strong><small>直接按收入乘征收率，简单但未必省</small></button>
+              <button type="button" class="mode-btn" data-mode="fixedQuota" data-license="individual"><strong>定期定额</strong><small>税务局定好每月交多少，适合小店</small></button>
+            </div>
+            <input type="hidden" id="collectionMode" value="audit">
+
+            <div class="sub-block halving-toggle" id="halvingBlock">
+              <label class="switch-line" for="halveLevyModes">
+                <input type="checkbox" id="halveLevyModes" checked>
+                <span><strong>当地核定 / 定额是否适用个体户减半</strong><small>政策规定个体户减半在查账、核定、定额下均适用，本工具默认四种方式统一按减半计算。若当地对核定征收率、定期定额不减半，或《核定通知书》税额已是减半后金额，请关闭此项，避免重复减半。</small></span>
+              </label>
+              <p class="help" id="halvingHint"></p>
+            </div>
+
+            <div class="conditional" id="fieldAssessedRate" hidden>
+              <label class="field-label" for="assessedRate">税务局核定的应税所得率</label>
+              <div class="suffix-input wide"><input type="number" id="assessedRate" min="0" max="50" step="0.1" value="10"><span>%</span></div>
+              <p class="help">常见 5%–20%，请按《核定通知书》填。此方式不能再扣老板 6 万元和专项附加。</p>
+              <p class="help sample-value-note">示例值，以主管税务机关核定为准。</p>
+            </div>
+
+            <div class="conditional" id="fieldDeemedLevy" hidden>
+              <label class="field-label" for="deemedLevyRate">税务局核定的征收率</label>
+              <div class="suffix-input wide"><input type="number" id="deemedLevyRate" min="0" max="20" step="0.1" value="1.5"><span>%</span></div>
+              <p class="help">按“计税收入 × 征收率”估算；是否减半由上方“当地核定 / 定额是否适用减半”开关决定。</p>
+              <p class="help sample-value-note">示例值，以主管税务机关核定为准。</p>
+            </div>
+
+            <div class="conditional" id="fieldFixedQuota" hidden>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="fixedMonthlySales">每月核定销售额</label>
+                  <div class="input-money compact"><span>¥</span><input type="number" id="fixedMonthlySales" min="0" step="1000" inputmode="decimal" value="100000"><em>元</em></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="fixedMonthlyIIT">每月核定个税</label>
+                  <div class="input-money compact"><span>¥</span><input type="number" id="fixedMonthlyIIT" min="0" step="10" inputmode="decimal" value="300"><em>元</em></div>
+                </div>
+              </div>
+              <p class="help">个税按“每月核定税额 × 12”估算，增值税仍按实际营业额。实际销售超核定额时要据实申报。</p>
+              <p class="help sample-value-note">以上为示例值，以主管税务机关核定为准。</p>
+            </div>
+
+            <div class="sub-block owner-inline" id="ownerBlock">
+              <label class="switch-line" for="ownerNoOtherIncome"><input type="checkbox" id="ownerNoOtherIncome" checked><span>老板没有其他工资收入，扣除 6 万元 / 年</span></label>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="ownerSocial">老板个人社保公积金</label>
+                  <div class="input-money compact"><span>¥</span><input type="number" id="ownerSocial" min="0" step="500" inputmode="decimal" value="0"><em>元</em></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ownerSpecial">专项附加扣除</label>
+                  <div class="input-money compact"><span>¥</span><input type="number" id="ownerSpecial" min="0" step="500" inputmode="decimal" value="0"><em>元</em></div>
+                </div>
+              </div>
+              <p class="help">查账征收专属扣除。老板另有工资收入的，6 万元和专项附加只能选一边扣。</p>
+            </div>
+          </div>
+
+          <p class="panel-note" id="modePanelNote"></p>
+        </div>
+
+        <div class="tax-plan-pane" aria-label="税费方案与省税推演">
+          <div id="plannerCard" class="planner-module">
+            <div class="pane-head">
+              <h4 id="plannerTitle">税费方案 · 多拿真实成本票能少交多少？</h4>
+              <span class="pill-soft" id="plannerBadge">查账征收 · 可试算</span>
+            </div>
+            <p class="card-sub planner-sub">成本票不能少交增值税，但查账征收下能减少所得税。只有真实发生的成本费用才算，不能买票。</p>
+            <div id="plannerSummary"></div>
+            <div class="planner-controls" id="plannerControls">
+              <div class="plan-field">
+                <label class="field-label" for="extraCostInput">如果多拿到合规成本票</label>
+                <div class="plan-input-row">
+                  <input type="range" id="extraCostRange" min="0" max="300000" step="10000" value="100000" aria-label="新增成本票滑块">
+                  <div class="input-money compact"><span>¥</span><input type="number" id="extraCostInput" min="0" step="1000" inputmode="decimal" value="100000" aria-label="新增成本票金额"><em>元</em></div>
+                </div>
+                <div class="chip-row">
+                  <button type="button" class="chip extra-btn" data-extra="0">不增加</button>
+                  <button type="button" class="chip extra-btn" data-extra="50000">多 5 万</button>
+                  <button type="button" class="chip extra-btn" data-extra="100000">多 10 万</button>
+                  <button type="button" class="chip extra-btn" data-extra="200000">多 20 万</button>
+                </div>
+              </div>
+              <div class="plan-field">
+                <label class="field-label" for="targetTaxable">或者：想把应纳税所得额控制在 <span class="label-hint">选填</span></label>
+                <div class="input-money compact"><span>¥</span><input type="number" id="targetTaxable" min="0" step="10000" inputmode="decimal" placeholder="例如 300000"><em>元</em></div>
+                <div class="chip-row" id="targetChips"></div>
+              </div>
+            </div>
+            <div id="plannerResult"></div>
+            <p class="planner-note" id="plannerNote"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-compare-embed" id="modeCard" aria-label="征收方式对比"></div>
+    </section>
+
+    <div class="result-grid-2">
+      <article class="card bill-card" id="billCard" aria-label="税费明细"></article>
+      <article class="card vat-card" id="vatChartCard" aria-label="季度增值税"></article>
+    </div>
+
+    <article class="card advice-card" id="adviceCard" aria-label="合规提醒"></article>
+    <article class="card filing-card" id="filingCard" aria-label="申报清单"></article>
+
+    <details class="card accordion" id="assumptionsCard">
+      <summary>
+        <span><strong>本次测算用了哪些数据与假设</strong></span>
+        <span class="summary-hint">展开查看</span>
+      </summary>
+      <div id="assumptionsContent" class="summary-content"></div>
+    </details>
+
+    <div id="briefPolicyPrint" class="brief-policy-print" aria-hidden="true"></div>
+
+    <details class="card accordion" id="policyCard">
+      <summary>
+        <span><strong>政策依据与计算口径（2026–2027）</strong></span>
+        <span class="summary-hint">政策口径截至 2026-12</span>
+      </summary>
+      <div class="policy-body">
+        <div class="policy-grid">
+          <div>
+            <h4>增值税：起征点与 1% 优惠</h4>
+            <ul>
+              <li><strong>小规模纳税人：</strong>年应征增值税销售额不超过 500 万元。按季申报时，季度不含税销售额<strong>没到 30 万元</strong>免征增值税；<strong>到了 30 万元，整个季度全额计税</strong>，不是只对超出部分交。按月申报的起征点是 10 万元。依据：《中华人民共和国增值税法》（2026-01-01 施行）、<a href="https://szs.mof.gov.cn/zhengcefabu/202602/t20260204_3989587.htm" target="_blank" rel="noopener">财政部 税务总局公告 2026 年第 10 号</a>，执行至 2027-12-31。</li>
+              <li><strong>1% 征收率：</strong>2026-01-01 至 2027-12-31，除销售/出租不动产和转让土地使用权外，小规模纳税人 3% 的业务减按 1% 征收。本工具假设专票也按 1% 开具。另见<a href="https://szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899149.htm" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 19 号</a>。</li>
+              <li><strong>专票不免税：</strong>没到起征点时，开专票的那部分也要按 1% 交增值税。</li>
+              <li><strong>附加税费：</strong>城建税 7% / 5% / 1%，教育费附加 3%，地方教育附加 2%，基数是实际缴纳的增值税。小规模纳税人、小型微利企业、个体户可享“六税两费”减半（至 2027-12-31）；销售额不超过起征点的，免征教育费附加、地方教育附加（<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203698/content.html" target="_blank" rel="noopener">财税〔2016〕12 号</a>）。</li>
+            </ul>
+          </div>
+          <div>
+            <h4>所得税：公司 5% 与个体户减半</h4>
+            <ul>
+              <li><strong>公司（企业所得税）：</strong>符合小型微利条件——年应纳税所得额 ≤ 300 万元、员工 ≤ 300 人、资产总额 ≤ 5000 万元、非限制和禁止行业——减按 25% 计入应纳税所得额、按 20% 税率缴纳，实际税负 5%。超过 300 万元就不再符合，全额按 25%。依据：<a href="https://szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899155.htm" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 12 号</a>，执行至 2027-12-31。</li>
+              <li><strong>个体户（经营所得个税）：</strong>按 5%–35% 五级累进；年应纳税所得额不超过 200 万元的部分减半征收，查账、核定、定额都适用。依据：<a href="https://szs.mof.gov.cn/zhengcefabu/202308/t20230802_3899155.htm" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 12 号</a>、国家税务总局公告 2023 年第 12 号。</li>
+              <li id="policyHalvingNote"></li>
+              <li><strong>扣除限额：</strong>业务招待费按发生额 60% 扣，且不超过当年收入 5‰；广告推广费不超过收入 15% 的部分可扣，超出部分结转以后年度。</li>
+              <li><strong>查账征收：</strong>收入 − 成本 − 费用 − 税金 − 以前年度亏损。老板没有其他综合所得时，可再扣 6 万元/年、个人社保公积金和专项附加扣除。</li>
+              <li><strong>核定应税所得率：</strong>应纳税所得额 = 不含税收入 × 应税所得率，不能再扣 6 万元和专项附加；再按 5%–35% 累进，个体户可减半。</li>
+              <li><strong>核定征收率 / 定期定额：</strong>按核定征收率或核定税额估算；实际销售超过核定额时，要据实申报，税务局可能调整。</li>
+              <li><strong>印花税（估算）：</strong>买卖合同按 0.3‰ 并减半（0.15‰）估算。电商和其他纯线下行业（按商品销售估算）计入销售和采购；餐饮、娱乐网络服务收入本身不交买卖合同印花税，只按采购估算；其他纯线下行业如属生活服务，请按实际税目调整。房租、运输等其他合同没有算进去。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="policy-foot">
+          <p><strong>没有算进去的情况：</strong>存货增减、固定资产折旧与一次性扣除、研发费用加计扣除、单位承担的社保、残保金、文化事业建设费、房产税、城镇土地使用税、多处经营所得合并、公益捐赠，以及农产品收购发票、二手车销售、不动产租售等特殊情形。</p>
+          <p><strong>一句话提醒：</strong>本工具帮你把账算清、把申报准备做足，但不能代替电子税务局申报表、代理记账或税务师意见。实际申报以主管税务机关口径为准。</p>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+
+</div><!-- /#taxCalcView -->
+
+<!-- ======================= 01 注册执照板块（极简 6 步实操版） ======================= -->
+<section class="module-view" id="regView" data-module-view="reg" aria-label="注册执照板块" hidden>
+  <div class="reg-hero">
+    <p class="print-only-brand">轻税算 · 注册执照办理指南</p>
+    <p class="eyebrow">经营主体准入 · 跟着步骤办执照</p>
+    <h1>跟着 6 步，把执照办下来。</h1>
+    <p class="hero-lead">先花半分钟选好主体（有限公司 / 个体工商户），再照着 6 步做：每步要准备什么、在哪里点、注意什么，都写成了能直接照做的话。</p>
+    <div class="reg-hero-actions no-print">
+      <a href="#reg-steps" class="btn-solid-sm reg-jump-btn" data-jump-target="reg-steps">开始看步骤</a>
+      <button type="button" class="btn-outline" id="regPrintBtnHero">打印当前主体指南</button>
+      <button type="button" class="btn-outline" id="regGoCalcBtn">去 08 测算税费</button>
+    </div>
+  </div>
+
+  <div class="reg-layout">
+    <nav class="reg-rail" id="regRail" aria-label="注册执照内容导航">
+      <p class="rail-caption">本板块目录</p>
+      <a href="#reg-type" class="rail-link active" data-reg-section="reg-type"><span class="rail-no">01</span><span class="rail-text">选主体</span></a>
+      <a href="#reg-steps" class="rail-link" data-reg-section="reg-steps"><span class="rail-no">02</span><span class="rail-text">6 步办执照</span></a>
+      <a href="#reg-policy" class="rail-link" data-reg-section="reg-policy"><span class="rail-no">03</span><span class="rail-text">政策依据</span></a>
+    </nav>
+
+    <div class="reg-content">
+      <!-- 01 选主体 -->
+      <section class="card reg-section" id="reg-type">
+        <div class="card-head reg-head-stack">
+          <div>
+            <p class="eyebrow">01 · 先选主体（30 秒）</p>
+            <h3>个体工商户和有限公司有什么区别？</h3>
+          </div>
+          <div class="reg-seg-wrap no-print">
+            <div class="segment" id="regLicenseSeg" role="group" aria-label="选择注册主体类型">
+              <button type="button" class="seg-btn active" data-license="individual">个体工商户</button>
+              <button type="button" class="seg-btn" data-license="company">有限公司</button>
+            </div>
+          </div>
+        </div>
+        <div class="license-cards" id="licenseCards" role="radiogroup" aria-label="主体对比卡片"></div>
+        <p class="license-advice" id="licenseAdvice" aria-live="polite"></p>
+      </section>
+
+      <!-- 02 6 步流程 -->
+      <section class="card reg-section" id="reg-steps">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">02 · 6 步实操流程</p>
+            <h3>照着做，就能把执照办下来</h3>
+            <p class="card-sub">点击每一步展开：要做什么、要哪些材料、具体怎么点。当前主体不同，内容和材料清单会自动切换。</p>
+          </div>
+          <div class="reg-step-tools no-print">
+            <button type="button" class="btn-text" id="regExpandAll">全部展开</button>
+            <button type="button" class="btn-text" id="regCollapseAll">全部收起</button>
+          </div>
+        </div>
+        <div class="steps-list" id="regSteps"></div>
+      </section>
+
+      <!-- 03 政策依据（仅作引用） -->
+      <section class="card reg-section reg-policy-ref" id="reg-policy">
+        <details id="regPolicyDetails">
+          <summary>
+            <span><strong>政策依据（仅作引用）</strong><small>文号、施行日期与官方原文链接</small></span>
+            <span class="policy-toggle">展开 / 收起</span>
+          </summary>
+          <div class="reg-policy-body" id="regPolicyList"></div>
+          <p class="policy-bottom-tip">以上仅作政策引用与核对来源；办理以当地登记机关、主管税务机关最新口径和官方平台为准。</p>
+        </details>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 其余 6 个待填充板块容器 ======================= -->
+<section class="module-view" id="placeholderView" data-module-view="placeholder" aria-label="业务板块框架" hidden></section>
+
+<!-- A3：轻量测算口径弹层 -->
+<div class="caliber-popover" id="caliberPopover" role="dialog" aria-label="测算口径设置" hidden>
+  <div class="popover-head">
+    <strong>测算口径设置</strong>
+    <button type="button" class="icon-close" id="caliberClose" aria-label="关闭口径设置">×</button>
+  </div>
+  <div class="popover-body">
+    <div class="popover-field">
+      <label for="cityRateSelect">城市维护建设税（按所在地）</label>
+      <select id="cityRateSelect">
+        <option value="0.07">市区 · 7%</option>
+        <option value="0.05">县城、镇 · 5%</option>
+        <option value="0.01">其他地区 · 1%</option>
+      </select>
+    </div>
+    <div class="popover-field">
+      <label for="filingSelect">增值税申报周期</label>
+      <select id="filingSelect">
+        <option value="quarter">按季申报 · 起征点 30 万元/季</option>
+        <option value="month">按月申报 · 起征点 10 万元/月</option>
+      </select>
+    </div>
+    <p class="popover-note">默认“按季申报 · 市区 7%”。按月申报时，请在“02 年度流水情况”里填写 1–12 月每月流水，按每月 10 万元判断起征点。</p>
+  </div>
+  <div class="popover-foot">
+    <button type="button" class="btn-text" id="caliberReset">恢复默认口径</button>
+    <button type="button" class="btn-solid-sm" id="caliberDone">完成</button>
+  </div>
+</div>
+
+<!-- B8：本机历史方案抽屉 -->
+<div class="history-backdrop" id="historyBackdrop" hidden></div>
+<aside class="history-drawer" id="historyDrawer" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <p class="eyebrow">仅保存在本机</p>
+      <h3 id="historyTitle">历史方案</h3>
+      <p class="drawer-sub">最多保存 10 个方案，存在这台设备的浏览器里，不上传。</p>
+    </div>
+    <button type="button" class="drawer-close" id="historyClose" aria-label="关闭历史方案">×</button>
+  </div>
+
+  <div class="drawer-save-box">
+    <p class="current-scheme" id="currentSchemeHint"></p>
+    <label class="sr-only" for="schemeNameInput">方案名称</label>
+    <input type="text" id="schemeNameInput" maxlength="40" placeholder="给方案起个名字，如：淘宝店-查账">
+    <button type="button" class="btn-solid" id="confirmSaveScheme">保存当前方案</button>
+  </div>
+
+  <div class="history-list" id="historyList"></div>
+</aside>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><strong>轻税算</strong><span>经营主体办事指南与税费测算</span></div>
+    <p class="footer-disclaimer">登记政策与测算结果仅供办事准备、经营预算和申报准备参考，不构成税务鉴证、法律意见或任何“包过”承诺。政策可能调整，办理与申报前请以登记机关、主管税务机关最新口径为准。本工具不提供虚开发票、买卖发票、隐瞒收入或拆分收入等违规方案。</p>
+    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v3.1</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="modules.js"></script>
+</body>
+</html>

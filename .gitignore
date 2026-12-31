@@ -1,0 +1,26 @@
+# 设计过程稿 / 内部生成文件（不参与运行）
+icon-candidates/
+*.miora
+qa-output/
+
+# 依赖与构建
+node_modules/
+dist/
+
+# 敏感与本地环境（禁止提交）
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials*
+secrets*
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
