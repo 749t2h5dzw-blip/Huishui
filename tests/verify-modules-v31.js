@@ -111,8 +111,10 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert.strictEqual(await page.locator('.wiz-row').count(), 1, '个体户向导只保留经营场地一问');
   assert.strictEqual(await page.locator('[data-wiz-key="form"]').count(), 0, '不再有组成形式（家庭经营）问题');
   assert.strictEqual(await page.locator('[data-wiz-key="help"]').count(), 0, '不再有谁来办/找代办问题');
-  assert.strictEqual(await page.locator('.step-mat').count(), 2, '实体店个人自办个体户只列 2 项必交材料');
-  assert((await page.textContent('.step-mat-sum')).includes('共需准备 2'));
+  assert.strictEqual(await page.locator('.wiz-chip.active').count(), 0, '向导默认不选中');
+  assert.strictEqual(await page.locator('.step-mat').count(), 0, '向导默认未选：不列材料，只出提示');
+  assert((await page.textContent('.step-mat-sum')).includes('先在上面选'));
+  assert((await page.textContent('#stepBody2')).includes('实体店 / 仓库 → 要<b>「房产证 + 租赁合同」</b>'.replace('<b>', '').replace('</b>', '')));
   assert((await page.textContent('#stepBody2')).includes('领照后再办（注册时不交'));
   assert((await page.textContent('#stepBody2')).includes('不计入上面的进度'));
   // 纯网店 → 用平台证明替换场地证明
@@ -129,7 +131,15 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   // 个体户注册全程不再出现“家庭经营”与“代办/中介”
   const regIndText = await page.textContent('#regView');
   assert(!regIndText.includes('家庭经营'), '个体户注册内容不再出现家庭经营');
-  assert(!regIndText.includes('代办') && !regIndText.includes('中介'), '个体户注册内容不再出现代办/中介');
+  const regIndS12 = (await page.textContent('#stepBody1')) + (await page.textContent('#stepBody2'));
+  assert(!regIndS12.includes('代办') && !regIndS12.includes('中介'), '注册第 1–2 步不出现代办/中介（自助办理）');
+  // 第 6 步口径（临时展开再收起，不破坏后续展开状态断言）
+  await page.click('[data-step-toggle="6"]');
+  await page.waitForTimeout(120);
+  const s6ind = await page.textContent('#stepBody6');
+  assert(s6ind.includes('代办') && s6ind.includes('跨境电商') && s6ind.includes('超过 30 日'), '第 6 步：特殊行业找代办、跨境电商不涉及、逾期办理口径');
+  await page.click('[data-step-toggle="6"]');
+  await page.waitForTimeout(100);
   assert(!regIndText.includes('授权委托书'), '个体户注册内容不再出现授权委托书');
   // 勾选持久化 + 计数
   await page.locator('.step-mat input[data-mat-check]').first().check();
@@ -175,6 +185,24 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForFunction(() => { const is = [...document.querySelectorAll('#regView figure.tr-shot img')]; return is.length === 20 && is.every(i => i.complete && i.naturalWidth > 0); }, { timeout: 15000 });
   const coShots = await page.$$eval('#regView figure.tr-shot img', is => is.map(i => i.getAttribute('src')));
   assert(coShots.includes('assets/reg/name-co.jpg') && coShots.includes('assets/reg/after-tax-co.jpg') && !coShots.some(src => src.includes('-ind.')), '公司视图 20 张配图全部加载且不混入个体户专属图');
+  assert(await page.isVisible('#stepBody6 [data-go-taxreg]'), '第 6 步有“去 02 税务登记”按钮');
+  // 01 选公司 → 02 默认跟随（未手动切过 02 时）
+  await page.goto(FILE_URL + '#tax-reg');
+  await page.waitForSelector('#taxRegView:not([hidden])');
+  assert.strictEqual(await page.getAttribute('#trSubjectSeg .seg-btn.active', 'data-tr-board'), 'company', '01 选公司 → 02 跟随公司');
+  await page.click('#trSubjectSeg button[data-tr-board="individual"]');
+  await page.waitForTimeout(150);
+  await page.goto(FILE_URL + '#reg');
+  await page.waitForSelector('#regView:not([hidden])');
+  await page.waitForTimeout(150);
+  await page.click('#regLicenseSeg button[data-license="company"]');
+  await page.waitForTimeout(150);
+  await page.goto(FILE_URL + '#tax-reg');
+  await page.waitForSelector('#taxRegView:not([hidden])');
+  assert.strictEqual(await page.getAttribute('#trSubjectSeg .seg-btn.active', 'data-tr-board'), 'individual', '02 被手动切过后，01 不再覆盖');
+  await page.goto(FILE_URL + '#reg');
+  await page.waitForSelector('#regView:not([hidden])');
+  await page.waitForTimeout(120);
   // 个体户无公户提醒、名称带（个体工商户）
   await page.click('#regCollapseAll');
   await page.waitForTimeout(100);
@@ -184,6 +212,7 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForTimeout(150);
   assert(!(await page.$('#stepBody6 .step-warn')), '个体户无公户转账提醒');
   assert((await page.textContent('#stepBody1')).includes('（个体工商户）'));
+  assert(await page.isVisible('#stepBody6 [data-go-taxreg]'), '个体户第 6 步也有“去 02 税务登记”按钮');
   await page.waitForFunction(() => { const is = [...document.querySelectorAll('#regView figure.tr-shot img')]; return is.length === 19 && is.every(i => i.complete && i.naturalWidth > 0); }, { timeout: 15000 });
   const indShots = await page.$$eval('#regView figure.tr-shot img', is => is.map(i => i.getAttribute('src')));
   assert(indShots.includes('assets/reg/name-ind.jpg') && indShots.includes('assets/reg/sign-qr-ind.jpg') && !indShots.some(src => src.includes('-co.')), '个体户视图 19 张配图全部加载且不混入公司专属图');
@@ -202,7 +231,7 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);
   assert(await page.isHidden('#trLightbox'), '01 配图灯箱 Esc 关闭');
-  pass('3. 两主体对比仍个体户在前：默认只展开第 1 步；第 2 步向导只保留个体户经营场地一问（已去掉组成形式/家庭经营与找代办/中介），个体户 2 项、公司 4 项，个体户单列“领照后再办”；勾选/展开/向导刷新持久化，复制清单分两段；01 配图个体户 19 张 / 公司 20 张全部加载，点击可放大缩放并关闭');
+  pass('3. 两主体对比仍个体户在前：默认只展开第 1 步；第 2 步向导只保留个体户经营场地一问且默认不选中（未选时只出提示），选后个体户 2 项、公司 4 项，个体户单列“领照后再办”；勾选/展开/向导刷新持久化，复制清单分两段；01 选主体同步 02（手动切过不覆盖）；01 配图个体户 19 张 / 公司 20 张全部加载，点击可放大缩放并关闭');
 
   // ================= 4. 步骤完成状态、焦点、政策引用 =================
   await page.click('#regCollapseAll');
@@ -226,6 +255,13 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForTimeout(250);
   assert((await page.textContent('#regStepProgress')).includes('已办完 1 / 6 步'), '完成状态刷新保持');
   assert(await page.$eval('#reg-step-1 .step-no', el => el.textContent.trim() === '✓'));
+  // 进度按主体分桶：个体户的完成不串到公司
+  await page.click('#regLicenseSeg button[data-license="company"]');
+  await page.waitForTimeout(180);
+  assert((await page.textContent('#regStepProgress')).includes('已办完 0 / 6 步'), '公司主体进度独立（个体户的 1 步不串）');
+  await page.click('#regLicenseSeg button[data-license="individual"]');
+  await page.waitForTimeout(180);
+  assert((await page.textContent('#regStepProgress')).includes('已办完 1 / 6 步'), '切回个体户进度保持');
 
   // 政策引用 7 条 + 短域名
   await page.click('#regRail a[data-reg-section="reg-policy"]');
@@ -276,6 +312,12 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert.strictEqual(await page.locator('.reg-hero-actions').count(), 0, '01 顶部按钮行已删除');
   await page.click('[data-step-toggle="6"]');
   await page.waitForTimeout(200);
+  await page.click('#stepBody6 [data-go-taxreg]');
+  await page.waitForSelector('#taxRegView:not([hidden])');
+  assert.strictEqual(await page.getAttribute('#trSubjectSeg .seg-btn.active', 'data-tr-board'), 'company', '第 6 步按钮带公司主体进 02');
+  await page.goto(FILE_URL + '#reg');
+  await page.waitForSelector('#regView:not([hidden])');
+  await page.waitForTimeout(150);
   await page.click('#stepBody6 [data-go-calc]');
   await page.waitForSelector('#taxCalcView:not([hidden]) .summary-amount');
   await page.waitForTimeout(350);

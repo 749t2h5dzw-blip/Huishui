@@ -22,7 +22,7 @@ const assert = require('assert');
   const names = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(names, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
   const footer = (await page.textContent('.footer-meta')).trim();
-  assert(footer.includes('v3.2'), footer);
+  assert(footer.includes('v3.8'), footer);
   // 注册
   await page.click('.home-card[data-home-module="reg"]');
   await page.waitForSelector('#regView:not([hidden])');
@@ -32,7 +32,9 @@ const assert = require('assert');
   await page.click('[data-step-toggle="2"]');
   await page.waitForTimeout(200);
   assert.strictEqual(await page.locator('.wiz-row').count(), 1);
-  assert.strictEqual(await page.locator('.step-mat').count(), 2);
+  assert.strictEqual(await page.locator('.wiz-chip.active').count(), 0, 'Pages：向导默认不选中');
+  assert.strictEqual(await page.locator('.step-mat').count(), 0);
+  assert((await page.textContent('.step-mat-sum')).includes('先在上面选'));
   // 税务登记 02
   await page.click('[data-module-tab="tax-reg"]');
   await page.waitForSelector('#taxRegView:not([hidden])');

@@ -2133,3 +2133,15 @@ body.tr-lb-open { overflow: hidden; }
 @media print {
   #taxFilingView .tr-facts, #taxFilingView .tr-switch-row, #taxFilingView .tr-fold-hint, #taxFilingView .tr-lightbox { display: none !important; }
 }
+
+/* ==========================================================================
+   v3.8 01↔02 衔接按钮 + 向导未选提示（仅屏幕；打印隐藏）
+   ========================================================================== */
+.step-next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+.step-next-actions .btn-solid-sm { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.step-next-actions .btn-solid-sm:hover { background: #0077ed; }
+.step-next-actions .btn-text { padding: 10px 6px; }
+.mat-hint { margin: 10px 0 4px; padding: 12px 14px; background: #f5f5f7; border-radius: 12px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.mat-hint b { color: var(--ink); }
+.tr-cross-li { list-style: none; }
+@media print { .step-next-actions, .tr-cross-li { display: none !important; } .mat-hint { background: none; padding: 0; } }
