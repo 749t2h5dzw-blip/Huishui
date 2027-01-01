@@ -40,8 +40,8 @@ const assert = require('assert');
   await page.waitForSelector('#taxRegView:not([hidden])');
   await page.waitForFunction(() => {
     const imgs = [...document.querySelectorAll('#taxRegView figure.tr-shot img')];
-    return imgs.length === 21 && imgs.every(i => i.complete);
-  }, { timeout: 20000 });
+    return imgs.length === 21 && imgs.every(i => i.complete && i.naturalWidth > 0);
+  }, null, { timeout: 120000 });
   const tr = await page.evaluate(() => ({
     total: document.querySelectorAll('#taxRegView figure.tr-shot img').length,
     broken: [...document.querySelectorAll('#taxRegView figure.tr-shot img')].filter(i => !i.naturalWidth).length
