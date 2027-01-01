@@ -52,18 +52,7 @@
     { key: 'tax-filing', no: '03', name: '税务申报', filled: true },
     { key: 'annual-report', no: '04', name: '工商年报申报', filled: true },
     { key: 'invoicing', no: '05', name: '开票业务', filled: true },
-    {
-      key: 'biz-change', no: '06', name: '执照信息变更业务', filled: false,
-      summary: '覆盖执照登记事项与备案事项变更。本板块框架已就位，正式填充将以《经营主体登记提交材料规范（2026年版）》变更部分及对应专项法规为准逐项核验。',
-      plans: [
-        { t: '变更事项总览与表格选择', d: '拟梳理：哪些属于登记事项变更、哪些属于备案事项、2026 版变更申请书对应表号与材料清单。' },
-        { t: '名称、住所与经营范围变更', d: '拟梳理：跨区迁移迁出迁入流程（迁入地一次申请）、名称变更许可联动、经营范围增项许可要求。' },
-        { t: '注册资本增资与减资', d: '拟梳理：增资决议与章程修改、减资公告与债权人通知保护程序、简易减资适用条件（正式填充核对法条原文）。' },
-        { t: '股东、股权与法代变更', d: '拟梳理：2026 新规下变更股东材料简化、转让所得税申报与税务联动、法代变更与监事/董事调整。' },
-        { t: '个体户变更与个转企衔接', d: '拟梳理：变更经营者（含家庭内部变更免清税证明情形）、跨区迁入、个转企直接变更条件与 8 项承诺核对。' },
-        { t: '变更后联动更新', d: '拟梳理：银行、税务、社保、公积金、各类经营许可证及平台店铺资质的同步更新清单。' }
-      ]
-    },
+    { key: 'biz-change', no: '06', name: '执照信息变更业务', filled: true },
     {
       key: 'biz-cancel', no: '07', name: '注销执照业务', filled: false,
       summary: '覆盖执照退出市场的完整流程与注销后义务。本板块框架已就位，正式填充将对普通注销、简易注销、强制注销等最新规则逐项核验。',
@@ -601,13 +590,14 @@
     if ($('taxFilingView')) $('taxFilingView').hidden = key !== 'tax-filing';
     if ($('annualReportView')) $('annualReportView').hidden = key !== 'annual-report';
     if ($('openingView')) $('openingView').hidden = key !== 'invoicing';
-    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'annual-report' && key !== 'invoicing' && key !== 'home';
+    if ($('changeView')) $('changeView').hidden = key !== 'biz-change';
+    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'annual-report' && key !== 'invoicing' && key !== 'biz-change' && key !== 'home';
     $('placeholderView').hidden = !isPlaceholder;
     if ($('moduleBar')) $('moduleBar').hidden = key === 'home';
 
     if ($('taxCalcTopnav')) $('taxCalcTopnav').hidden = key !== 'tax-calc';
     if ($('regTopnav')) $('regTopnav').hidden = key !== 'reg';
-    if (key !== 'tax-reg' && key !== 'reg' && key !== 'annual-report' && key !== 'invoicing') closeTrLightbox();
+    if (key !== 'tax-reg' && key !== 'reg' && key !== 'annual-report' && key !== 'invoicing' && key !== 'biz-change') closeTrLightbox();
 
     var skip = document.querySelector('.skip-link');
     if (skip) {
@@ -617,6 +607,7 @@
       else if (key === 'tax-filing') { skip.setAttribute('href', '#tf-start'); skip.textContent = '跳到税务申报内容'; }
       else if (key === 'annual-report') { skip.setAttribute('href', '#an-start'); skip.textContent = '跳到工商年报内容'; }
       else if (key === 'invoicing') { skip.setAttribute('href', '#op-start'); skip.textContent = '跳到开票业务内容'; }
+      else if (key === 'biz-change') { skip.setAttribute('href', '#ch-start'); skip.textContent = '跳到执照信息变更内容'; }
       else if (key === 'home') { skip.setAttribute('href', '#homeGrid'); skip.textContent = '跳到板块入口'; }
       else { skip.setAttribute('href', '#placeholderView'); skip.textContent = '跳到当前板块内容'; }
     }
@@ -729,6 +720,7 @@
     }
     if (typeof anState !== 'undefined' && anState.initialized && !anState.touchedBoard && anState.board !== lic) { anSetBoard(lic, false); }
     if (typeof opState !== 'undefined' && opState.initialized && !opState.touchedBoard && opState.board !== lic) { opSetBoard(lic, false); }
+    if (typeof chState !== 'undefined' && chState.initialized && !chState.touchedBoard && chState.board !== lic) { chSetBoard(lic, false); }
   }
 
   function setProfile(key, val) {
@@ -1269,6 +1261,10 @@
         opPrintBackup = qa('#openingView details').map(function (d) { return { d: d, open: d.open }; });
         opPrintBackup.forEach(function (x) { x.d.open = true; });
         document.title = '轻税算-开票业务办理指南-' + (opState.board === 'company' ? '有限公司' : '个体工商户');
+      } else if (state.module === 'biz-change') {
+        chPrintBackup = qa('#changeView details').map(function (d) { return { d: d, open: d.open }; });
+        chPrintBackup.forEach(function (x) { x.d.open = true; });
+        document.title = '轻税算-执照信息变更办理指南-' + (chState.board === 'company' ? '有限公司' : '个体工商户');
       } else {
         var cur = MODULES.filter(function (m) { return m.key === state.module; })[0];
         document.title = '轻税算-' + (cur ? cur.name : '');
@@ -1300,6 +1296,10 @@
       if (opPrintBackup) {
         opPrintBackup.forEach(function (x) { x.d.open = x.open; });
         opPrintBackup = null;
+      }
+      if (chPrintBackup) {
+        chPrintBackup.forEach(function (x) { x.d.open = x.open; });
+        chPrintBackup = null;
       }
     });
   }
@@ -1965,6 +1965,486 @@
     opSyncOpenToDom();
   }
 
+  /* ==================== 06 执照信息变更板块（v4.1 正式版） ==================== */
+  var CH_KEY_DONE = 'qingshisuan-change-done-v1';
+  var CH_KEY_PREFS = 'qingshisuan-change-prefs-v1';
+  var CH_ORDER = ['name', 'addr', 'scope', 'person', 'shareholder', 'capital'];
+  var CH_LABEL = { name: '改名称', addr: '改地址', scope: '改经营范围', person: '换负责人', shareholder: '换股东', capital: '改注册资本' };
+  var chState = { board: 'individual', prov: '', items: [], done: { individual: {}, company: {} }, open: { 1: true, 2: false, 3: false, 4: false, 5: false }, touchedBoard: false, initialized: false };
+  var chPrintBackup = null;
+
+  // 第 1 步：每项的要点（按主体区分，避免混入另一主体的内容）
+  var CH_S1_ITEM = {
+    name: {
+      individual: '先在登记系统做<b>名称自主申报</b>（查重、选字号）→ 备材料 → 网上提交 + 实名签名 → 领新照 → <b>重刻公章</b>，并同步银行、税务、商标、平台。统一社会信用代码和成立日期不变；个体户名称要带「（个体工商户）」字样（也可以不起名称）。',
+      company: '先在登记系统做<b>名称自主申报</b>（查重、选字号）→ 股东会决议（2/3 以上表决权）+ 章程修正案 → 网上提交 + 实名签名 → 领新照 → <b>重刻公章</b>，并同步银行、税务、商标、平台。统一社会信用代码和成立日期不变。'
+    },
+    addr: {
+      individual: '同区搬：直接申请经营场所变更（新地址要能登记：房产证＋租赁合同）；<b>跨区 / 跨省搬</b>：直接向<b>迁入地</b>登记机关申请「迁移 + 变更」一次办，不用自己跑迁出地。',
+      company: '同区搬：直接申请住所变更（新地址使用证明：房产证＋租赁合同）；<b>跨区 / 跨省搬</b>：直接向<b>迁入地</b>登记机关申请「迁移 + 变更」一次办，不用自己跑迁出地。'
+    },
+    scope: {
+      both: '在系统里搜关键词勾<b>规范条目</b>；新增<b>许可项目</b>（食品、烟草、道路运输等）要先取得许可证或批准文件，再变更执照；只减不加随时能办。'
+    },
+    person: {
+      individual: '个体户可以直接申请<b>变更经营者</b>，不用注销重开：<b>先清税</b> → 新老经营者共签承诺书 → 提交 → 换照；成立日期和统一社会信用代码延续。家庭经营且成员已备案的内部换人，只要申请书＋新经营者身份证。',
+      company: '按章程开股东会（代表 2/3 以上表决权）作出<b>任免决议</b> → 新法代身份证明＋任免职文件（申请书由<b>新任</b>法代签）→ 网上提交 → 换照；随后改银行印鉴、电子税务局、电子执照授权。'
+    },
+    shareholder: {
+      company: '2026 新规不再交股权转让协议，改交<b>股东名册</b>＋新股东身份证明；自然人股东转让<b>先申报个税、再变更</b>（先税后证）；转给股东以外的人，要先书面通知其他股东，其他股东有<b>优先购买权</b>。'
+    },
+    capital: {
+      company: '增资：股东会决议＋章程修正案＋股东名册，写清新增出资、5 年内缴足。减资：普通减资要<b>公告满 45 日</b>后才能申请；弥补亏损的简易减资不用等；减资原则上按出资比例同比例，只减一人要全体股东书面一致同意。'
+    }
+  };
+
+  // 第 2 步：各项特别注意（合并显示时按所选事项逐项给出）
+  var CH_MULTI_WARN = {
+    name: '<div class="tr-tip"><b>改名称：</b>名称核准后别忘了<b>重刻公章</b>（找有资质的刻章点、公安备案），并改银行、税务、商标、平台（见第 5 步）。</div>',
+    addr: '<div class="tr-tip"><b>改地址：</b><b>迁前先做税务预检</b>：迁移不是注销，一般不用清税、也不用单独开清税证明；没有欠税、未申报等未办结事项的，税务随迁移自动迁出迁入。</div>',
+    scope: '<div class="tr-tip"><b>改经营范围：</b>没证别硬勾许可项目；只减不加一般项目随时能办。</div>',
+    person: {
+      individual: '<div class="tr-warn"><b>个体户换经营者还要同时满足 6 个条件：</b>① 已妥善处理债权债务和知识产权等财产权利；② 已结清税款、滞纳金，办完经营所得汇算清缴和清算申报，无未办结涉税事项；③ 已报上一年度年报（成立不满一年除外）；④ 未被列入经营异常名录或严重违法失信名单（或已移出）；⑤ 未被立案调查、行政强制，罚款等行政处罚已执行完毕；⑥ 未被冻结财产、限制登记（或已解除）。</div><div class="tr-tip"><b>换老板前先把账算清：</b>原店欠供应商的货款、顾客充的会员卡余额等债权债务，要在承诺书里写清楚，并由新老经营者书面约定好归谁；没约定清楚日后容易扯皮，拿不准问会计公司或律师。</div>',
+      company: '<div class="tr-tip"><b>换法定代表人：</b>换法代后记得改银行印鉴、电子税务局和电子营业执照授权（见第 5 步）。</div>'
+    },
+    shareholder: '<div class="tr-tip"><b>换股东（先税后证）：</b>自然人转让方先申报个税，取得完税 / 纳税记录后再提交变更；双方还要申报产权转移书据印花税。较复杂，建议找会计公司。</div><div class="tr-warn"><b>转给股东以外的人：</b>先把转让数量、价格、付款方式和期限<b>书面通知其他股东</b>，其他股东在同等条件下有<b>优先购买权</b>（章程另有规定的按章程）；放弃优先购买后再办变更。拿不准先问会计公司或律师。</div>',
+    capital: '<div class="tr-tip"><b>减资：</b>普通减资要等<b>公告满 45 日</b>（决议后 10 日内通知债权人、30 日内公告）；只减一个人的出资要全体股东另有约定并书面一致同意，否则窗口过不了。</div>'
+  };
+
+  function chIsPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function chBoardLabel() { return chState.board === 'individual' ? '个体户' : '公司'; }
+  function chProvObj() {
+    for (var i = 0; i < AN_PROVS.length; i++) if (AN_PROVS[i].name === chState.prov) return AN_PROVS[i];
+    return null;
+  }
+  function chTaxUrl() { var p = chProvObj(); return p && p.taxUrl ? p.taxUrl : 'https://www.chinatax.gov.cn/'; }
+
+  function chSanitizeItems(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    CH_ORDER.forEach(function (k) { if (arr.indexOf(k) >= 0) out.push(k); });
+    return out;
+  }
+  function chAllowedItem(k) {
+    if (CH_ORDER.indexOf(k) < 0) return false;
+    if (chState.board === 'individual' && (k === 'shareholder' || k === 'capital')) return false;
+    return true;
+  }
+
+  function chUpdateProvLinks() {
+    var view = $('changeView');
+    if (!view) return;
+    var p = chProvObj(), label = p ? p.name : '';
+    qa('[data-prov-link="tax"]', view).forEach(function (a) {
+      a.href = chTaxUrl();
+      if (a.hasAttribute('data-dyn-text')) a.textContent = (p ? (label + '电子税务局') : '电子税务局（先选省直达）') + ' ↗';
+    });
+  }
+
+  function chBucket() {
+    if (!chIsPlainObj(chState.done)) chState.done = { individual: {}, company: {} };
+    if (!chIsPlainObj(chState.done[chState.board])) chState.done[chState.board] = {};
+    return chState.done[chState.board];
+  }
+  function chSaveDone() {
+    var out = { individual: {}, company: {} };
+    for (var i = 1; i <= 5; i++) {
+      if (chIsPlainObj(chState.done.individual) && chState.done.individual[i] === true) out.individual[i] = true;
+      if (chIsPlainObj(chState.done.company) && chState.done.company[i] === true) out.company[i] = true;
+    }
+    try { safeSet(CH_KEY_DONE, JSON.stringify(out)); } catch (e) { /* 忽略配额/隐私模式 */ }
+  }
+  function chSavePrefs() {
+    try {
+      var o = {};
+      for (var i = 1; i <= 5; i++) o[i] = chState.open[i] === true;
+      safeSet(CH_KEY_PREFS, JSON.stringify({ board: chState.board, prov: chState.prov, touchedBoard: !!chState.touchedBoard, open: o, items: chState.items }));
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function chSyncDoneUI() {
+    var view = $('changeView');
+    if (!view) return;
+    var b = chBucket(), n = 0;
+    for (var i = 1; i <= 5; i++) if (b[i] === true) n++;
+    var prog = $('chProg');
+    if (prog) prog.textContent = chBoardLabel() + '进度：已办 ' + n + ' / 5 步';
+    qa('.an-done-btn', view).forEach(function (btn) {
+      var st = btn.getAttribute('data-step'), on = b[st] === true;
+      btn.classList.toggle('is-done', on);
+      btn.textContent = on ? '已办妥 ✓（点击取消）' : '标记为已完成';
+    });
+  }
+
+  // 第 2 步：多选时合并去重的一份材料清单
+  function chMultiRows() {
+    var isCo = chState.board === 'company';
+    var items = chState.items, n = items.length;
+    var has = function (k) { return items.indexOf(k) >= 0; };
+    var lbl = function (k) { return CH_LABEL[k]; };
+    var rows = [];
+    rows.push({
+      m: '变更登记申请书（一份）',
+      h: '系统按所选的 ' + n + ' 项自动生成<b>一份</b>、不用盖章；' + (isCo ? '由法定代表人签署（换法代时由新任法代签）' : '由变更后的经营者签署') + '。多项写在一张申请里，不用每项填一份。',
+      c: '全部 ' + n + ' 项'
+    });
+    if (isCo) {
+      rows.push({
+        m: '股东会决议 + 章程修正案（各一份）',
+        h: '一份决议把所选的 ' + n + ' 项变更<b>一起表决</b>（代表 2/3 以上表决权股东签署）；一份修正案把对应的名称 / 住所 / 经营范围 / 注册资本 / 股东条款一起改（系统可自动生成）。<b>可写在同一份里，一次申请、一套材料</b>，不用每项做一份。',
+        c: '公司多项合并'
+      });
+    }
+    if (isCo && (has('shareholder') || has('capital'))) {
+      rows.push({
+        m: '股东名册（变更后）',
+        h: '载明变更后股东、出资额、出资方式、出资期限；增资、减资、换股东三种都要交，<b>一份就够</b>（把人员 / 金额变化一次写清）。',
+        c: ['shareholder', 'capital'].filter(has).map(lbl).join(' + ')
+      });
+    }
+    if (has('name')) rows.push({
+      m: '新名称（自主申报 / 查重）',
+      h: '先在登记系统查重、选字号' + (isCo ? '（公司名称一般由「行政区划 + 字号 + 行业 + 有限公司」组成）' : '（个体户名称要带「（个体工商户）」字样，也可以不起名称）'),
+      c: '改名称'
+    });
+    if (has('addr')) rows.push({
+      m: '新地址使用证明',
+      h: '房产证＋租赁合同（住宅改经营要经有利害关系业主一致同意；纯网店用网络经营场所证明）；<b>跨区 / 跨省</b>：向迁入地申请「迁移 + 变更」一次办',
+      c: '改地址'
+    });
+    if (has('scope')) rows.push({
+      m: '经营范围规范条目 / 许可证',
+      h: '系统勾选规范条目；新增许可项目的，先取得许可证或批准文件，变更时上传复印件（能共享的免交）',
+      c: '改经营范围'
+    });
+    if (has('person')) {
+      if (isCo) rows.push({
+        m: '新法代身份证明 + 任免职材料',
+        h: '新任法定代表人身份证复印件；法定代表人任免职文件（股东会决议 / 董事会决议等）',
+        c: '换负责人'
+      });
+      else rows.push({
+        m: '清税证明 + 承诺书 + 新经营者身份证',
+        h: '清税证明（能共享的免交）＋新老经营者共同签署的承诺书＋新经营者身份证；家庭已备案成员内部换人只要申请书＋新经营者身份证',
+        c: '换负责人'
+      });
+    }
+    if (has('shareholder')) rows.push({
+      m: '新股东身份证明',
+      h: '自然人交身份证复印件；新股东是单位交营业执照复印件等主体资格文件；股权转让协议不再提交（自己留档即可）',
+      c: '换股东'
+    });
+    if (has('capital')) rows.push({
+      m: '增资 / 减资材料',
+      h: '增资写清新增出资额、出资方式、缴付期限（5 年内缴足）；减资另需资产负债表、财产清单、债务清偿或担保说明、公告（公示系统发的可免交）',
+      c: '改注册资本'
+    });
+    return rows;
+  }
+
+  function chItemText(k) {
+    var c = CH_S1_ITEM[k];
+    if (!c) return '';
+    return c[chState.board] || c.both || '';
+  }
+
+  function chRenderMulti(n) {
+    var head = $('chMultiHead');
+    var items = $('chMultiItems');
+    var tip = $('chMultiTip');
+    var mats = $('chMultiMats');
+    var warns = $('chMultiWarns');
+    if (n < 2) {
+      if (head) head.innerHTML = '';
+      if (items) items.innerHTML = '';
+      if (tip) tip.innerHTML = '';
+      if (mats) mats.innerHTML = '';
+      if (warns) warns.innerHTML = '';
+      return;
+    }
+    var names = chState.items.map(function (k) { return CH_LABEL[k]; }).join(' + ');
+    if (head) head.innerHTML = '你要同时改 ' + n + ' 项：<b>' + names + '</b>。多项变更可以<b>一并申请：一套材料、一次提交、一次领照</b>，不用一项一项分开跑。';
+    if (items) {
+      var h = '';
+      chState.items.forEach(function (k, i) {
+        var d = chItemText(k);
+        if (!d) return;
+        h += '<div class="an-multi-item"><p class="an-multi-t">' + (i + 1) + '. ' + CH_LABEL[k] + '</p><p>' + d + '</p></div>';
+      });
+      items.innerHTML = h;
+    }
+    if (tip) tip.innerHTML = '<b>一次申请、一套材料：</b>你选了 ' + n + ' 项（' + names + '）。申请书系统自动生成一份；下面材料按项准备，<b>重复的（申请书、决议、章程修正案、股东名册等）合并只做一份</b>——把几项变更写在同一个文件里，别拆成几份分开交。';
+    if (mats) {
+      var rows = chMultiRows();
+      var m = '<table class="tr-mini"><tr><th style="width:30%">要准备的材料</th><td><b>怎么来 / 合并说明</b></td></tr>';
+      rows.forEach(function (r) {
+        m += '<tr><th>' + r.m + '</th><td>' + r.h + '<span class="an-mat-cov">用于：' + r.c + '</span></td></tr>';
+      });
+      m += '</table>';
+      mats.innerHTML = m;
+    }
+    if (warns) {
+      var w = '<p class="an-multi-sub"><b>所选各项的特别注意：</b></p>';
+      chState.items.forEach(function (k) {
+        var x = CH_MULTI_WARN[k];
+        if (!x) return;
+        w += typeof x === 'string' ? x : (x[chState.board] || '');
+      });
+      warns.innerHTML = w;
+    }
+  }
+
+  // 第 1 步：已选事项后，还想同时加别的
+  function chRenderInlineAdd() {
+    var box = $('chInlineAdd');
+    if (!box) return;
+    var n = chState.items.length;
+    if (n === 0) { box.hidden = true; box.innerHTML = ''; return; }
+    var rest = CH_ORDER.filter(function (k) { return chState.items.indexOf(k) < 0 && chAllowedItem(k); });
+    if (!rest.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var html = '<span class="an-inline-lb">' + (n >= 2 ? '还想再加一项？' : '还要同时改别的？') + '点一下加进来（可多选）：</span>';
+    rest.forEach(function (k) {
+      html += '<button type="button" class="an-chip an-chip-add" data-ch-add-item="' + k + '">' + CH_LABEL[k] + '</button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function chSyncPickUI() {
+    var n = chState.items.length;
+    var sum = $('chPickSummary');
+    var go = $('chPickGo');
+    var nx = $('chS1Next');
+    if (sum) {
+      if (n === 0) {
+        sum.textContent = '还没选事项：点上面按钮选你要改的（可多选）';
+        sum.className = 'an-pick-sum';
+      } else {
+        sum.textContent = '已选 ' + n + ' 项：' + chState.items.map(function (k) { return CH_LABEL[k]; }).join(' + ') + ' → 下面只显示这 ' + n + ' 项的内容';
+        sum.className = 'an-pick-sum is-on';
+      }
+    }
+    if (go) go.textContent = n === 0 ? '去下面选事项 ↓' : (n === 1 ? '看这项的流程 ↓' : '看这 ' + n + ' 项的流程 ↓');
+    if (nx) {
+      nx.hidden = n === 0;
+      nx.textContent = n === 1 ? '下一步：看这项的备材料 ↓' : ('下一步：看这 ' + n + ' 项的备材料 ↓');
+    }
+  }
+
+  function chApplyItems() {
+    var view = $('changeView');
+    if (!view) return;
+    // 换主体后剔除不适用的事项（个体户没有股东 / 注册资本）
+    chState.items = chSanitizeItems(chState.items.filter(chAllowedItem));
+    var n = chState.items.length;
+
+    // 先渲染动态区域，再统一刷按钮 / 内容块的状态
+    chRenderMulti(n);
+    chRenderInlineAdd();
+
+    qa('[data-ch-item-btn]', view).forEach(function (b) {
+      var it = b.getAttribute('data-ch-item-btn');
+      var hide = chState.board === 'individual' && (it === 'shareholder' || it === 'capital');
+      b.hidden = hide;
+      var on = chState.items.indexOf(it) >= 0;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    qa('[data-ch-item]', view).forEach(function (el) {
+      var k = el.getAttribute('data-ch-item');
+      var show;
+      if (k === 'none') show = n === 0;
+      else if (k === 'multi') show = n >= 2;
+      else show = n === 1 && chState.items[0] === k;
+      el.hidden = !show;
+    });
+    qa('[data-ch-item-tip]', view).forEach(function (el) {
+      el.hidden = chState.items.indexOf(el.getAttribute('data-ch-item-tip')) < 0;
+    });
+    // 未选引导条里，个体户不显示换股东 / 改注册资本
+    qa('.an-quickpick [data-ch-add-item]', view).forEach(function (b) {
+      b.hidden = !chAllowedItem(b.getAttribute('data-ch-add-item'));
+    });
+    chSyncPickUI();
+  }
+
+  function chApplyBoard() {
+    var view = $('changeView');
+    if (!view) return;
+    qa('[data-ch-board]', view).forEach(function (btn) {
+      var on = btn.getAttribute('data-ch-board') === chState.board;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    qa('[data-ch-board-only]', view).forEach(function (el) {
+      el.hidden = el.getAttribute('data-ch-board-only') !== chState.board;
+    });
+    chApplyItems();
+    chSyncDoneUI();
+  }
+
+  function chSetBoard(key, manual) {
+    if (key !== 'company') key = 'individual';
+    chState.board = key;
+    if (manual) chState.touchedBoard = true;
+    chApplyBoard();
+    chSavePrefs();
+  }
+
+  function chSyncOpenToDom() {
+    for (var i = 1; i <= 5; i++) {
+      var d = $('ch-s' + i);
+      if (d) d.open = chState.open[i] === true;
+    }
+  }
+
+  function chJumpToStep(no) {
+    var d = $('ch-s' + no);
+    if (!d) return;
+    chState.open[no] = true; d.open = true; chSavePrefs();
+    setTimeout(function () { scrollToId(d.id); }, 30);
+  }
+
+  function initChangeModule() {
+    var view = $('changeView');
+    if (!view) return;
+
+    // 读取勾选进度（白名单 + 布尔校验，脏数据不崩）
+    var rawD = safeGet(CH_KEY_DONE);
+    if (rawD) {
+      try {
+        var pd = JSON.parse(rawD);
+        if (chIsPlainObj(pd)) {
+          var clean = { individual: {}, company: {} };
+          ['individual', 'company'].forEach(function (b) {
+            if (chIsPlainObj(pd[b])) { for (var i = 1; i <= 5; i++) if (pd[b][i] === true) clean[b][i] = true; }
+          });
+          chState.done = clean;
+        }
+      } catch (e) { /* 忽略脏数据 */ }
+    }
+
+    // 读取偏好（主体/省份/展开状态/所选事项；白名单校验）
+    var rawP = safeGet(CH_KEY_PREFS);
+    var prefs = null;
+    if (rawP) {
+      try { var p = JSON.parse(rawP); if (chIsPlainObj(p)) prefs = p; } catch (e) { prefs = null; }
+    }
+    if (prefs) {
+      if (prefs.board === 'individual' || prefs.board === 'company') chState.board = prefs.board;
+      if (typeof prefs.prov === 'string' && (prefs.prov === '' || AN_PROVS.some(function (x) { return x.name === prefs.prov; }))) chState.prov = prefs.prov;
+      chState.touchedBoard = !!prefs.touchedBoard;
+      if (Array.isArray(prefs.items)) chState.items = chSanitizeItems(prefs.items);
+      if (chIsPlainObj(prefs.open)) {
+        for (var n = 1; n <= 5; n++) chState.open[n] = prefs.open[n] === true;
+        if (!chState.open[1] && !chState.open[2] && !chState.open[3] && !chState.open[4] && !chState.open[5]) chState.open[1] = true;
+      }
+    } else {
+      // 首次访问：跟随 01 注册执照选的主体
+      chState.board = state.license === 'company' ? 'company' : 'individual';
+    }
+
+    // 省份下拉
+    var sel = $('chProvSelect');
+    if (sel) {
+      AN_PROVS.forEach(function (pr) {
+        var o = document.createElement('option');
+        o.value = pr.name; o.textContent = pr.name;
+        sel.appendChild(o);
+      });
+      sel.value = chState.prov;
+      sel.addEventListener('change', function () {
+        chState.prov = sel.value;
+        chSavePrefs();
+        chUpdateProvLinks();
+      });
+    }
+
+    // 步骤展开/收起记忆
+    var card = $('ch-steps-card');
+    if (card) {
+      card.addEventListener('toggle', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-step')) {
+          chState.open[e.target.getAttribute('data-step')] = e.target.open === true;
+          chSavePrefs();
+        }
+      }, true);
+    }
+
+    // 页内事件委托
+    view.addEventListener('click', function (e) {
+      var t = e.target;
+      var bBtn = t.closest && t.closest('[data-ch-board]');
+      if (bBtn) { chSetBoard(bBtn.getAttribute('data-ch-board'), true); return; }
+      var actBtn = t.closest && t.closest('[data-ch-act]');
+      if (actBtn) {
+        var isExp = actBtn.getAttribute('data-ch-act') === 'expand';
+        for (var i = 1; i <= 5; i++) chState.open[i] = isExp;
+        chSavePrefs();
+        chSyncOpenToDom();
+        return;
+      }
+      var jump = t.closest && t.closest('[data-ch-jump]');
+      if (jump) {
+        e.preventDefault();
+        chJumpToStep(jump.getAttribute('data-ch-jump'));
+        return;
+      }
+      var pickGo = t.closest && t.closest('#chPickGo');
+      if (pickGo) { e.preventDefault(); chJumpToStep(1); return; }
+      var backTop = t.closest && t.closest('#chBackTop');
+      if (backTop) { e.preventDefault(); scrollToId('ch-start'); return; }
+      // 事项多选开关
+      var itemBtn = t.closest && t.closest('[data-ch-item-btn]');
+      if (itemBtn) {
+        var it = itemBtn.getAttribute('data-ch-item-btn');
+        if (CH_ORDER.indexOf(it) >= 0) {
+          var idx = chState.items.indexOf(it);
+          if (idx >= 0) chState.items.splice(idx, 1);
+          else chState.items.push(it);
+          chApplyItems();
+          chSavePrefs();
+        }
+        return;
+      }
+      // 引导条 / 已选下方的「＋ 加一项」
+      var addBtn = t.closest && t.closest('[data-ch-add-item]');
+      if (addBtn) {
+        var ak = addBtn.getAttribute('data-ch-add-item');
+        if (CH_ORDER.indexOf(ak) >= 0 && chState.items.indexOf(ak) < 0 && chAllowedItem(ak)) {
+          chState.items.push(ak);
+          chApplyItems();
+          chSavePrefs();
+        }
+        return;
+      }
+      var doneBtn = t.closest && t.closest('.an-done-btn');
+      if (doneBtn) {
+        var st = doneBtn.getAttribute('data-step'), bk = chBucket();
+        bk[st] = bk[st] === true ? false : true;
+        chSaveDone();
+        chSyncDoneUI();
+        return;
+      }
+      var go03 = t.closest && t.closest('[data-ch-go03]');
+      if (go03) {
+        setTfBoard(chState.board);
+        switchModule('tax-filing', { history: 'push' });
+        toast('已跳到 03 税务申报（' + (chState.board === 'individual' ? '个体户' : '公司') + '）');
+        return;
+      }
+      var shot = t.closest && t.closest('figure.tr-shot img');
+      if (shot) {
+        openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), shot.getAttribute('data-hd'), shot.naturalWidth, shot.naturalHeight);
+      }
+    });
+
+    chState.initialized = true;
+    chApplyBoard();
+    chUpdateProvLinks();
+    chSyncOpenToDom();
+  }
+
   /* ---------- 事件绑定 ---------- */
   function bindEvents() {
     qa('[data-module-tab]').forEach(function (btn) {
@@ -2018,7 +2498,7 @@
       setRegLicense(card.getAttribute('data-license-card'));
     });
 
-    ['regView', 'taxRegView', 'annualReportView', 'openingView'].forEach(function (vid) {
+    ['regView', 'taxRegView', 'annualReportView', 'openingView', 'changeView'].forEach(function (vid) {
       var v = $(vid);
       if (!v) return;
       var hover = function (e) {
@@ -2324,6 +2804,7 @@
     setTfBoard(state.tfBoard);
     initAnnualModule();
     initOpeningModule();
+    initChangeModule();
     bindEvents();
     setupRegNav();
     setupTfNav();
@@ -2351,6 +2832,8 @@
       getAnnualState: function () { return { mode: anState.mode, board: anState.board, prov: anState.prov }; },
       setOpeningBoard: function (k) { opSetBoard(k, true); },
       getOpeningState: function () { return { board: opState.board, prov: opState.prov, done: opState.done }; },
+      setChangeBoard: function (k) { chSetBoard(k, true); },
+      getChangeState: function () { return { board: chState.board, prov: chState.prov, items: chState.items.slice(), done: chState.done }; },
       getProfile: function () { return effectiveProfile(state.license); }
     };
   }

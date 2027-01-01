@@ -7,6 +7,7 @@ node tests/verify-all.js            # 税务计算引擎与主回归（默认组
 node tests/verify-modules-v31.js    # 多板块、注册向导、按月 12 格、冻结、超限、文案、PDF、手机端
 node tests/verify-taxreg-v32.js     # 02 税务登记专项：默认个体户、21 处截图、切换公司、折叠、放大、页内导航、打印、手机端
 node tests/verify-opening-v40.js    # 05 开票业务专项：点亮、5 步与主体切换、省份联动、链接合规、投毒、与 04 隔离、跳 03、高清灯箱、多端
+node tests/verify-change-v41.js     # 06 执照信息变更专项：点亮、5 步与主体切换、未选引导/多选合并/取消回退、合并材料清单、模板下载、省份联动、投毒、与 04/05 隔离、跳 03、打印、高清灯箱、多端
 node tests/verify-online-v31.js     # 线上 WorkBuddy 链接冒烟（需联网；含 02 板块截图加载）
 node tests/verify-ghpages.js        # GitHub Pages 线上冒烟（需联网；含 02 板块截图加载）
 ```

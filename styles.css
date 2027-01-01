@@ -2280,3 +2280,100 @@ table.a4-tbl th { font-weight: 700; text-align: center; width: 23%; }
   #openingView .op-quick-wrap { margin-left: 0; }
   #openingView .op-quick-prov { max-width: 46vw; }
 }
+
+/* ===== v4.1 执照信息变更板块样式 ===== */
+#changeView .an-select-card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 22px; padding: 20px 22px 14px; margin: 18px 0 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+#changeView .an-select-q { font-size: 13px; color: #6e6e73; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+#changeView .an-prog { display: inline-block; background: #eef4ff; color: #0a54c2; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+#changeView .an-subject-seg { border-top: 1px dashed #e5e5ea; padding-top: 16px; }
+#changeView .an-list { margin: 6px 0 10px; padding-left: 20px; }
+#changeView .an-list li { margin: 6px 0; line-height: 1.68; font-size: 14px; color: var(--ink); }
+#changeView .an-list li b { font-weight: 700; }
+#changeView .an-subfold { border: 1px solid var(--hairline); border-radius: 12px; margin-top: 12px; background: #fafafc; }
+#changeView .an-subfold summary { cursor: pointer; padding: 11px 14px; font-size: 13.5px; font-weight: 600; color: #0a54c2; list-style: none; display: flex; justify-content: space-between; }
+#changeView .an-subfold summary::-webkit-details-marker { display: none; }
+#changeView .an-subfold summary::after { content: '＋'; font-weight: 400; }
+#changeView .an-subfold[open] summary::after { content: '－'; }
+#changeView .an-subfold .an-subfold-in { padding: 0 12px 12px; }
+#changeView .an-scope { border-left: 3px solid #0a84ff; background: #f0f6ff; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.65; color: #333; margin-top: 12px; }
+#changeView .an-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+#changeView .an-nextrow, #changeView .an-nextrow-s1 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--hairline); }
+#changeView .an-nextrow-s1 { margin: 12px 0 4px; }
+#changeView .an-nextrow-s1 .btn-blue { width: 100%; text-align: center; padding: 11px 14px; font-size: 14px; }
+#changeView .an-nextrow-s1 .btn-blue[hidden] { display: none; }
+#changeView .btn-blue { background: #0a84ff; color: #fff; border: 0; border-radius: 11px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-block; text-decoration: none; }
+#changeView .btn-soon { background: #e8e8ed; color: #86868b; border: 0; border-radius: 11px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: not-allowed; }
+#changeView .an-backtop-row { text-align: center; padding: 14px 0 4px; }
+#changeView .an-backtop-link { display: inline-block; font-size: 13.5px; color: #0a54c2; text-decoration: none; padding: 8px 16px; border-radius: 999px; background: #f2f7ff; cursor: pointer; }
+#changeView .an-prov-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #f7f9fc; border: 1px solid #e6ecf5; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 12.8px; }
+#changeView .an-prov-row select { border: 1px solid #c6d6ec; border-radius: 8px; padding: 6px 12px; font-size: 13.5px; background: #fff; color: #1d1d1f; font-family: inherit; }
+#changeView .an-linkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #f7faff; border: 1px solid #e2eeff; border-radius: 11px; padding: 9px 12px; margin: 0 0 12px; }
+#changeView .tr-step-body .an-linkbar { margin-top: 2px; }
+#changeView .an-linkbar-lb { font-size: 12px; color: #6e6e73; font-weight: 600; }
+#changeView .an-ext-link { display: inline-block; background: #fff; color: #0a54c2; text-decoration: none; font-size: 12.8px; font-weight: 600; border: 1px solid #cfe3ff; border-radius: 8px; padding: 5px 11px; }
+#changeView .an-ext-link:hover { background: #eaf4ff; text-decoration: underline; }
+#changeView .an-form-dl { display: inline-block; background: #fff; color: #0a54c2; border: 1px solid #b7d7ff; border-radius: 9px; padding: 7px 11px; font-size: 12.8px; font-weight: 600; text-decoration: none; margin: 4px 6px 4px 0; }
+#changeView .an-form-dl:hover { background: #eaf4ff; }
+#changeView .an-form-note { font-size: 12px; color: #6e6e73; margin: 8px 0 0; line-height: 1.6; }
+#changeView figure.tr-shot img { cursor: zoom-in; }
+#changeView .tr-step { scroll-margin-top: 20px; }
+
+/* 06 事项选择区（醒目版）+ 可多选 */
+#changeView .an-pickbox { background: #f1f7ff; border: 1.5px solid #9cc4ff; border-left: 5px solid #0a6cff; border-radius: 14px; padding: 12px 14px 11px; margin: 4px 0 2px; box-shadow: 0 2px 10px rgba(10,108,255,0.08); }
+#changeView .an-pickbox-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-bottom: 9px; }
+#changeView .an-pickbox-title { font-size: 15px; font-weight: 700; color: #0a3f99; }
+#changeView .an-pickbox-badge { display: inline-block; background: #0a6cff; color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-left: 5px; vertical-align: 2px; letter-spacing: .5px; }
+#changeView .an-pickbox-sub { font-size: 12.5px; color: #4a5568; line-height: 1.5; }
+#changeView .an-item-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 2px; }
+#changeView .an-chip { border: 1px solid #aebfd6; background: #fff; color: #1d1d1f; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; line-height: 1.4; cursor: pointer; font-family: inherit; white-space: nowrap; font-weight: 500; }
+#changeView .an-chip:hover { background: #eaf4ff; border-color: #7fb2ff; color: #0a54c2; }
+#changeView .an-chip::before { content: '＋ '; font-weight: 700; }
+#changeView .an-chip.active::before { content: '✓ '; }
+#changeView .an-chip.active { background: #0a6cff; border-color: #0a6cff; color: #fff; font-weight: 700; box-shadow: 0 1px 4px rgba(10,108,255,.35); }
+#changeView .an-chip[hidden] { display: none; }
+#changeView .an-item-hint { font-size: 12px; color: #6e6e73; margin: 8px 0 0; line-height: 1.5; }
+#changeView .an-pick-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed #b8d4fb; }
+#changeView .an-pick-sum { font-size: 12.8px; color: #5b6577; line-height: 1.5; flex: 1 1 200px; }
+#changeView .an-pick-sum.is-on { color: #0a3f99; font-weight: 700; }
+#changeView .an-pick-go { flex: 0 0 auto; background: #0a6cff; color: #fff; border: 0; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+#changeView .an-pick-go:hover { background: #0958d6; }
+
+/* 未选时的点选引导条 */
+#changeView .an-quickpick { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; background: #fff8e6; border: 1px dashed #e8b54f; border-radius: 11px; padding: 9px 12px; margin: 8px 0 12px; }
+#changeView .an-quickpick-lb { font-size: 12.8px; color: #7a5300; font-weight: 700; line-height: 1.5; }
+#changeView .an-quickpick-btns { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+#changeView .an-quickpick .an-chip { background: #fff; border-color: #e0ac41; color: #7a5300; padding: 5px 12px; font-size: 12.8px; }
+#changeView .an-quickpick .an-chip:hover { background: #ffefc9; border-color: #d1951c; color: #7a5300; }
+#changeView .an-empty-note { font-size: 12.6px; color: #5b6577; margin: 8px 0 0; line-height: 1.65; }
+
+/* 已选事项后「还想加一项」 */
+#changeView .an-inline-add { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 4px; padding: 9px 11px; background: #f7faff; border: 1px dashed #a9cbff; border-radius: 11px; }
+#changeView .an-inline-add[hidden] { display: none; }
+#changeView .an-inline-lb { font-size: 12.8px; color: #0a3f99; font-weight: 700; line-height: 1.5; }
+#changeView .an-inline-add .an-chip { padding: 5px 12px; font-size: 12.8px; }
+
+/* 多选合并（第 1 / 2 步） */
+#changeView .an-multi-head { background: #eaf3ff; border-left: 4px solid #0a6cff; border-radius: 8px; padding: 9px 12px; font-size: 13.5px; line-height: 1.65; color: #1d1d1f; margin: 2px 0 10px; }
+#changeView .an-multi-item { margin: 0 0 9px; }
+#changeView .an-multi-item p { margin: 0 0 4px; }
+#changeView .an-multi-item .an-multi-t { font-weight: 700; color: #0a3f99; font-size: 13.8px; }
+#changeView .an-mat-cov { display: inline-block; margin-left: 6px; font-size: 11.5px; font-weight: 600; color: #0a54c2; background: #eaf3ff; border-radius: 999px; padding: 0 7px; vertical-align: 1px; white-space: nowrap; }
+#changeView .an-multi-sub { font-size: 13px; color: #0a3f99; margin: 10px 0 6px; }
+
+@media (max-width: 720px) {
+  #changeView .an-select-card { border-radius: 18px; padding: 16px 14px 10px; }
+  #changeView .an-subject-seg { grid-template-columns: 1fr !important; }
+  #changeView .an-subject-seg .seg-btn { min-height: 56px !important; }
+  #changeView .an-linkbar { padding: 8px 10px; }
+  #changeView .an-ext-link { font-size: 12px; padding: 5px 9px; }
+  #changeView .an-prov-row select { flex: 1; min-width: 140px; }
+  #changeView .tr-step { scroll-margin-top: 14px; }
+  #changeView .an-pickbox { padding: 11px 11px 10px; }
+  #changeView .an-pickbox-title { font-size: 14.5px; }
+  #changeView .an-chip { padding: 7px 12px; font-size: 13px; }
+  #changeView .an-pick-foot { flex-direction: column; align-items: stretch; }
+  #changeView .an-pick-sum { flex: 0 0 auto; }
+  #changeView .an-pick-go { width: 100%; padding: 10px 12px; font-size: 13.5px; }
+  #changeView .an-quickpick { padding: 8px 10px; }
+  #changeView .an-mat-cov { margin-left: 0; margin-top: 4px; display: table; }
+}

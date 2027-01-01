@@ -63,7 +63,7 @@
   </div>
   <div class="home-wrap">
     <div class="home-grid" id="homeGrid"></div>
-    <p class="home-foot">注册执照、税务登记、税务申报、工商年报、开票业务与税务计算可直接使用；06–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
+    <p class="home-foot">注册执照、税务登记、税务申报、工商年报、开票业务、执照信息变更与税务计算可直接使用；07 注销执照即将上线。</p>
   </div>
 </section>
 
@@ -1919,6 +1919,476 @@
   </div>
 </section>
 
+<!-- ======================= 06 执照信息变更板块（v4.1 正式版） ======================= -->
+<section class="module-view" id="changeView" data-module-view="biz-change" aria-label="执照信息变更板块" hidden>
+
+  <header class="tr-hero">
+    <p class="eyebrow">开店到经营全流程 · 执照信息变更</p>
+    <h1>执照信息变更，5 步改好</h1>
+    <p class="tr-lead">执照上的名称、地址、经营范围、负责人<span data-ch-board-only="company">、股东、注册资本</span>变了，先在<b>市场监管</b>的登记系统办变更、换新执照，再同步<b>税务、银行、许可证</b>。</p>
+    <div class="an-scope"><b>适用范围：</b>只做国内生意的小规模个体户和小规模有限公司。<b>做出口、外贸业务的企业不适用本页</b>，建议直接找会计公司或代账公司处理。<br><b>特殊行业</b>（食品经营、烟草零售、道路运输等）许可证变更，建议找代办或会计公司；执照被吊销、股权或债务有纠纷等复杂情况，先咨询会计公司或律师。</div>
+  </header>
+
+  <div class="tr-wrap ch-wrap">
+
+    <span id="ch-start" class="an-top-anchor"></span>
+    <div class="an-select-card" id="ch-select">
+      <div class="an-prov-row">
+        <label for="chProvSelect"><b>执照登记省份</b>（选好后，下面「本省电子税务局」等链接自动跟着变）：</label>
+        <select id="chProvSelect"><option value="">全国入口（暂不选省）</option></select>
+      </div>
+
+      <p class="an-select-q"><span>第一步：你的执照是哪种主体？</span><span class="an-prog" id="chProg">个体户进度：已办 0 / 5 步</span></p>
+      <div class="segment tr-subject-seg an-subject-seg" role="group" aria-label="选择主体查看变更说明" style="padding-top:0;border-top:0;margin-bottom:14px;">
+        <button type="button" class="seg-btn active" data-ch-board="individual" aria-pressed="true">
+          <span class="tr-seg-t">个体工商户</span>
+          <span class="tr-seg-d">不用股东会 · 经营者本人就能办</span>
+        </button>
+        <button type="button" class="seg-btn" data-ch-board="company" aria-pressed="false">
+          <span class="tr-seg-t">有限公司</span>
+          <span class="tr-seg-d">股东会决议 + 章程修正案 · 可走变更「一件事」</span>
+        </button>
+      </div>
+
+      <div class="an-pickbox" id="ch-pickbox">
+        <div class="an-pickbox-head">
+          <span class="an-pickbox-title">第二步：这次要改哪些事项？<span class="an-pickbox-badge">可多选</span></span>
+          <span class="an-pickbox-sub">想同时改几项就点几项，比如「改名称 + 改地址」一起选。</span>
+        </div>
+        <div class="an-item-row" role="group" aria-label="选择本次变更事项（可多选）">
+          <button type="button" class="an-chip" data-ch-item-btn="name" aria-pressed="false">改名称</button>
+          <button type="button" class="an-chip" data-ch-item-btn="addr" aria-pressed="false">改地址</button>
+          <button type="button" class="an-chip" data-ch-item-btn="scope" aria-pressed="false">改经营范围</button>
+          <button type="button" class="an-chip" data-ch-item-btn="person" aria-pressed="false">换负责人</button>
+          <button type="button" class="an-chip" data-ch-item-btn="shareholder" aria-pressed="false">换股东</button>
+          <button type="button" class="an-chip" data-ch-item-btn="capital" aria-pressed="false">改注册资本</button>
+        </div>
+        <p class="an-item-hint" data-ch-board-only="individual">个体户没有股东和注册资本：「换股东 / 改注册资本」两项切到「有限公司」后显示。</p>
+        <div class="an-pick-foot">
+          <span class="an-pick-sum" id="chPickSummary">还没选事项：点上面按钮选你要改的（可多选）</span>
+          <button type="button" class="an-pick-go" id="chPickGo">去下面选事项 ↓</button>
+        </div>
+      </div>
+
+      <div class="tr-stepnav" role="group" aria-label="跳到某一步" style="margin-top:12px;">
+        <a href="#ch-s1" data-ch-jump="1">1 判断改什么</a>
+        <a href="#ch-s2" data-ch-jump="2">2 备材料开决议</a>
+        <a href="#ch-s3" data-ch-jump="3">3 网上填报签名</a>
+        <a href="#ch-s4" data-ch-jump="4">4 换新执照</a>
+        <a href="#ch-s5" data-ch-jump="5">5 连锁更新</a>
+      </div>
+    </div>
+
+    <!-- 只显示当前主体自己的要点，不再混排另一主体内容 -->
+    <section class="card tr-fold" id="ch-diff">
+      <details>
+        <summary><span><strong>先看关键点</strong><small>三句话记住你这个主体的变更</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner" data-ch-board-only="individual">
+          <ul>
+            <li><b>个体户更简单：</b>没有股东会、章程、注册资本；改名称、经营场所、经营范围，经营者本人实名就能办。</li>
+            <li><b>换老板＝变更经营者：</b>不能私下转手，要办变更登记——先清税、新老经营者共签承诺书、交新经营者身份证；家庭经营且成员已备案的内部换人，只要申请书＋新经营者身份证。</li>
+            <li><b>改完要同步：</b>税务、银行、许可证都要跟着改；变更登记多数地区可在政务网 / 登记系统全程网办，联办入口看本省政务服务网。</li>
+          </ul>
+        </div>
+        <div class="tr-fold-inner" data-ch-board-only="company" hidden>
+          <ul>
+            <li><b>公司要开会改章程：</b>改名称、住所、经营范围、法定代表人、注册资本、股东，基本都要<b>股东会决议</b>（代表 2/3 以上表决权股东签）＋<b>章程修正案</b>。</li>
+            <li><b>增减资、换股东要多交：</b>股东会决议、章程修正案和<b>股东名册</b>；自然人股东转股权<b>先申报个税、再办变更</b>（先税后证）。</li>
+            <li><b>改完用「企业信息变更一件事」：</b>在政务网勾选印章、税务、社保、公积金、银行预约，一次联办；没有联办入口就按第 5 步逐项改。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <div class="card tr-card tr-steps-card" id="ch-steps-card">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">照着做</p><h2 id="chStepsTitle">5 步改完营业执照</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" type="button" id="chExpand" data-ch-act="expand">全部展开</button><button class="tr-textbtn" type="button" id="chCollapse" data-ch-act="collapse">全部收起</button></div>
+      </div>
+
+      <!-- 第 1 步 -->
+      <details class="tr-step" id="ch-s1" data-step="1" open>
+        <summary><span class="tr-step-no">1</span><span class="tr-step-t"><strong>先对号：你要改的是哪一项？</strong><small>改什么 → 要什么材料 → 要不要开会</small></span><span class="tr-step-tags"><span class="tr-tag">约 2 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" href="https://dj.samr.gov.cn/" target="_blank" rel="noopener noreferrer">全国经营主体登记注册服务网 ↗</a>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+          </div>
+
+          <!-- 还没选事项：直接在这里点选（可多选） -->
+          <div data-ch-item="none">
+            <div class="an-quickpick" role="group" aria-label="点选要改的事项（可多选）">
+              <span class="an-quickpick-lb">👇 你要改哪项？直接点下面按钮选（可多选，比如「改名称 + 改地址」一起点）：</span>
+              <span class="an-quickpick-btns">
+                <button type="button" class="an-chip an-chip-add" data-ch-add-item="name">改名称</button>
+                <button type="button" class="an-chip an-chip-add" data-ch-add-item="addr">改地址</button>
+                <button type="button" class="an-chip an-chip-add" data-ch-add-item="scope">改经营范围</button>
+                <button type="button" class="an-chip an-chip-add" data-ch-add-item="person">换负责人</button>
+                <button type="button" class="an-chip an-chip-add" data-ch-add-item="shareholder">换股东</button>
+                <button type="button" class="an-chip an-chip-add" data-ch-add-item="capital">改注册资本</button>
+              </span>
+            </div>
+            <p class="an-empty-note">选好后这里会显示对应事项的流程要点；选多项会合并显示。第 2 步会列出要准备的材料清单，重复的材料只列一份。</p>
+          </div>
+
+          <!-- 单项聚焦（只显示所选事项） -->
+          <div data-ch-item="name" hidden>
+            <p><b>你要改的是「名称」。</b>顺序：先在登记系统做<b>名称自主申报</b>（查重、选字号）→ 备材料（第 2 步）→ 网上提交变更 + 实名签名 → 领新照 → <b>重刻公章</b>，并同步银行、税务、商标、平台。</p>
+            <div class="tr-tip"><b>记三点：</b>① 名称变了，<b>统一社会信用代码和成立日期不变</b>；② <span data-ch-board-only="individual">个体户名称要带「（个体工商户）」字样（也可以不起名称）；</span><span data-ch-board-only="company" hidden>公司名称一般由「行政区划 + 字号 + 行业 + 有限公司」组成，变更前也要先自主申报查重；</span>③ 经营范围有前置许可的（如食品、烟草），先按许可要求办，再变更执照名称。</div>
+          </div>
+          <div data-ch-item="addr" hidden>
+            <p><b>你要改的是「地址 / 经营场所」。</b>同区搬：直接申请<span data-ch-board-only="individual">经营场所</span><span data-ch-board-only="company" hidden>住所</span>变更；<b>跨区 / 跨省搬</b>：直接向<b>迁入地</b>登记机关申请「迁移 + 变更」一次办，迁出地 30 日内移交档案，不用自己跑迁出地。</p>
+            <div class="tr-tip"><b>顺序：</b>先确认新地址能登记（房产证＋租赁合同；住宅改经营要经有利害关系业主一致同意）→ 网上提交 → 换照 → 税务、银行、许可证地址跟着改；因「地址联系不上」被列经营异常的，变更地址后再申请移出。</div>
+          </div>
+          <div data-ch-item="scope" hidden>
+            <p><b>你要改的是「经营范围」。</b>在系统里搜关键词勾<b>规范条目</b>；新增<b>许可项目</b>（食品、烟草、道路运输等）要先取得许可证或批准文件，再变更执照。</p>
+            <div class="tr-tip"><b>提示：</b>只做一般项目（卖货、餐饮服务、设计咨询等）可以直接加；许可项目没证别硬勾；减项随时能办。</div>
+          </div>
+          <div data-ch-item="person" hidden>
+            <p data-ch-board-only="individual"><b>你要改的是「经营者」（换老板）。</b>个体户可以直接申请<b>变更经营者</b>，不用注销重开：<b>先清税</b> → 新老经营者共签承诺书 → 提交 → 换照；成立日期和统一社会信用代码延续。家庭经营且成员已备案的内部换人，只要申请书＋新经营者身份证。</p>
+            <p data-ch-board-only="company" hidden><b>你要改的是「法定代表人」。</b>按章程开股东会（代表 2/3 以上表决权）作出<b>任免决议</b> → 新法代身份证明＋任免职文件（申请书由<b>新任</b>法代签）→ 网上提交 → 换照；随后改银行印鉴、电子税务局、电子执照授权。</p>
+          </div>
+          <div data-ch-item="shareholder" hidden>
+            <p><b>你要改的是「股东」（股权转让 / 新股东加入 / 股东退出）。</b>2026 新规不再交股权转让协议，改交<b>股东名册</b>＋新股东身份证明；自然人股东转让<b>先申报个税、再变更</b>（先税后证）。</p>
+            <div class="tr-tip"><b>较复杂，建议找会计公司：</b>涉及个税、印花税和申报顺序，转让价明显偏低又无正当理由会被核定；继承、法院判决划转的还要公证文书或生效裁判。</div>
+          </div>
+          <div data-ch-item="capital" hidden>
+            <p><b>你要改的是「注册资本」（增资或减资）。</b><b>增资：</b>股东会决议＋章程修正案＋股东名册，写清新增出资的金额、方式、缴付期限（5 年内缴足）。</p>
+            <p><b>减资较复杂，建议找会计公司：</b>普通减资要通知债权人并公告，<b>公告满 45 日后</b>才能申请变更；只有弥补亏损的简易减资不用等 45 日。</p>
+            <div class="tr-tip"><b>别忘了：</b>2024-06-30 前设立的公司，剩余认缴期限自 2027-07-01 起超过 5 年的，要在 <b>2027-06-30 前</b>调到 5 年内（只调期限走备案，不一定减资）。</div>
+          </div>
+
+          <!-- 多选合并：同时改 2 项及以上 -->
+          <div data-ch-item="multi" hidden>
+            <div class="an-multi-head" id="chMultiHead"></div>
+            <div id="chMultiItems"></div>
+            <div class="tr-warn"><b>30 天红线：</b>变更事项应当自作出决议、决定，或法定变更事项发生之日起 <b>30 日内</b>申请变更登记；多项变更<b>一并申请</b>，别拖到影响开票、投标、贷款或平台审核。</div>
+          </div>
+
+          <div class="an-inline-add" id="chInlineAdd" hidden></div>
+
+          <div class="tr-shots one" data-ch-board-only="company">
+            <figure class="tr-shot"><img src="assets/change/s1-items.jpg" data-hd="assets/hd/change/s1-items.webp" decoding="async" alt="变更登记选择变更事项界面示意：名称、住所、经营范围、法定代表人、注册资本、股东等可多选"><figcaption><b>变更事项可多选：</b>红框勾选本次要改的事项（如图中「名称 + 经营范围」），系统自动生成对应的申请书和材料清单（界面示意图）</figcaption></figure>
+          </div>
+          <div class="an-nextrow an-nextrow-s1">
+            <button type="button" class="btn-blue" id="chS1Next" data-ch-jump="2">下一步：看备材料（第 2 步）↓</button>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="1">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 2 步 -->
+      <details class="tr-step" id="ch-s2" data-step="2">
+        <summary><span class="tr-step-no">2</span><span class="tr-step-t"><strong>备材料、开好决议</strong><small>2026 新规简化了材料；按你选的事项备齐</small></span><span class="tr-step-tags"><span class="tr-tag">约 10 分钟</span><span class="tr-tag must">最关键</span></span></summary>
+        <div class="tr-step-body">
+
+          <!-- 还没选事项 -->
+          <div data-ch-item="none">
+            <div class="tr-tip"><b>还没选事项：</b>请先在顶部「第二步：这次要改哪些事项？」或第 1 步里点选要改的事项（可多选）；选好后这里会列出要准备的材料，重复的材料自动合并只列一份。</div>
+          </div>
+
+          <!-- 单项材料（只显示所选事项） -->
+          <div data-ch-item="name" hidden>
+            <table class="tr-mini">
+              <tr><th style="width:30%">材料</th><td><b>怎么来</b></td></tr>
+              <tr><th>新名称</th><td>先在登记系统做名称自主申报 / 查重<span data-ch-board-only="individual">（名称带「（个体工商户）」字样）</span>。</td></tr>
+              <tr><th>申请书</th><td>系统自动生成，不用盖章<span data-ch-board-only="individual">，换经营者由变更后经营者签署</span>。</td></tr>
+              <tr data-ch-board-only="company"><th>股东会决议 + 章程修正案</th><td>代表 2/3 以上表决权股东签署股东会决议；章程中名称条款同步修改（系统可自动生成修正案）。</td></tr>
+            </table>
+            <div class="tr-tip">名称核准后别忘了重刻公章，并改银行、税务、商标、平台（见第 5 步）。</div>
+          </div>
+          <div data-ch-item="addr" hidden>
+            <table class="tr-mini">
+              <tr><th style="width:30%">情形</th><td><b>要准备的材料</b></td></tr>
+              <tr><th>同区（同一登记机关）</th><td>变更后住所 / 经营场所使用证明：房产证＋租赁合同（住宅改经营要经有利害关系业主一致同意）；纯网店用网络经营场所证明。</td></tr>
+              <tr><th>跨区 / 跨省</th><td>向迁入地登记机关申请「迁移 + 变更」一次办：迁移申请书＋变更登记材料；迁出地 30 日内移交档案，不用自己跑。</td></tr>
+              <tr data-ch-board-only="company"><th>公司另需</th><td>涉及章程住所条款修改：章程修正案＋股东会决议。</td></tr>
+            </table>
+            <div class="tr-tip"><b>迁前先做税务预检：</b>政务网「迁移登记一件事」专区可查有无未办结涉税事项；有欠税 / 未申报的先办结。</div>
+          </div>
+          <div data-ch-item="scope" hidden>
+            <table class="tr-mini">
+              <tr><th style="width:30%">材料</th><td><b>怎么来</b></td></tr>
+              <tr><th>变更后经营范围</th><td>在系统里搜关键词勾规范条目。</td></tr>
+              <tr><th>许可证 / 批准文件</th><td>新增<b>许可项目</b>的，先取得许可证或批准文件，变更时上传复印件（能共享的免交）。</td></tr>
+              <tr data-ch-board-only="company"><th>公司另需</th><td>涉及章程经营范围条款修改：章程修正案＋股东会决议。</td></tr>
+            </table>
+            <div class="tr-tip">没证别硬勾许可项目；只减不加一般项目随时能办。</div>
+          </div>
+          <div data-ch-item="person" hidden>
+            <div data-ch-board-only="individual">
+              <table class="tr-mini">
+                <tr><th style="width:30%">情形</th><td><b>要准备的材料</b></td></tr>
+                <tr><th>换经营者</th><td>申请书＋<b>清税证明</b>（登记机关能共享到的免交纸质）＋新老经营者共同签署的承诺书＋新经营者身份证复印件。</td></tr>
+                <tr><th>家庭内部换人</th><td>家庭经营、且成员已在登记时备案的：只要申请书＋新经营者身份证。</td></tr>
+              </table>
+              <div class="tr-tip">个体户换经营者先结清税款、办完经营所得汇算清缴 / 清算申报；还要同时满足下面 6 个条件。</div>
+              <div class="tr-warn"><b>个体户换经营者还要同时满足 6 个条件：</b>① 已妥善处理债权债务和知识产权等财产权利；② 已结清税款、滞纳金，办完经营所得汇算清缴和清算申报，无未办结涉税事项；③ 已报上一年度年报（成立不满一年除外）；④ 未被列入经营异常名录或严重违法失信名单（或已移出）；⑤ 未被立案调查、行政强制，罚款等行政处罚已执行完毕；⑥ 未被冻结财产、限制登记（或已解除）。</div>
+              <div class="tr-tip"><b>换老板前先把账算清：</b>原店欠供应商的货款、顾客充的会员卡余额等债权债务，要在承诺书里写清楚，并由新老经营者书面约定好归谁；没约定清楚日后容易扯皮，拿不准问会计公司或律师。</div>
+            </div>
+            <div data-ch-board-only="company" hidden>
+              <table class="tr-mini">
+                <tr><th style="width:30%">材料</th><td><b>怎么来</b></td></tr>
+                <tr><th>申请书</th><td>由<b>新任</b>法定代表人签署。</td></tr>
+                <tr><th>新法代身份证明</th><td>新任法定代表人身份证复印件。</td></tr>
+                <tr><th>任免职材料</th><td>载明法定代表人任免职情况的材料（股东会决议 / 董事会决议等）；涉及章程修改的附章程修正案。</td></tr>
+              </table>
+              <div class="tr-tip">换法代后记得改银行印鉴、电子税务局和电子营业执照授权（见第 5 步）。</div>
+            </div>
+          </div>
+          <div data-ch-item="shareholder" hidden>
+            <table class="tr-mini">
+              <tr><th style="width:30%">材料</th><td><b>怎么来</b></td></tr>
+              <tr><th>股东名册（变更后）</th><td>载明变更后股东姓名 / 名称、出资额、出资方式、出资期限等（2026 新规要交）。</td></tr>
+              <tr><th>新股东身份证明</th><td>自然人：身份证复印件；新股东是单位：营业执照复印件等主体资格文件。</td></tr>
+              <tr><th>股东会决议 + 章程修正案</th><td>涉及章程股东及出资额修改（仅此修改的，免提交股东会表决材料）。</td></tr>
+              <tr><th>股权转让协议</th><td><b>不再提交</b>（自己留档即可）；继承 / 受遗赠或法院判决划转的，交公证文书或生效裁判文书。</td></tr>
+            </table>
+            <div class="tr-tip"><b>先税后证：</b>自然人转让方先申报个税（受让方代扣或自行申报），取得完税 / 纳税记录后再提交变更；双方还要申报产权转移书据印花税。较复杂，建议找会计公司。</div>
+            <div class="tr-warn"><b>转给股东以外的人：</b>先把转让数量、价格、付款方式和期限<b>书面通知其他股东</b>，其他股东在同等条件下有<b>优先购买权</b>（公司章程另有规定的按章程）；其他股东放弃优先购买后再办变更。拿不准先问会计公司或律师。</div>
+          </div>
+          <div data-ch-item="capital" hidden>
+            <table class="tr-mini">
+              <tr><th style="width:30%">情形</th><td><b>要准备的材料</b></td></tr>
+              <tr><th>增资</th><td>股东会决议＋章程修正案＋<b>股东名册</b>；写清新增认缴出资额、出资方式、缴付起止日期（5 年内缴足）；不按原出资比例认缴的，全体股东书面一致同意。</td></tr>
+              <tr><th>减资（普通）</th><td>股东会决议＋章程修正案＋<b>股东名册</b>＋资产负债表及财产清单＋债务清偿或担保情况说明＋公告（公示系统发的可免交）。</td></tr>
+              <tr><th>减资（弥补亏损）</th><td>简易减资：减资额不超过实缴出资额；不减股东出资义务、不得向股东分配；同样要股东会决议和公告。</td></tr>
+            </table>
+            <div class="tr-tip"><b>普通减资要等 45 日：</b>决议后 10 日内通知债权人、30 日内公告，<b>公告满 45 日后</b>才能申请变更。较复杂，建议找会计公司。</div>
+            <div class="tr-tip"><b>能不能只减我一个人的？</b>减资原则上按各股东出资比例<b>同比例</b>减少；想只减某一个人的出资，要全体股东另有约定并全体书面一致同意（章程另有规定的从其规定），否则窗口过不了。</div>
+          </div>
+
+          <!-- 多选：合并去重的一份材料清单（JS 按所选事项生成） -->
+          <div data-ch-item="multi" hidden>
+            <div class="tr-tip" id="chMultiTip"></div>
+            <div id="chMultiMats"></div>
+            <div id="chMultiWarns"></div>
+          </div>
+
+          <div class="tr-shots one" data-ch-board-only="company">
+            <figure class="tr-shot"><img src="assets/change/s2-mats.jpg" data-hd="assets/hd/change/s2-mats.webp" decoding="async" alt="变更登记上传材料清单示意：申请书自动生成，股东会决议、章程修正案、股东名册已上传"><figcaption><b>材料清单长这样：</b>申请书、章程修正案系统自动生成；决议、股东名册传签字版；能共享的不用传（界面示意图）</figcaption></figure>
+          </div>
+
+          <details class="an-subfold">
+            <summary>更多细节：住所证明 / 委托代办 / 材料怎么写（点开）</summary>
+            <div class="an-subfold-in">
+              <table class="tr-mini" data-ch-board-only="company">
+                <tr><th style="width:31%">情况</th><td><b>怎么办</b></td></tr>
+                <tr><th>股东会决议</th><td>写清会议时间地点、到会股东及表决权、表决事项，由<b>代表 2/3 以上表决权的股东签署</b>；一人公司由股东出书面决定。</td></tr>
+                <tr><th>章程修正案</th><td>只改对应条款（名称、地址、注册资本、股东、出资期限等）；系统可自动生成，由<b>法定代表人签名确认</b>。</td></tr>
+                <tr><th>存量公司认缴期限</th><td>2024-06-30 前设立、剩余认缴期限自 2027-07-01 起<b>超过 5 年</b>的，要在 2027-06-30 前调到 5 年内并写进章程；只调期限按备案，同时减资按变更。看章程或公示系统「股东及出资信息」。</td></tr>
+                <tr><th>2026 新规省 3 样</th><td>变更申请书<b>不用盖章</b>；股权转让<b>不再交协议</b>；董监高实名确认后<b>免任职文件</b>（<b>法代变更</b>仍要任免职文件）。</td></tr>
+                <tr><th>新股东是单位</th><td>交新股东主体资格文件（营业执照复印件等）；自然人股东交身份证；新股东也要实名认证。</td></tr>
+                <tr><th>住所证明</th><td>自有房产：房产证；租房：租赁合同＋房产证；住宅改经营要经有利害关系业主一致同意。</td></tr>
+                <tr><th>找人代办</th><td>经办人只能是法定代表人、登记联络员或代理机构（代理应通过全国经营主体登记代理人信息系统<b>表明代理身份</b>）；<b>实名扫脸和电子签名必须本人做</b>。</td></tr>
+                <tr><th>多项一起改</th><td>勾选多项<b>一次申请、一套材料</b>：申请书自动生成一份，决议 / 章程修正案 / 股东名册重复的只做一份（把几项写在一起）；跨区迁址可在迁移时同时改名称、经营范围等。</td></tr>
+              </table>
+              <table class="tr-mini" data-ch-board-only="individual" hidden>
+                <tr><th style="width:31%">情况</th><td><b>怎么办</b></td></tr>
+                <tr><th>申请书谁签</th><td>变更申请书由变更后的<b>经营者</b>签署；不用盖章。个体户不用决议、不用章程。</td></tr>
+                <tr><th>住所 / 经营场所证明</th><td>自有房产：房产证；租房：租赁合同＋房产证；住宅改经营要经有利害关系业主一致同意；纯网店用网络经营场所证明。</td></tr>
+                <tr><th>换经营者</th><td>先清税（结清税款、经营所得汇算清缴 / 清算申报），再交承诺书和新经营者身份证；6 个条件见上方红框。</td></tr>
+                <tr><th>家庭经营成员备案</th><td>交户口簿或结婚证等能说明亲属关系的材料＋参加经营的家庭成员身份证。</td></tr>
+                <tr><th>找人代办</th><td>经办人只能是经营者本人、登记联络员或代理机构（代理应通过全国经营主体登记代理人信息系统<b>表明代理身份</b>）；<b>实名扫脸和电子签名必须本人做</b>。</td></tr>
+                <tr><th>多项一起改</th><td>勾选多项<b>一次申请、一套材料</b>：申请书自动生成一份，决议 / 章程修正案 / 股东名册重复的只做一份（把几项写在一起）；跨区迁址可在迁移时同时改名称、经营范围等。</td></tr>
+              </table>
+            </div>
+          </details>
+          <details class="an-subfold">
+            <summary>参考模板下载（点开）</summary>
+            <div class="an-subfold-in">
+              <p data-ch-board-only="company">
+                <a class="an-form-dl" href="assets/change/forms/股东会决议_参考模板.docx" download="股东会决议_参考模板.docx">⬇ 股东会决议（公司变更用）参考模板 .docx</a>
+                <a class="an-form-dl" href="assets/change/forms/公司章程修正案_参考模板.docx" download="公司章程修正案_参考模板.docx">⬇ 公司章程修正案 参考模板 .docx</a>
+              </p>
+              <p data-ch-board-only="individual" hidden>
+                <a class="an-form-dl" href="assets/change/forms/个体工商户变更经营者承诺书_参考模板.docx" download="个体工商户变更经营者承诺书_参考模板.docx">⬇ 个体户变更经营者承诺书 参考模板 .docx</a>
+              </p>
+              <p class="an-form-note">以上是我们自己整理的参考文本，<b>不是市场监管部门制式表格</b>。正式办理时，申请书等材料格式以登记系统自动生成或当地窗口要求为准；下载后把横线处按实际改掉、删掉不用的条款再签字。</p>
+            </div>
+          </details>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="2">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 3 步 -->
+      <details class="tr-step" id="ch-s3" data-step="3">
+        <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>网上填变更申请，实名 + 电子签名</strong><small>跨区搬家只找迁入地，一次申请</small></span><span class="tr-step-tags"><span class="tr-tag">约 20–30 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" href="https://dj.samr.gov.cn/" target="_blank" rel="noopener noreferrer">全国经营主体登记注册服务网 ↗</a>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+            <a class="an-ext-link" href="https://gjzwfw.www.gov.cn/" target="_blank" rel="noopener noreferrer">国家政务服务平台 ↗</a>
+          </div>
+          <div class="tr-tip"><b>入口在哪：</b>本省政务服务网 / 市场监管网上登记系统，菜单一般叫「<b>营业执照变更（备案）</b>」「变更登记」或「变更专区」；手机可用本省政务 App 或小程序（部分省支持）。</div>
+          <ol class="an-list">
+            <li><b>登录：</b><span data-ch-board-only="company">公司用法定代表人 / 联络员 / 代理机构账号登录。</span><span data-ch-board-only="individual">个体户用<b>经营者本人</b>账号登录（换经营者用新经营者账号或按系统提示）。</span></li>
+            <li><b>选变更事项</b>（可多选）→ 系统自动生成申请书 → 填「变更后信息」，没改的栏目不用填。</li>
+            <li><b>传材料 → 实名 → 签名 → 提交：</b>系统能共享的不用传；本次变更涉及的相关人员按提示扫脸实名，用电子营业执照或政务 App 电子签名。</li>
+            <li><b>跨区 / 跨省搬家：</b>别在迁出地重复申请——直接向<b>迁入地</b>登记机关提交「迁移 + 变更」一次申请，迁入地发调档函、迁出地 30 日内移交档案，不用自己跑；迁前先在政务网「迁移登记一件事」专区做<b>税务预检</b>：<b>迁移不是注销，一般不用清税、也不用单独开清税证明</b>；没有欠税、未申报等未办结事项的，税务随迁移自动迁出迁入；有未办结事项的按提示先办完。</li>
+            <li><b>等审核：</b>材料齐全、符合法定形式的<b>当场登记</b>；不能当场登记的 3 个工作日内办完，情况复杂经批准可再延 3 个工作日。被退回看「驳回原因」改完重交。</li>
+          </ol>
+          <div class="tr-tip" data-ch-board-only="individual"><b>个体户提醒：</b>换经营者要新旧两位经营者都完成实名确认；变更后统一社会信用代码和成立日期不变，老店不用「注销重开」。</div>
+          <div class="tr-tip" data-ch-board-only="company" hidden><b>公司提醒：</b>变更申请书由<b>法定代表人</b>（换法代时由新任法代）签署；可在政务网「企业信息变更一件事」里一并勾选印章、税务、社保、公积金、银行预约，能联办的地方一次搞定。</div>
+          <div class="tr-tip" data-ch-item-tip="name" hidden><b>改名称：</b>先在登记系统做名称自主申报 / 查重，通过后再提交变更申请。</div>
+          <div class="tr-tip" data-ch-item-tip="addr" hidden><b>改地址：</b>跨区 / 跨省的在系统里选对迁入地，按「迁移 + 变更」一次办；迁前先做税务迁移预检。</div>
+          <div class="tr-tip" data-ch-item-tip="scope" hidden><b>改经营范围：</b>加许可项目的，先把许可证或批准文件拿到手，变更时上传。</div>
+          <div class="tr-tip" data-ch-item-tip="person" hidden><b>换负责人：</b><span data-ch-board-only="company">申请书和电子签名由<b>新任</b>法代完成。</span><span data-ch-board-only="individual" hidden>新老经营者都要实名确认。</span></div>
+          <div class="tr-tip" data-ch-item-tip="shareholder" hidden><b>换股东：</b>先完成个税申报 / 取得完税或纳税记录，再提交股东变更（先税后证）。</div>
+          <div class="tr-tip" data-ch-item-tip="capital" hidden><b>改注册资本：</b>增资可直接申请；减资（普通）要等公告满 45 日后再提交变更申请。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/change/s3-form.jpg" data-hd="assets/hd/change/s3-form.webp" decoding="async" alt="变更登记信息填报界面示意：变更后名称、住所、经营范围，跨辖区选择"><figcaption><b>只填要改的栏目：</b>没改的灰底自动带出；跨辖区迁址选「是」，系统带出迁入地登记机关（界面示意图）</figcaption></figure>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="3">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 4 步 -->
+      <details class="tr-step" id="ch-s4" data-step="4">
+        <summary><span class="tr-step-no">4</span><span class="tr-step-t"><strong>领新执照，核对新照信息</strong><small>电子执照自动更新；代码和成立日期不变</small></span><span class="tr-step-tags"><span class="tr-tag">约 1 天–3 个工作日</span></span></summary>
+        <div class="tr-step-body">
+          <p><b>核准后换发新执照：</b>电子营业执照自动更新（微信 / 支付宝搜「<b>电子营业执照</b>」小程序 → 下载或查看）；纸质执照选邮寄或到窗口领取。</p>
+          <div class="tr-tip"><b>核准前别停业：</b>变更申请审核期间，原营业执照仍然有效，照常经营、正常开票都不受影响；核准换照后再按第 5 步同步税务、银行和许可证。</div>
+          <ol class="an-list">
+            <li><b>核对新照：</b><span data-ch-board-only="individual">名称、经营场所、经营者、经营范围</span><span data-ch-board-only="company" hidden>名称、住所、法定代表人、经营范围、注册资本</span>；<b>统一社会信用代码、成立日期不变</b>。</li>
+            <li><b>旧纸质执照：</b>按当地要求交回；交不回可由登记机关通过公示系统公告作废，以系统 / 窗口提示为准。</li>
+            <li><b>查变更记录：</b>到国家企业信用信息公示系统搜自己，看变更信息是否已更新（刚核准可能有短暂延迟）。</li>
+            <li><b>重下电子执照：</b>重新进入小程序下载，授权、亮照都用新信息。</li>
+            <li><b>留好《变更登记通知书》：</b>办许可证、银行、权属变更等后续手续时可能用得上。</li>
+          </ol>
+          <div class="tr-tip"><b>拿到新照只算办完一半：</b>税务、银行、许可证、平台上的旧信息不会自己全改好，接着做第 5 步。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/change/s4-license.jpg" data-hd="assets/hd/change/s4-license.webp" decoding="async" alt="电子营业执照已更新与换发新执照示意：变更登记已核准"><figcaption><b>换照结果：</b>电子执照自动同步新信息，纸质新照邮寄或自取；同时核对新照信息（界面示意图）</figcaption></figure>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="4">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 5 步 -->
+      <details class="tr-step" id="ch-s5" data-step="5">
+        <summary><span class="tr-step-no">5</span><span class="tr-step-t"><strong>改完马上连锁更新：税务 → 银行 → 许可证 → 其他</strong><small>只改执照不改别的，开票、扣款、平台审核都会卡</small></span><span class="tr-step-tags"><span class="tr-tag">约 1 小时＋</span><span class="tr-tag must">必看</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+            <a class="an-ext-link" href="https://www.gsxt.gov.cn/index.html" target="_blank" rel="noopener noreferrer">国家企业信用信息公示系统 ↗</a>
+          </div>
+          <ol class="an-list">
+            <li><b>税务（最先改）：</b>登录电子税务局看「<b>一照一码户信息变更</b>」是否已同步；名称、负责人、地址、经营范围改了都要确认。跨区迁移由迁移专区推送，有未办结涉税事项先办完。<span data-ch-board-only="individual"><b>换经营者</b>：原经营者先做经营所得汇算清缴和清算申报，新经营者重新实名、绑定电子税务局。</span>发票抬头自动按新名称，开票前看一眼。</li>
+            <li><b>银行：</b>基本户 / 一般户信息变更（名称、负责人、地址、印鉴），带新执照、公章、负责人身份证等去开户行；名称或负责人变了要换印鉴。不改可能影响收款、扣税、贷款。</li>
+            <li><b>许可证 / 备案：</b>食品经营许可证、烟草专卖零售许可证、道路运输经营许可证等要和执照信息一致 → 按时办变更或重新申请；<span data-ch-board-only="individual"><b>个体户换经营者</b>：<b>原许可证</b>（食品经营、烟草零售等）符合条件（经营场所、许可范围没变、证仍在有效期内）的，可依法申请变更或延续，不用重办；</span>特殊行业建议找代办。</li>
+            <li><b>名称变更专属：</b>重刻公章 / 财务章 / 合同章 / 法人章（数电票不用发票专用章）——找<b>有资质的刻章点（公安备案的刻章企业）</b>，带新执照和负责人身份证，旧章按规定交回或自行封存作废，一套章费用各地不同（大概几百元）；商标到国家知识产权局商标局申请变更注册人名义 / 地址；公众号、小程序、网店主体资质、收款码、门头招牌、合同抬头都跟着换。</li>
+            <li data-ch-board-only="company"><b>社保 / 公积金 / 医保：</b>走「企业信息变更一件事」联办，或按当地入口单独改单位名称、地址、法代、银行账户。</li>
+          </ol>
+          <div class="tr-tip" data-ch-item-tip="name" hidden><b>改名别忘了：</b>重刻公章并换银行印鉴；商标向国家知识产权局商标局申请变更；公众号、小程序、网店主体资质、收款码、门头、合同抬头一起换。</div>
+          <div class="tr-tip" data-ch-item-tip="addr" hidden><b>迁址别忘了：</b>税务、银行、许可证地址同步更新；跨区迁址后主管税务机关和开户支行可能变，留意迁入地通知。</div>
+          <div class="tr-tip" data-ch-item-tip="scope" hidden><b>范围变了：</b>新增许可项目要办许可证；已办的许可证经营范围要和执照一致。</div>
+          <div class="tr-tip" data-ch-item-tip="person" hidden><b>换人别忘了：</b>银行印鉴、电子税务局办税人员 / 财务负责人、电子营业执照授权都要更新。</div>
+          <div class="tr-tip" data-ch-item-tip="shareholder" hidden><b>股东变了：</b>被投资企业在电子税务局确认推送的变更信息、申报印花税；股权转让个税完税记录留档。</div>
+          <div class="tr-tip" data-ch-item-tip="capital" hidden><b>注册资本变了：</b>认缴 / 实缴变动按规定在公示系统公示；减资后通知合作银行、招投标方。</div>
+          <div class="tr-warn"><b>六个常见误区：</b>① 只改执照不改税务、银行 → 开票、扣款、社保对不上；② 名称改了旧章接着用 → 合同、银行印鉴不认；<span data-ch-board-only="individual">③ 个体户换老板以为「转手店面」就行 → 要先清税再办变更登记；</span><span data-ch-board-only="company" hidden>④ 公司股权转让先工商后报税 → 多数地方<b>先税后证</b>；⑤ 减资没通知债权人 / 公告没满就申请 → 被退回甚至担责；</span>⑥ 拖过 30 天 → 越拖越容易在投标、贷款、平台审核时卡住。</div>
+          <div class="tr-shots one" data-ch-board-only="company">
+            <figure class="tr-shot"><img src="assets/change/s5-one.jpg" data-hd="assets/hd/change/s5-one.webp" decoding="async" alt="企业信息变更一件事联办勾选界面示意：印章、税务、社保、公积金、银行预约"><figcaption><b>可走「企业信息变更一件事」：</b>勾选要一起改的事项，部门之间共享信息，不用逐家跑；没有联办入口就按上面逐项改（界面示意图）</figcaption></figure>
+          </div>
+          <div class="an-nextrow">
+            <button type="button" class="btn-blue" data-ch-go03="1">去 03 税务申报 · 改完去确认税务信息 →</button>
+            <button type="button" class="btn-soon" disabled title="07 板块上线后自动开放">办理执照注销（07 板块 · 即将上线）</button>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="5">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <div class="an-backtop-row"><a class="an-backtop-link" id="chBackTop">↑ 回顶部换主体 / 换省份</a></div>
+    </div>
+
+    <section class="card tr-fold" id="ch-special">
+      <details>
+        <summary><span><strong>特殊情况</strong><small>复杂事项一句话看懂：拿不准找会计公司 / 律师 / 代办</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <div data-ch-board-only="company">
+            <p><b>原法定代表人 / 股东不配合</b></p>
+            <ul>
+              <li>按章程开股东会（代表 2/3 以上表决权通过）作出任免决议就能申请变更，申请书由新任法代签；对方拒不交执照或印章的，走声明作废或法院。复杂情况找律师 / 会计公司。</li>
+            </ul>
+            <p><b>公司减资</b></p>
+            <ul>
+              <li>普通减资要公告满 45 日才能申请变更；弥补亏损的简易减资不用等 45 日。较复杂，找会计公司。</li>
+            </ul>
+            <p><b>存量公司认缴期限（2027-06-30 前）</b></p>
+            <ul>
+              <li>2024-06-30 前设立、剩余认缴期限自 2027-07-01 起超过 5 年的，要在 2027-06-30 前调到 5 年内并写进章程（只调期限按备案）。拿不准问会计公司。</li>
+            </ul>
+          </div>
+          <div data-ch-board-only="individual" hidden>
+            <p><b>个体户想把店转给别人（变更经营者）</b></p>
+            <ul>
+              <li>先清税 → 新老经营者共签承诺书 → 提交 → 换照，代码和成立日期延续；家庭已备案成员内部换人更简单。复杂情况问会计公司。</li>
+            </ul>
+            <p><b>个体户升级成公司（个转企）</b></p>
+            <ul>
+              <li>可直接向原登记机关申请变更登记转型（清税＋承诺书＋公司设立材料，住所须在原登记机关辖区，原经营者当股东，代码和成立日期延续），也可注销重设。转不转、税差多少找会计公司算。</li>
+            </ul>
+            <p><b>个人经营 → 家庭经营（加家人一起经营）</b></p>
+            <ul>
+              <li>申请变更<b>组成形式</b>，并备案参加经营的家庭成员（交户口簿、结婚证等亲属关系材料＋成员身份证）；变更后成员之间换经营者更简单。拿不准问市场监管窗口或会计公司。</li>
+            </ul>
+          </div>
+          <p><b>跨区 / 跨省搬家</b></p>
+          <ul>
+            <li>直接向迁入地申请「迁移 + 变更」一次办，不用跑迁出地；迁前做税务预检。复杂情况找会计公司 / 代办。</li>
+          </ul>
+          <p><b>已被列经营异常（地址联系不上）</b></p>
+          <ul>
+            <li>先变更地址，再申请移出经营异常（信用修复免费，流程看 04 板块）。新地址要能联系上、能上门核查。</li>
+          </ul>
+          <p><b>已经拖过 30 天</b></p>
+          <ul>
+            <li>尽快补办并同步税务、银行、许可证；拿不准拨 <b>12315</b> 或问会计公司。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="ch-faq">
+      <details>
+        <summary><span><strong>老板最常问的 7 个问题</strong><small>点开看短答案</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <div class="tr-faq-grid">
+            <div class="tr-faq"><strong>变更一般多久能办完？</strong><p>材料齐全、符合法定形式的当场登记；不能当场登记的 3 个工作日内办完，情况复杂经批准再延 3 个工作日。换照、刻章、税务 / 银行 / 许可证更新另算时间。</p></div>
+            <div class="tr-faq"><strong>统一社会信用代码会变吗？</strong><p>不变。<span data-ch-board-only="individual">改名、迁址、换经营者都不变；转型登记（如个转企）也延续原代码和成立日期。</span><span data-ch-board-only="company" hidden>改名、迁址、换法代、增资减资、换股东都不变。</span></p></div>
+            <div class="tr-faq"><strong>变更要花钱吗？</strong><p>市场监管的变更登记<b>不收费</b>。会花钱的通常是：刻章、邮寄、找代办的服务费；商标变更、许可证变更按各自规定。</p></div>
+            <div class="tr-faq"><strong>名字改了，以前开出去的发票 / 签的合同还有效吗？</strong><p>已开的旧发票仍然有效（要红冲时按原票信息操作）；旧合同继续有效，建议通知对方或签补充协议；新合同、开票、银行、平台都用新名称。</p></div>
+            <div class="tr-faq"><strong>经营范围加许可项目（卖食品、卖烟）能直接加吗？</strong><p>许可项目不能直接开：先办许可证（食品经营许可证、烟草专卖零售许可证等）再变更经营范围，或在变更时提交批准文件；拿不准找代办。</p></div>
+            <div class="tr-faq" data-ch-board-only="company"><strong>公司股权转让要交什么税？</strong><p>自然人股东转让：个税按「财产转让所得」<b>20%</b>；转让双方缴产权转移书据印花税（<b>万分之五</b>，小规模纳税人可享「六税两费」减半，截至 2027-12-31，以现行政策为准）。<b>先完税、再变更</b>；较复杂，建议找会计公司。</p></div>
+            <div class="tr-faq" data-ch-board-only="company" hidden><strong>公司减资一定要 45 天吗？只减一个人的行不行？</strong><p>普通减资要 45 日公告期；只有弥补亏损的简易减资不用等。减资原则上按出资比例同比例减少，只减一人要全体股东另有约定并书面一致同意。较复杂，建议找会计公司。</p></div>
+            <div class="tr-faq" data-ch-board-only="individual" hidden><strong>个体户能直接改成有限公司吗？（个转企）</strong><p>能，走个转企变更登记：清税＋承诺书＋公司设立材料，住所须在原登记机关辖区、原经营者当股东，代码和成立日期延续；也可以注销重设。税负怎么变先找会计公司算。</p></div>
+            <div class="tr-faq" data-ch-board-only="individual" hidden><strong>个体户换了老板，原来的食品 / 烟草许可证还能用吗？</strong><p>符合条件（经营场所、许可范围没变，证仍在有效期内）的，可以依法申请变更或延续，不用重办；拿不准问市场监管窗口或代办（详见第 5 步）。</p></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="ch-policy">
+      <details>
+        <summary><span><strong>政策依据与官方链接</strong><small>仅供核对原文，办变更不用看</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <ul>
+            <li><b>《经营主体登记提交材料规范（2026年版）》</b>（市场监管总局 国市监注发〔2026〕5号，2026-05-01 起施行）：变更登记材料清单、申请书免盖章、迁移一次申请<span data-ch-board-only="company">；公司变更还简化了股权转让与任职材料、新增股东名册要求</span>。原文：<a href="https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/fea7d6eeedbe4701b4df0ed3069b8d00.pdf" target="_blank" rel="noopener">市场监管总局 PDF ↗</a></li>
+            <li data-ch-board-only="individual"><b>《个体工商户登记管理规定》</b>（市场监管总局令第 103 号，2025-07-15 施行）：变更经营者、个转企、迁移、组成形式。原文：<a href="https://www.gov.cn/zhengce/202506/content_7030034.htm" target="_blank" rel="noopener">中国政府网 ↗</a></li>
+            <li><b>企业迁移登记「一件事」</b>（国市监注发〔2025〕48号）：迁入地一次申请、税务预检、社保公积金联动。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100013/c5240740/content.html" target="_blank" rel="noopener">税务总局政策库 ↗</a></li>
+            <li data-ch-board-only="company" hidden><b>《国务院关于实施〈公司法〉注册资本登记管理制度的规定》</b>：存量公司 2027-06-30 前把剩余认缴期限调到 5 年内。<a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2024/art_3867dfd78196475b89486bfbb343666f.html" target="_blank" rel="noopener">市场监管总局 ↗</a></li>
+            <li><b>官方查询工具</b>：<a href="https://dj.samr.gov.cn/" target="_blank" rel="noopener">全国经营主体登记注册服务网 ↗</a>；<a href="https://www.gsxt.gov.cn/index.html" target="_blank" rel="noopener">国家企业信用信息公示系统 ↗</a>；<a href="https://gjzwfw.www.gov.cn/" target="_blank" rel="noopener">国家政务服务平台 ↗</a></li>
+          </ul>
+          <p class="an-note">各省登记系统菜单名称（「变更登记」「营业执照变更（备案）」）、联办事项（变更「一件事」是否含银行 / 医保）、迁移专区入口略有差异，以本省实际页面为准；是否处罚、税额核定以主管机关认定为准。</p>
+        </div>
+      </details>
+    </section>
+
+  </div>
+</section>
+
 <!-- ======================= 其余待填充板块容器 ======================= -->
 <section class="module-view" id="placeholderView" data-module-view="placeholder" aria-label="业务板块框架" hidden></section>
 
@@ -1978,7 +2448,7 @@
   <div class="footer-inner">
     <div class="footer-brand"><strong>轻税算</strong><span>经营主体办事指南与税费测算</span></div>
     <p class="footer-disclaimer">登记政策与测算结果仅供办事准备、经营预算和申报准备参考，不构成税务鉴证、法律意见或任何“包过”承诺。政策可能调整，办理与申报前请以登记机关、主管税务机关最新口径为准。本工具不提供虚开发票、买卖发票、隐瞒收入或拆分收入等违规方案。</p>
-    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v4.0</p>
+    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v4.1</p>
   </div>
 </footer>
 
