@@ -2237,3 +2237,46 @@ table.a4-tbl th { font-weight: 700; text-align: center; width: 23%; }
 
 #annualReportView .tr-switch-row, #annualReportView .tr-switch-inner { position: static !important; top: auto !important; }
 #annualReportView .an-top-anchor { visibility: hidden; }
+
+/* ===== v4.0 开票业务板块样式 ===== */
+#openingView .an-select-card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 22px; padding: 20px 22px 14px; margin: 18px 0 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+#openingView .an-select-q { font-size: 13px; color: #6e6e73; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+#openingView .an-prog { display: inline-block; background: #eef4ff; color: #0a54c2; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+#openingView .an-subject-seg { border-top: 1px dashed #e5e5ea; padding-top: 16px; }
+#openingView .an-list { margin: 6px 0 10px; padding-left: 20px; }
+#openingView .an-list li { margin: 6px 0; line-height: 1.68; font-size: 14px; color: var(--ink); }
+#openingView .an-list li b { font-weight: 700; }
+#openingView .an-subfold { border: 1px solid var(--hairline); border-radius: 12px; margin-top: 12px; background: #fafafc; }
+#openingView .an-subfold summary { cursor: pointer; padding: 11px 14px; font-size: 13.5px; font-weight: 600; color: #0a54c2; list-style: none; display: flex; justify-content: space-between; }
+#openingView .an-subfold summary::-webkit-details-marker { display: none; }
+#openingView .an-subfold summary::after { content: '＋'; font-weight: 400; }
+#openingView .an-subfold[open] summary::after { content: '－'; }
+#openingView .an-subfold .an-subfold-in { padding: 0 12px 12px; }
+#openingView .an-scope { border-left: 3px solid #0a84ff; background: #f0f6ff; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.65; color: #333; margin-top: 12px; }
+#openingView .an-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+#openingView .an-nextrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--hairline); }
+#openingView .btn-blue { background: #0a84ff; color: #fff; border: 0; border-radius: 11px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-block; text-decoration: none; }
+#openingView .btn-soon { background: #e8e8ed; color: #86868b; border: 0; border-radius: 11px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: not-allowed; }
+#openingView .an-backtop-row { text-align: center; padding: 14px 0 4px; }
+#openingView .an-backtop-link { display: inline-block; font-size: 13.5px; color: #0a54c2; text-decoration: none; padding: 8px 16px; border-radius: 999px; background: #f2f7ff; cursor: pointer; }
+#openingView .an-prov-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #f7f9fc; border: 1px solid #e6ecf5; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 12.8px; }
+#openingView .an-prov-row select { border: 1px solid #c6d6ec; border-radius: 8px; padding: 6px 12px; font-size: 13.5px; background: #fff; color: #1d1d1f; font-family: inherit; }
+#openingView .an-linkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #f7faff; border: 1px solid #e2eeff; border-radius: 11px; padding: 9px 12px; margin: 0 0 12px; }
+#openingView .tr-step-body .an-linkbar { margin-top: 2px; }
+#openingView .an-linkbar-lb { font-size: 12px; color: #6e6e73; font-weight: 600; }
+#openingView .an-ext-link { display: inline-block; background: #fff; color: #0a54c2; text-decoration: none; font-size: 12.8px; font-weight: 600; border: 1px solid #cfe3ff; border-radius: 8px; padding: 5px 11px; }
+#openingView .an-ext-link:hover { background: #eaf4ff; text-decoration: underline; }
+#openingView .op-quick-wrap { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; white-space: nowrap; }
+#openingView .op-quick-wrap .an-linkbar-lb { flex: 0 0 auto; white-space: nowrap; }
+#openingView .op-quick-prov { flex: 0 1 auto; min-width: 0; border: 1px solid #cfe3ff; border-radius: 8px; padding: 4px 8px; font-size: 12.5px; background: #fff; color: #0a54c2; font-family: inherit; font-weight: 600; max-width: 170px; cursor: pointer; }
+#openingView .op-quick-prov:focus-visible { outline: 2px solid rgba(10,132,255,.45); outline-offset: 1px; }
+#openingView .tr-step { scroll-margin-top: 20px; }
+@media (max-width: 720px) {
+  #openingView .an-select-card { border-radius: 18px; padding: 16px 14px 10px; }
+  #openingView .tr-step { scroll-margin-top: 14px; }
+  #openingView .an-linkbar { padding: 8px 10px; }
+  #openingView .an-ext-link { font-size: 12px; padding: 5px 9px; }
+  #openingView .an-prov-row select { flex: 1; min-width: 140px; }
+  #openingView .op-quick-wrap { margin-left: 0; }
+  #openingView .op-quick-prov { max-width: 46vw; }
+}

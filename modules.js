@@ -51,18 +51,7 @@
     },
     { key: 'tax-filing', no: '03', name: '税务申报', filled: true },
     { key: 'annual-report', no: '04', name: '工商年报申报', filled: true },
-    {
-      key: 'invoicing', no: '05', name: '开票业务', filled: false,
-      summary: '聚焦数电发票开具、额度与日常用票合规。本板块框架已就位，正式填充内容后续补充（具体征收率优惠与额度规则将在正式填充时核对最新财政部、税务总局公告）。',
-      plans: [
-        { t: '数电发票基础与开票权限', d: '拟梳理：全面数字化电子发票的赋额制、电子发票服务平台登录与开票员实名授权。' },
-        { t: '蓝字发票开具全流程', d: '拟梳理：购买方信息录入、商品和服务税收分类编码选择、备注栏要求与交付方式。' },
-        { t: '红字发票与冲红处理', d: '拟梳理：开票有误、销货退回、服务中止时的红冲流程与确认单规则。' },
-        { t: '税率/征收率与免税开票', d: '拟梳理：免税与应税的分别核算、专票与普票选择、放弃免税的条件与后果（届时核对最新有效政策期限）。' },
-        { t: '发票额度申请与调整', d: '拟梳理：总额度不足时的调整申请、税务核查材料与临时大额用票处理。' },
-        { t: '受票、勾选与风险合规', d: '拟梳理：收到发票的真伪查验、入账归档要求、虚开发票法律红线。' }
-      ]
-    },
+    { key: 'invoicing', no: '05', name: '开票业务', filled: true },
     {
       key: 'biz-change', no: '06', name: '执照信息变更业务', filled: false,
       summary: '覆盖执照登记事项与备案事项变更。本板块框架已就位，正式填充将以《经营主体登记提交材料规范（2026年版）》变更部分及对应专项法规为准逐项核验。',
@@ -611,13 +600,14 @@
     if ($('taxRegView')) $('taxRegView').hidden = key !== 'tax-reg';
     if ($('taxFilingView')) $('taxFilingView').hidden = key !== 'tax-filing';
     if ($('annualReportView')) $('annualReportView').hidden = key !== 'annual-report';
-    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'annual-report' && key !== 'home';
+    if ($('openingView')) $('openingView').hidden = key !== 'invoicing';
+    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'annual-report' && key !== 'invoicing' && key !== 'home';
     $('placeholderView').hidden = !isPlaceholder;
     if ($('moduleBar')) $('moduleBar').hidden = key === 'home';
 
     if ($('taxCalcTopnav')) $('taxCalcTopnav').hidden = key !== 'tax-calc';
     if ($('regTopnav')) $('regTopnav').hidden = key !== 'reg';
-    if (key !== 'tax-reg' && key !== 'reg' && key !== 'annual-report') closeTrLightbox();
+    if (key !== 'tax-reg' && key !== 'reg' && key !== 'annual-report' && key !== 'invoicing') closeTrLightbox();
 
     var skip = document.querySelector('.skip-link');
     if (skip) {
@@ -626,6 +616,7 @@
       else if (key === 'tax-reg') { skip.setAttribute('href', '#tr-start'); skip.textContent = '跳到税务登记内容'; }
       else if (key === 'tax-filing') { skip.setAttribute('href', '#tf-start'); skip.textContent = '跳到税务申报内容'; }
       else if (key === 'annual-report') { skip.setAttribute('href', '#an-start'); skip.textContent = '跳到工商年报内容'; }
+      else if (key === 'invoicing') { skip.setAttribute('href', '#op-start'); skip.textContent = '跳到开票业务内容'; }
       else if (key === 'home') { skip.setAttribute('href', '#homeGrid'); skip.textContent = '跳到板块入口'; }
       else { skip.setAttribute('href', '#placeholderView'); skip.textContent = '跳到当前板块内容'; }
     }
@@ -737,6 +728,7 @@
       setTrSubject(lic);
     }
     if (typeof anState !== 'undefined' && anState.initialized && !anState.touchedBoard && anState.board !== lic) { anSetBoard(lic, false); }
+    if (typeof opState !== 'undefined' && opState.initialized && !opState.touchedBoard && opState.board !== lic) { opSetBoard(lic, false); }
   }
 
   function setProfile(key, val) {
@@ -1273,6 +1265,10 @@
         anPrintBackup = qa('#annualReportView details').map(function (d) { return { d: d, open: d.open }; });
         anPrintBackup.forEach(function (x) { x.d.open = true; });
         document.title = '轻税算-工商年报办理指南-' + (anState.board === 'company' ? '有限公司' : '个体工商户');
+      } else if (state.module === 'invoicing') {
+        opPrintBackup = qa('#openingView details').map(function (d) { return { d: d, open: d.open }; });
+        opPrintBackup.forEach(function (x) { x.d.open = true; });
+        document.title = '轻税算-开票业务办理指南-' + (opState.board === 'company' ? '有限公司' : '个体工商户');
       } else {
         var cur = MODULES.filter(function (m) { return m.key === state.module; })[0];
         document.title = '轻税算-' + (cur ? cur.name : '');
@@ -1300,6 +1296,10 @@
       if (anPrintBackup) {
         anPrintBackup.forEach(function (x) { x.d.open = x.open; });
         anPrintBackup = null;
+      }
+      if (opPrintBackup) {
+        opPrintBackup.forEach(function (x) { x.d.open = x.open; });
+        opPrintBackup = null;
       }
     });
   }
@@ -1733,6 +1733,238 @@
     });
   }
 
+  /* ==================== 05 开票业务板块（v4.0 正式版） ==================== */
+  var OP_KEY_DONE = 'qingshisuan-opening-done-v1';
+  var OP_KEY_PREFS = 'qingshisuan-opening-prefs-v1';
+  var opState = { board: 'individual', prov: '', done: { individual: {}, company: {} }, open: { 1: true, 2: false, 3: false, 4: false, 5: false }, touchedBoard: false, initialized: false };
+  var opPrintBackup = null;
+
+  function opIsPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function opBoardLabel() { return opState.board === 'individual' ? '个体户' : '公司'; }
+  function opProvObj() {
+    for (var i = 0; i < AN_PROVS.length; i++) if (AN_PROVS[i].name === opState.prov) return AN_PROVS[i];
+    return null;
+  }
+  function opTaxUrl() { var p = opProvObj(); return p && p.taxUrl ? p.taxUrl : 'https://www.chinatax.gov.cn/'; }
+
+  function opUpdateProvLinks() {
+    var view = $('openingView');
+    if (!view) return;
+    var p = opProvObj(), label = p ? p.name : '';
+    qa('[data-prov-link="tax"]', view).forEach(function (a) {
+      a.href = opTaxUrl();
+      if (a.hasAttribute('data-dyn-text')) a.textContent = (p ? (label + '电子税务局') : '电子税务局（先选省直达）') + ' ↗';
+    });
+  }
+
+  function opSyncProvUI() {
+    var view = $('openingView');
+    if (!view) return;
+    var top = $('opProvSelect');
+    if (top) top.value = opState.prov;
+    qa('.op-quick-prov', view).forEach(function (s) { s.value = opState.prov; });
+  }
+
+  function opBucket() {
+    if (!opIsPlainObj(opState.done)) opState.done = { individual: {}, company: {} };
+    if (!opIsPlainObj(opState.done[opState.board])) opState.done[opState.board] = {};
+    return opState.done[opState.board];
+  }
+  function opSaveDone() {
+    var out = { individual: {}, company: {} };
+    for (var i = 1; i <= 5; i++) {
+      if (opIsPlainObj(opState.done.individual) && opState.done.individual[i] === true) out.individual[i] = true;
+      if (opIsPlainObj(opState.done.company) && opState.done.company[i] === true) out.company[i] = true;
+    }
+    try { safeSet(OP_KEY_DONE, JSON.stringify(out)); } catch (e) { /* 忽略配额/隐私模式 */ }
+  }
+  function opSavePrefs() {
+    try {
+      var o = {};
+      for (var i = 1; i <= 5; i++) o[i] = opState.open[i] === true;
+      safeSet(OP_KEY_PREFS, JSON.stringify({ board: opState.board, prov: opState.prov, touchedBoard: !!opState.touchedBoard, open: o }));
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function opSyncDoneUI() {
+    var view = $('openingView');
+    if (!view) return;
+    var b = opBucket(), n = 0;
+    for (var i = 1; i <= 5; i++) if (b[i] === true) n++;
+    var prog = $('opProg');
+    if (prog) prog.textContent = opBoardLabel() + '进度：已办 ' + n + ' / 5 步';
+    qa('.an-done-btn', view).forEach(function (btn) {
+      var st = btn.getAttribute('data-step'), on = b[st] === true;
+      btn.classList.toggle('is-done', on);
+      btn.textContent = on ? '已办妥 ✓（点击取消）' : '标记为已完成';
+    });
+  }
+
+  function opApplyBoard() {
+    var view = $('openingView');
+    if (!view) return;
+    qa('[data-op-board]', view).forEach(function (btn) {
+      var on = btn.getAttribute('data-op-board') === opState.board;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    qa('[data-op-board-only]', view).forEach(function (el) {
+      el.hidden = el.getAttribute('data-op-board-only') !== opState.board;
+    });
+    opSyncDoneUI();
+  }
+
+  function opSetBoard(key, manual) {
+    if (key !== 'company') key = 'individual';
+    opState.board = key;
+    if (manual) opState.touchedBoard = true;
+    opSavePrefs();
+    opApplyBoard();
+  }
+
+  function opSyncOpenToDom() {
+    for (var i = 1; i <= 5; i++) {
+      var d = $('op-s' + i);
+      if (d) d.open = opState.open[i] === true;
+    }
+  }
+
+  function initOpeningModule() {
+    var view = $('openingView');
+    if (!view) return;
+
+    // 读取勾选进度（白名单 + 布尔校验，脏数据不崩）
+    var rawD = safeGet(OP_KEY_DONE);
+    if (rawD) {
+      try {
+        var pd = JSON.parse(rawD);
+        if (opIsPlainObj(pd)) {
+          var clean = { individual: {}, company: {} };
+          ['individual', 'company'].forEach(function (b) {
+            if (opIsPlainObj(pd[b])) { for (var i = 1; i <= 5; i++) if (pd[b][i] === true) clean[b][i] = true; }
+          });
+          opState.done = clean;
+        }
+      } catch (e) { /* 忽略脏数据 */ }
+    }
+
+    // 读取偏好（主体/省份/展开状态；白名单校验）
+    var rawP = safeGet(OP_KEY_PREFS);
+    var prefs = null;
+    if (rawP) {
+      try { var p = JSON.parse(rawP); if (opIsPlainObj(p)) prefs = p; } catch (e) { prefs = null; }
+    }
+    if (prefs) {
+      if (prefs.board === 'individual' || prefs.board === 'company') opState.board = prefs.board;
+      if (typeof prefs.prov === 'string' && (prefs.prov === '' || AN_PROVS.some(function (x) { return x.name === prefs.prov; }))) opState.prov = prefs.prov;
+      opState.touchedBoard = !!prefs.touchedBoard;
+      if (opIsPlainObj(prefs.open)) {
+        for (var n = 1; n <= 5; n++) opState.open[n] = prefs.open[n] === true;
+        if (!opState.open[1] && !opState.open[2] && !opState.open[3] && !opState.open[4] && !opState.open[5]) opState.open[1] = true;
+      }
+    } else {
+      // 首次访问：跟随 01 注册执照选的主体
+      opState.board = state.license === 'company' ? 'company' : 'individual';
+    }
+
+    // 省份下拉
+    var sel = $('opProvSelect');
+    if (sel) {
+      AN_PROVS.forEach(function (pr) {
+        var o = document.createElement('option');
+        o.value = pr.name; o.textContent = pr.name;
+        sel.appendChild(o);
+      });
+      sel.value = opState.prov;
+      sel.addEventListener('change', function () {
+        opState.prov = sel.value;
+        opSavePrefs();
+        opSyncProvUI();
+        opUpdateProvLinks();
+      });
+    }
+
+    // 各步骤「快捷直达」条里的换省份下拉（与顶部选省联动，默认显示顶部已选省份）
+    qa('.op-quick-prov', view).forEach(function (qs) {
+      AN_PROVS.forEach(function (pr) {
+        var o = document.createElement('option');
+        o.value = pr.name; o.textContent = pr.name;
+        qs.appendChild(o);
+      });
+      qs.value = opState.prov;
+      qs.addEventListener('change', function () {
+        opState.prov = qs.value;
+        opSavePrefs();
+        opSyncProvUI();
+        opUpdateProvLinks();
+      });
+    });
+
+    // 步骤展开/收起记忆
+    var card = $('op-steps-card');
+    if (card) {
+      card.addEventListener('toggle', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-op-step')) {
+          opState.open[e.target.getAttribute('data-op-step')] = e.target.open === true;
+          opSavePrefs();
+        }
+      }, true);
+    }
+
+    // 页内事件委托
+    view.addEventListener('click', function (e) {
+      var t = e.target;
+      var bBtn = t.closest && t.closest('[data-op-board]');
+      if (bBtn) { opSetBoard(bBtn.getAttribute('data-op-board'), true); return; }
+      var actBtn = t.closest && t.closest('[data-op-act]');
+      if (actBtn) {
+        var isExp = actBtn.getAttribute('data-op-act') === 'expand';
+        for (var i = 1; i <= 5; i++) opState.open[i] = isExp;
+        opSavePrefs();
+        opSyncOpenToDom();
+        return;
+      }
+      var jump = t.closest && t.closest('[data-op-jump]');
+      if (jump) {
+        e.preventDefault();
+        var no = jump.getAttribute('data-op-jump');
+        var d = $('op-s' + no);
+        if (d) {
+          opState.open[no] = true; d.open = true; opSavePrefs();
+          setTimeout(function () { scrollToId(d.id); }, 30);
+        }
+        return;
+      }
+      var backTop = t.closest && t.closest('#opBackTop');
+      if (backTop) { e.preventDefault(); scrollToId('op-start'); return; }
+      var doneBtn = t.closest && t.closest('.an-done-btn');
+      if (doneBtn) {
+        var st = doneBtn.getAttribute('data-step'), bk = opBucket();
+        bk[st] = bk[st] === true ? false : true;
+        opSaveDone();
+        opSyncDoneUI();
+        return;
+      }
+      var go03 = t.closest && t.closest('[data-op-go03]');
+      if (go03) {
+        setTfBoard(opState.board);
+        switchModule('tax-filing', { history: 'push' });
+        toast('已跳到 03 税务申报（' + (opState.board === 'individual' ? '个体户' : '公司') + '）');
+        return;
+      }
+      var shot = t.closest && t.closest('figure.tr-shot img');
+      if (shot) {
+        openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), shot.getAttribute('data-hd'), shot.naturalWidth, shot.naturalHeight);
+      }
+    });
+
+    opState.initialized = true;
+    opApplyBoard();
+    opUpdateProvLinks();
+    opSyncProvUI();
+    opSyncOpenToDom();
+  }
+
   /* ---------- 事件绑定 ---------- */
   function bindEvents() {
     qa('[data-module-tab]').forEach(function (btn) {
@@ -1786,7 +2018,7 @@
       setRegLicense(card.getAttribute('data-license-card'));
     });
 
-    ['regView', 'taxRegView', 'annualReportView'].forEach(function (vid) {
+    ['regView', 'taxRegView', 'annualReportView', 'openingView'].forEach(function (vid) {
       var v = $(vid);
       if (!v) return;
       var hover = function (e) {
@@ -2091,6 +2323,7 @@
     setTrSubject(state.trSubject);
     setTfBoard(state.tfBoard);
     initAnnualModule();
+    initOpeningModule();
     bindEvents();
     setupRegNav();
     setupTfNav();
@@ -2116,6 +2349,8 @@
       getTrSubject: function () { return state.trSubject; },
       setAnnualBoard: function (k) { anSetBoard(k, true); },
       getAnnualState: function () { return { mode: anState.mode, board: anState.board, prov: anState.prov }; },
+      setOpeningBoard: function (k) { opSetBoard(k, true); },
+      getOpeningState: function () { return { board: opState.board, prov: opState.prov, done: opState.done }; },
       getProfile: function () { return effectiveProfile(state.license); }
     };
   }

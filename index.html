@@ -63,7 +63,7 @@
   </div>
   <div class="home-wrap">
     <div class="home-grid" id="homeGrid"></div>
-    <p class="home-foot">注册执照、税务登记、税务申报与税务计算可直接使用；04–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
+    <p class="home-foot">注册执照、税务登记、税务申报、工商年报、开票业务与税务计算可直接使用；06–07 板块框架已就位，内容将按最新官方口径逐项核验补充。</p>
   </div>
 </section>
 
@@ -1633,6 +1633,292 @@
   </div>
 </section>
 
+<!-- ======================= 05 开票业务板块（v4.0 正式版） ======================= -->
+<section class="module-view" id="openingView" data-module-view="invoicing" aria-label="开票业务板块" hidden>
+
+  <header class="tr-hero">
+    <p class="eyebrow">开店到经营全流程 · 开票业务</p>
+    <h1>客户要发票？5 步开完，不花一分钱。</h1>
+    <p class="tr-lead">现在都用「<b>数电票</b>」：登录电子税务局，填客户名称和金额，点「发票开具」就开好了，客户手机/邮箱就能收到。<b>开票不收任何费用</b>，不用买设备、不用领纸票。</p>
+    <ul class="tr-facts">
+      <li>小规模按 1% 征收率开票</li>
+      <li>季度 30 万以内普票免增值税</li>
+      <li>只限小规模个体户 / 有限公司</li>
+    </ul>
+    <div class="an-scope"><b>适用范围：</b>只做国内生意的小规模个体户和小规模有限公司。<b>做出口、外贸业务的企业不适用本页</b>，建议直接找会计公司或代账公司处理。</div>
+  </header>
+
+  <div class="tr-wrap an-wrap">
+
+    <span id="op-start" class="an-top-anchor"></span>
+    <div class="an-select-card" id="op-select">
+      <div class="an-prov-row">
+        <label for="opProvSelect"><b>执照登记省份</b>（选好后，下面「本省电子税务局直达」链接自动跟着变）：</label>
+        <select id="opProvSelect"><option value="">全国入口（暂不选省）</option></select>
+      </div>
+
+      <p class="an-select-q"><span>第一步：你的执照是哪种主体？</span><span class="an-prog" id="opProg">个体户进度：已办 0 / 5 步</span></p>
+      <div class="segment tr-subject-seg an-subject-seg" role="group" aria-label="选择主体查看开票说明" style="padding-top:0;border-top:0;margin-bottom:14px;">
+        <button type="button" class="seg-btn active" data-op-board="individual" aria-pressed="true">
+          <span class="tr-seg-t">个体工商户</span>
+          <span class="tr-seg-d">用经营者本人账号登录开票</span>
+        </button>
+        <button type="button" class="seg-btn" data-op-board="company" aria-pressed="false">
+          <span class="tr-seg-t">有限公司</span>
+          <span class="tr-seg-d">法人 / 财务 / 开票员账号登录开票</span>
+        </button>
+      </div>
+
+      <div class="tr-stepnav" role="group" aria-label="跳到某一步" style="margin-top:12px;">
+        <a href="#op-s1" data-op-jump="1">1 登录准备</a>
+        <a href="#op-s2" data-op-jump="2">2 开第一张票</a>
+        <a href="#op-s3" data-op-jump="3">3 开错红冲</a>
+        <a href="#op-s4" data-op-jump="4">4 额度不够</a>
+        <a href="#op-s5" data-op-jump="5">5 开完三件事</a>
+      </div>
+    </div>
+
+    <section class="card tr-fold" id="op-diff">
+      <details>
+        <summary><span><strong>个体户和公司，开票有什么不同？</strong><small>三句话看懂</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <ul>
+            <li><b>流程和能开的票都一样：</b>都是数电票，普票、专票<b>都能自己开</b>；开票税率看你是个<strong>小规模</strong>还是<strong>一般纳税人</strong>，<b>不看个体户还是公司</b>。</li>
+            <li><b>登录身份不同：</b>个体户用<b>经营者本人</b>（或其授权的开票员）；公司用<b>法定代表人 / 财务负责人 / 开票员</b>。</li>
+            <li><b>客户是个体户按“单位”填：</b>填名称 + 统一社会信用代码，<b>不勾</b>「是否开票给自然人」；只有个人消费者才勾。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <div class="card tr-card tr-steps-card" id="op-steps-card">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">照着做</p><h2 id="opStepsTitle">5 步开完一张数电票</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" type="button" id="opExpand" data-op-act="expand">全部展开</button><button class="tr-textbtn" type="button" id="opCollapse" data-op-act="collapse">全部收起</button></div>
+      </div>
+
+      <!-- 第 1 步 -->
+      <details class="tr-step" id="op-s1" data-op-step="1" open>
+        <summary><span class="tr-step-no">1</span><span class="tr-step-t"><strong>登录电子税务局，确认能开票</strong><small>不用买税控盘，登录就能开</small></span><span class="tr-step-tags"><span class="tr-tag">约 2 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+            <a class="an-ext-link" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">国家税务总局官网 ↗</a>
+                      <span class="op-quick-wrap"><span class="an-linkbar-lb">换省份：</span><select class="op-quick-prov" aria-label="切换省份，查看该省电子税务局直达链接"><option value="">全国入口（暂不选省）</option></select></span>
+          </div>
+          <p><b>准备：</b>已完成 <b>02 税务登记</b>；手机装好<b>电子税务局 App</b>（开票时要扫脸）；执照上的<b>统一社会信用代码</b>。</p>
+          <p data-op-board-only="individual"><b>你是个体工商户：</b>用<b>经营者本人</b>账号登录（或用你授权过的开票员账号）。</p>
+          <p data-op-board-only="company" hidden><b>你是有限公司：</b>用<b>法定代表人 / 财务负责人 / 开票员</b>账号登录；让别人开票先在【开票人授权】里加人。</p>
+          <p><b>谁开票谁扫脸：</b>用谁的开票账号登录，扫脸就用谁的手机和电子税务局 App 完成实人认证（财务登录开票就财务扫）。</p>
+          <ol class="an-list">
+            <li>点上面<b>「本省电子税务局」</b>→ 选「<b>企业业务</b>」登录（账号是营业执照信用代码 / 手机号 + 密码，或电子税务局 App 扫码）。<b>密码忘了</b>：登录页点「<b>忘记密码</b>」按提示重置。<b>只有手机也能开</b>：电子税务局 App → 首页「更多」→ 发票使用 → 蓝字发票开具。</li>
+            <li>首页点「<b>热门服务 → 发票业务</b>」→ 点「<b>蓝字发票开具</b>」，看到<b>可用发票额度</b>就说明可以开票了。</li>
+            <li>看不到额度 / 提示「<b>无票种信息</b>」：点【我要办税】→【发票使用】→【<b>发票用票需求申请</b>】→ 勾「数电票」→ 提交（一般当场自动通过，自动给初始额度）。</li>
+          </ol>
+          <div class="tr-tip"><b>新办户多数自动开好：</b>很多地方「开业即可开票」——只要税务登记做完，系统自动给票种和初始额度，直接去开就行。额度为 0 或不够 → 看<b>第 4 步</b>。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/opening/s1-entry.jpg" data-hd="assets/hd/opening/s1-entry.webp" decoding="async" alt="电子税务局首页热门服务发票业务入口示意"><figcaption><b>认准「热门服务 → 发票业务」→「蓝字发票开具」：</b>也可以从「我要办税 → 发票使用」进，或在搜索框直接搜「蓝字发票开具」（界面示意图）</figcaption></figure>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="1">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 2 步 -->
+      <details class="tr-step" id="op-s2" data-op-step="2">
+        <summary><span class="tr-step-no">2</span><span class="tr-step-t"><strong>开第一张票：填客户 → 填项目 → 开</strong><small>个人客户只能开普票；公司客户可开专票</small></span><span class="tr-step-tags"><span class="tr-tag">约 3 分钟</span><span class="tr-tag must">最关键</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+                      <span class="op-quick-wrap"><span class="an-linkbar-lb">换省份：</span><select class="op-quick-prov" aria-label="切换省份，查看该省电子税务局直达链接"><option value="">全国入口（暂不选省）</option></select></span>
+          </div>
+          <div class="tr-tip"><b>照抄口诀：</b>点「立即开票」选票种 → 填客户 → 填项目，<b>征收率选 1%</b> → 核对价税合计 → 「发票开具」→ 扫脸 → 把票发给客户。</div>
+          <ol class="an-list">
+            <li><b>点「立即开票」：</b>选「<b>普通发票</b>」或「<b>增值税专用发票</b>」→ 确定。（拿不准就开普票）</li>
+            <li><b>填购买方：</b>开给<b>个人</b> → 勾「<b>是否开票给自然人</b>」+ 填姓名（抬头填真实姓名或“张先生/张女士”，<b>不能写“个人”</b>，否则客户报销可能被退回）；开给<b>公司 / 个体户</b> → <b>不要勾</b>，填客户全称 + <b>统一社会信用代码</b>（问客户要开票信息）。</li>
+            <li><b>填项目：</b>项目名称搜你卖的东西（如「餐饮服务」「销售货物」）；填数量、单价；<b>税率/征收率选 1%</b>（小规模现在按 1% 减征）；客户给的是<b>含税价</b>（如一口价 100 元）：先点开票信息栏的<b>含税开关</b>再填 100，价税合计才是 100（没点含税按 100 填，客户要付 101）。</li>
+            <li><b>核对价税合计</b>→「预览发票」→「<b>发票开具</b>」→ 按提示<b>扫脸认证</b>。</li>
+            <li><b>发给客户：</b>系统自动进对方税务数字账户；个人客户可点「<b>邮箱交付</b>」「<b>二维码交付</b>」；或下载 <b>PDF</b> 直接发微信；客户要纸质的，下载 PDF 打印出来就行。数电票<b>不用盖发票专用章</b>（票面电子签名，打印件同样有效）；客户财务坚持要红章，给他看总局公告。</li>
+          </ol>
+          <div class="tr-warn"><b>三个千万别错：</b>① 给<b>个人只能开普通发票</b>，开不了专票；② <b>开专票＝这张要交税</b>（按 1% 交，不享受免税——月 10 万/季 30 万免税都不适用），客户没明确要专票就开普票；③ <b>只按真实交易开票</b>：让你多开金额、改项目名、替别人代开都不能答应——属<b>虚开发票</b>，会被罚款，严重负刑责。另外：<b>票面显示 1% ≠ 一定要交 1%</b>——季度不超 30 万申报时按免税，这 1% 实际<b>不用交</b>，别自己改成「免税」税率（免税项目除外）。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/opening/s2-invoice.jpg" data-hd="assets/hd/opening/s2-invoice.webp" decoding="async" alt="蓝字发票开具表单示意：购买方名称、项目名称、1%征收率、发票开具按钮"><figcaption><b>蓝字发票开具页面：</b>红框处选 <b>1%</b>，核对右下角「价税合计」无误后点「<b>发票开具</b>」（界面示意图）</figcaption></figure>
+          </div>
+          <details class="an-subfold">
+            <summary>项目名称不会选？看常见的几个（点开）</summary>
+            <div class="an-subfold-in">
+              <table class="tr-mini">
+                <tr><th style="width:34%">你卖什么</th><td><b>搜什么项目名称</b></td></tr>
+                <tr><th>餐饮 / 小吃 / 奶茶</th><td>餐饮服务（*餐饮服务*餐费）</td></tr>
+                <tr><th>卖货（服装、水果、日用品…）</th><td>销售货物 / 按实际商品搜（如 *服装*上衣）</td></tr>
+                <tr><th>设计 / 咨询 / 广告</th><td>设计服务、咨询服务、广告服务（按实际搜）</td></tr>
+                <tr><th>理发 / 美容 / 修理</th><td>生活服务 / 修理修配服务</td></tr>
+                <tr><th>建筑装修 / 货物运输</th><td>点「立即开票」时还要选「<b>特定业务</b>」（建筑服务 / 货物运输服务），按提示补项目地址、起运地等；拿不准找会计公司</td></tr>
+              </table>
+              <p class="an-note">项目名称按你实际卖的东西如实选（搜关键字照系统推荐选就行）；<b>不能按客户要求改名称、改金额、替别人开——那是虚开发票。</b></p>
+            </div>
+          </details>
+          <details class="an-subfold">
+            <summary>更多细节：专票还要给什么 / 扫码开票 / 扫脸时长 / 销售方名字 / 备注（点开）</summary>
+            <div class="an-subfold-in">
+              <div class="tr-shots one" style="margin-bottom:10px">
+                <figure class="tr-shot"><img src="assets/opening/s2-natural.jpg" data-hd="assets/hd/opening/s2-natural.webp" decoding="async" alt="开给个人和开给公司的购买方信息填法对比示意"><figcaption><b>购买方怎么填：</b>个人勾「是否开票给自然人」只填姓名；公司填名称 + 统一社会信用代码、不勾自然人（界面示意图）</figcaption></figure>
+              </div>
+              <table class="tr-mini">
+                <tr><th style="width:31%">情况</th><td><b>怎么办</b></td></tr>
+                <tr><th>客户要专票，还要给什么</th><td>除了名称 + 统一社会信用代码，客户财务常还要<b>地址电话、开户行及账号</b>（一整套「开票信息」）；数电票这些栏目可选是否展示，提前一次问清，免得开完重开。</td></tr>
+                <tr><th>前台太忙：客人自己填抬头</th><td>开票页点「<b>扫码开票</b>」生成二维码，让客人自己扫码填抬头；开好后客人扫「<b>二维码交付</b>」取票。</td></tr>
+                <tr><th>老是要扫脸太烦</th><td>用法定代表人 / 财务负责人账号，在开票页「<b>扫脸认证时长设置</b>」里可调长（最长 <b>24 小时</b>认证一次，以本省页面为准）。</td></tr>
+                <tr><th>发票上的销售方名字</th><td>系统自动带<b>执照全称</b>（不是你招牌简称），不用改也改不了。</td></tr>
+                <tr><th>学校 / 医院 / 政府单位客户</th><td>也按「单位」开：要名称 + 统一社会信用代码；有采购编号 / 订单号的写备注。</td></tr>
+                <tr><th>客户要备注合同号 / 订单号</th><td>开票页底部「<b>备注栏</b>」直接填合同号 / 订单号。</td></tr>
+              </table>
+            </div>
+          </details>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="2">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 3 步 -->
+      <details class="tr-step" id="op-s3" data-op-step="3">
+        <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>开错了 / 客户退货：开红字发票红冲</strong><small>数电票没有「作废」，只能红冲</small></span><span class="tr-step-tags"><span class="tr-tag">补救用</span><span class="tr-tag must">别慌</span></span></summary>
+        <div class="tr-step-body">
+          <div class="tr-tip"><b>先记一句：</b>数电票开错了<b>不能作废</b>，只能开一张<b>红字发票（负数）</b>把原票冲掉，再重新开正确的。</div>
+          <ol class="an-list">
+            <li><b>进红冲：</b>发票业务 →「<b>红字发票开具</b>」→「<b>红字信息确认单录入</b>」→ 找到要冲的原发票，点「选择」。</li>
+            <li><b>选原因：</b>开错了选「<b>开票有误</b>」（只能整张全额红冲）；退货选「<b>销货退回</b>」、少收钱选「<b>销售折让</b>」（可以只冲一部分）。<b>注意：</b>客户光<b>欠款</b>拖着不还，<b>不能</b>拿红冲抵账——红冲原因只限这几种；欠款走合同催收，拿不准问会计公司。</li>
+            <li><b>看对方状态：</b>页面上「用途状态 / 入账状态」显示<b>未勾选、未入账</b> → 你提交后<b>系统直接出红票，不用对方确认</b>；如果对方<b>已勾选或已入账</b> → 提交后<b>等对方 72 小时内确认</b>，确认后自动出红票；超时没确认就作废，要重新发起。</li>
+            <li><b>把红票发给客户：</b>客户拿红票冲账；对方已经抵扣了的，让客户在电子税务局做<b>进项转出</b>。数电票红冲<b>不用收回原蓝票</b>（不用像纸票那样收回作废），把红字发票发给客户入账冲减即可。</li>
+          </ol>
+          <div class="tr-warn"><b>额度提醒：</b>当月红冲，额度当月恢复；<b>跨月红冲不恢复额度</b>；「销售折让」红冲也不恢复。所以开票前把名称、税号、金额核对两遍。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/opening/s3-red.jpg" data-hd="assets/hd/opening/s3-red.webp" decoding="async" alt="红字信息确认单录入界面示意：已选蓝票、用途状态、开具原因、提交"><figcaption><b>红字确认单录入：</b>红框看对方「用途状态 / 入账状态」，选原因后点「提交」（界面示意图）</figcaption></figure>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="3">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 4 步 -->
+      <details class="tr-step" id="op-s4" data-op-step="4">
+        <summary><span class="tr-step-no">4</span><span class="tr-step-t"><strong>额度不够？申请提额或等月初恢复</strong><small>额度＝一个自然月能开票的上限（不含税）</small></span><span class="tr-step-tags"><span class="tr-tag">按需</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+                      <span class="op-quick-wrap"><span class="an-linkbar-lb">换省份：</span><select class="op-quick-prov" aria-label="切换省份，查看该省电子税务局直达链接"><option value="">全国入口（暂不选省）</option></select></span>
+          </div>
+          <p><b>发票额度：</b>一个自然月内能开出去的票面总金额上限（<b>不含税</b>），系统每月自动动态调整，不是固定不变的。</p>
+          <div class="tr-tip"><b>大额发票什么时候开？</b>小规模按季报税（1 / 4 / 7 / 10 月）：申报前只能按上月剩余额度开；<b>报完上一季度税、比对通过后，额度才刷新成当月额度</b>。所以急开大额票，先报税再开。</div>
+          <ol class="an-list">
+            <li>额度不够：我要办税 → 发票使用 →「<b>发票额度调整申请</b>」→「<b>新增申请</b>」。</li>
+            <li>选「<b>长期</b>」或「<b>短期</b>」、填有效期；填「<b>申请调整额度</b>」（填你要<b>增加</b>的金额，不是总额）；写理由（如新签合同本月集中开票）。</li>
+            <li><b>上传证明材料：</b>购销合同、订单、发货单等（与申请金额匹配的材料通过率高）。提交 → 在列表看审核进度（一般 1–3 个工作日，以当地为准）。</li>
+          </ol>
+          <div class="tr-warn"><b>额度是 0 或被降额？</b>先看有没有<b>欠税、未申报</b>或未办结的风险事项；频繁红冲、大额异常开票也会被系统降额。可在额度调整申请列表查看，或拨打 <b>12366</b> 问主管税务机关。</div>
+          <div class="tr-tip"><b>拆成两张开行不行？</b>也一样占额度——额度是<b>一个月累计</b>上限（不含税），拆票绕不过去，超了只能申请提额。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/opening/s4-quota.jpg" data-hd="assets/hd/opening/s4-quota.webp" decoding="async" alt="发票额度调整申请新增申请界面示意"><figcaption><b>额度调整申请：</b>红框填要增加的额度、上传合同，点「申请」（界面示意图）</figcaption></figure>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="4">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 5 步 -->
+      <details class="tr-step" id="op-s5" data-op-step="5">
+        <summary><span class="tr-step-no">5</span><span class="tr-step-t"><strong>开完票别忘了这 3 件事</strong><small>查票、报税、存好电子发票</small></span><span class="tr-step-tags"><span class="tr-tag">收尾</span><span class="tr-tag must">必看</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" href="https://inv-veri.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">全国增值税发票查验平台 ↗</a>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+                      <span class="op-quick-wrap"><span class="an-linkbar-lb">换省份：</span><select class="op-quick-prov" aria-label="切换省份，查看该省电子税务局直达链接"><option value="">全国入口（暂不选省）</option></select></span>
+          </div>
+          <ol class="an-list">
+            <li><b>报税别漏（最重要）：</b>开出去的票，电子税务局申报时会自动带出；客户<b>没要发票</b>的现金、微信收入也要在申报表「<b>未开票收入</b>」如实填。开<b>专票</b>的那部分按 1% 交增值税；开<b>普票</b>且季度销售额不超 30 万，免增值税（申报时系统自动算）。</li>
+            <li><b>对方查票 / 你自己验真：</b>打开「<b>全国增值税发票查验平台</b>」，输入发票号码、开票日期、金额（或验证码）即可查验。</li>
+            <li><b>存好电子档案：</b>在「税务数字账户 → 发票查询统计」每月核对一次；把开出去的票的 <b>PDF / XML</b> 存一份，以后查账、对账、被抽查都用得上。</li>
+          </ol>
+          <div class="tr-tip"><b>两个常见误区别踩：</b>① 不开票 ≠ 不用报，微信/现金收入一样要当期申报；② 开票金额 ≠ 全部收入，申报按实际收入（开票 + 未开票）填。</div>
+          <div class="tr-tip"><b>再多说两句：</b>① 月底 / 征期<b>高峰</b>页面卡、点保存没反应：别连点，等 1–2 分钟，<b>换个浏览器</b>或<b>错峰</b>再开，避免重复开票；② 开票收入也是你的经营收入：个体户涉及<b>经营所得</b>个税、公司涉及企业所得税，怎么报看 03 税务申报或问会计公司。</div>
+          <div class="an-nextrow">
+            <button type="button" class="btn-blue" data-op-go03="1">去 03 税务申报 · 开完票去报税 →</button>
+            <button type="button" class="btn-soon" disabled title="06 板块上线后自动开放">办理执照信息变更（06 板块 · 即将上线）</button>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="5">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <div class="an-backtop-row"><a class="an-backtop-link" id="opBackTop">↑ 回顶部换主体 / 换省份</a></div>
+    </div>
+
+    <section class="card tr-fold" id="op-special">
+      <details>
+        <summary><span><strong>特殊情况</strong><small>没有票种、个人票夹、建筑运输、免税、客户没收到</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <p><b>① 进不去开票 / 提示没有票种或没有权限</b></p>
+          <ul>
+            <li>新办户：先做「发票用票需求申请」（第 1 步第 3 条），一般即时通过。</li>
+            <li>员工要开票：让法人/经营者先在【开票人授权】里把员工设为「开票员」，否则登录看不到开票菜单。</li>
+            <li>还不行打 12366 或问主管税务机关。</li>
+          </ul>
+          <p><b>② 个人客户要把发票存进「个人票夹」</b></p>
+          <ul>
+            <li>勾「是否开票给自然人」后，要填<b>真实姓名 + 身份证号</b>，发票才会自动归到对方个人所得税 App 的「我的票夹」；只填姓名不填身份证号也能开，但只能靠二维码/邮箱/打印交付。</li>
+          </ul>
+          <p><b>③ 建筑服务、货物运输等特殊业务</b></p>
+          <ul>
+            <li>点「立即开票」时选「<b>特定业务</b>」（建筑服务 / 货物运输服务等），按页面提示填项目名称、项目地址 / 起运地等，票面自动生成业务标签。第一次开建议找会计公司确认口径。</li>
+          </ul>
+          <p><b>④ 免税项目（如自产农产品）</b></p>
+          <ul>
+            <li>免税 <b>不是</b>“税率选 0”就行，要先确认政策口径再开；拿不准先问会计公司或 12366，开错了要红冲。</li>
+          </ul>
+          <p><b>⑤ 客户说没收到发票</b></p>
+          <ul>
+            <li>数电票不会“丢”：在「发票查询统计」里找到那张票，重新「二维码交付」「邮箱交付」或下载 PDF 发过去即可；对方是公司的，也会自动进它的税务数字账户。</li>
+          </ul>
+          <p><b>⑥ 以前买的税控盘 / 纸质发票还能用吗</b></p>
+          <ul>
+            <li>现在基本全部数电票，新办户不需要买税控盘；手里有老设备的按当地税局通知处理，需要就统一开数电票，不用再抄报税清卡。拿不准拨 12366。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="op-faq">
+      <details>
+        <summary><span><strong>老板最常问的 6 个问题</strong><small>点开看短答案</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <div class="tr-faq-grid">
+            <div class="tr-faq"><strong>客户不要发票，钱进了微信/现金，还要管吗？</strong><p>要。不开票也是收入，属于「未开票收入」，03 税务申报时要如实填。开票金额只是收入的一部分，不是全部。</p></div>
+            <div class="tr-faq"><strong>开普票和专票到底差在哪？</strong><p>专票客户可以拿去抵扣进项税；你开专票这一笔就要按 1% 交增值税，不享受免税。普票给个人或不要抵扣的客户，季度不超 30 万免增值税。放心：开专票<b>不影响</b>普票部分的免税——只要普票这边季度不超 30 万，照样免增值税。</p></div>
+            <div class="tr-faq"><strong>我月流水不到 10 万，开票还要交税吗？</strong><p>开普票且季度销售额不超 30 万：免增值税（申报时按免税报）。开了专票的那部分要按 1% 交增值税。附加税等随增值税走。<b>注意：</b>一旦季度销售额超过 30 万，就按整个季度的销售额<b>全额计税</b>（不是只交超出那一点）；判断是否超 30 万看的是<b>合计销售额</b>（专票 + 普票 + 未开票一起算）。</p></div>
+            <div class="tr-faq"><strong>客户非要 13% 的专票怎么办？（个体户、公司小规模都一样）</strong><p>只要是小规模，个体户和公司都开不了 13%。你只能按 1%（或放弃优惠按 3%）开专票。客户硬要 13%，说明要你变成一般纳税人，先找会计公司算清成本再决定。</p></div>
+            <div class="tr-faq"><strong>没有对公账户能开票吗？电子发票要给客户纸质吗？</strong><p>能，数电票不要求对公户；公司建议经营款走对公户，个体户可用经营者本人银行卡。客户要纸质的，下载 PDF 打印给客户即可，黑白打印也有效。</p></div>
+            <div class="tr-faq"><strong>上个月开的票，客户现在才说要改，怎么办？</strong><p>只能红冲重开（第 3 步）：先开红字发票冲掉原票，再开一张正确的。注意跨月红冲不恢复发票额度。</p></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="op-policy">
+      <details>
+        <summary><span><strong>政策依据与官方链接</strong><small>仅供核对原文，开票不用看</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <ul>
+            <li><b>《国家税务总局关于推广应用全面数字化电子发票的公告》</b>（2024 年第 11 号）：数电票免费开具、额度管理、红冲规则。原文：<a href="https://www.gov.cn/zhengce/zhengceku/202411/content_6989164.htm" target="_blank" rel="noopener">中国政府网 ↗</a></li>
+            <li><b>小规模纳税人减免增值税</b>：月销售额 10 万以下（季 30 万）免征；3% 减按 1%（执行至 2027-12-31，2026 年起按增值税法衔接口径）。参考：<a href="https://www.gov.cn/zhengce/zhengceku/202308/content_6896287.htm" target="_blank" rel="noopener">财政部 税务总局公告 2023 年第 19 号 ↗</a>、<a href="https://henan.chinatax.gov.cn/2026/04-27/133150.html" target="_blank" rel="noopener">2026 年第 10 号衔接口径解读 ↗</a></li>
+            <li><b>官方查询工具</b>：<a href="https://inv-veri.chinatax.gov.cn/" target="_blank" rel="noopener">全国增值税发票查验平台 ↗</a>；<a href="https://12366.chinatax.gov.cn/" target="_blank" rel="noopener">12366 纳税缴费服务平台 ↗</a></li>
+          </ul>
+          <p class="an-note">各省电子税务局菜单名称略有差异（如「发票使用」与「发票业务」、「蓝字发票开具」入口位置），以本省实际页面为准。具体优惠与开票口径以现行法规及主管税务机关认定为准。</p>
+        </div>
+      </details>
+    </section>
+
+  </div>
+</section>
+
 <!-- ======================= 其余待填充板块容器 ======================= -->
 <section class="module-view" id="placeholderView" data-module-view="placeholder" aria-label="业务板块框架" hidden></section>
 
@@ -1692,7 +1978,7 @@
   <div class="footer-inner">
     <div class="footer-brand"><strong>轻税算</strong><span>经营主体办事指南与税费测算</span></div>
     <p class="footer-disclaimer">登记政策与测算结果仅供办事准备、经营预算和申报准备参考，不构成税务鉴证、法律意见或任何“包过”承诺。政策可能调整，办理与申报前请以登记机关、主管税务机关最新口径为准。本工具不提供虚开发票、买卖发票、隐瞒收入或拆分收入等违规方案。</p>
-    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v3.9</p>
+    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v4.0</p>
   </div>
 </footer>
 
