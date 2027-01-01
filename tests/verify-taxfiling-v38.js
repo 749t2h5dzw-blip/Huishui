@@ -38,9 +38,10 @@ async function loadAllImgs(page) {
   const errs = [];
   page.on('pageerror', e => errs.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-  await page.goto(FILE_URL + '#tax-filing');
+  await page.goto(FILE_URL + '#tax-filing', { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => localStorage.clear());
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#taxFilingView .tr-step', { state: 'attached' });
   await page.waitForTimeout(300);
 
   // ===== 1. 板块打开与骨架 =====
@@ -250,9 +251,10 @@ async function loadAllImgs(page) {
   const merrs = [];
   mp.on('pageerror', e => merrs.push(String(e)));
   mp.on('console', m => { if (m.type() === 'error') merrs.push('console: ' + m.text()); });
-  await mp.goto(FILE_URL + '#tax-filing');
+  await mp.goto(FILE_URL + '#tax-filing', { waitUntil: 'domcontentloaded' });
   await mp.evaluate(() => localStorage.clear());
-  await mp.reload();
+  await mp.reload({ waitUntil: 'domcontentloaded' });
+  await mp.waitForSelector('#taxFilingView .tr-step', { state: 'attached' });
   await mp.waitForTimeout(400);
   const mob = await mp.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -278,7 +280,8 @@ async function loadAllImgs(page) {
   const dctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await dctx.route('https://**', r => r.abort());
   const dp = await dctx.newPage();
-  await dp.goto(FILE_URL + '#tax-filing');
+  await dp.goto(FILE_URL + '#tax-filing', { waitUntil: 'domcontentloaded' });
+  await dp.waitForSelector('#taxFilingView .tr-step', { state: 'attached' });
   await dp.waitForTimeout(400);
   await dp.emulateMedia({ media: 'print' });
   await dp.evaluate(() => window.dispatchEvent(new Event('beforeprint')));

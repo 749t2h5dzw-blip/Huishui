@@ -1494,7 +1494,146 @@
 
 </section>
 
-<!-- ======================= 其余 5 个待填充板块容器 ======================= -->
+<!-- ======================= 04 工商年报申报板块（v3.9 正式版） ======================= -->
+<section class="module-view" id="annualReportView" data-module-view="annual-report" aria-label="工商年报申报板块" hidden>
+  <header class="tr-hero">
+    <p class="eyebrow">开店到经营全流程 · 工商年报</p>
+    <h1>每年上半年，照着 5 步把年报报了。</h1>
+    <p class="tr-lead">在「国家企业信用信息公示系统」报给<b>市场监管局</b>（不是税务局），<b>办事手续免费</b>。税务做了零申报，年报照样要报。</p>
+    <ul class="tr-facts">
+      <li>每年 1月1日–6月30日</li>
+      <li>手续免费（补报办事也不收钱）</li>
+      <li>只限小规模个体户 / 小规模有限公司</li>
+    </ul>
+    <div class="an-scope"><b>谁要报：</b>上年 12月31日（含）前拿照的都要报；今年刚领执照的，明年 1–6 月才第一次报。<br><b>适用范围：</b>只做国内生意的小规模个体户和小规模有限公司。<b>做出口、外贸业务的企业不适用本页</b>，建议直接找会计公司或代账公司处理。<br><span style="color:#5b6b7f;font-size:12px">（免费指办事不收手续费；逾期是否罚款由当地市监依法决定，不代表逾期免罚。）</span></div>
+  </header>
+
+  <div class="tr-wrap an-wrap">
+
+    <span id="an-select" class="an-top-anchor"></span>
+    <div class="tr-switch-row" id="an-start" style="margin:18px 0 16px;display:block;background:transparent;padding:0;">
+      <div class="an-select-card" id="an-select-box">
+        <div class="an-prov-row">
+          <label for="provSelect"><b>执照登记省份</b>（选好后，下面各步的官网/信用修复/电子税务局链接自动直达本省）：</label>
+          <select id="provSelect" aria-label="选择执照登记省份"><option value="">全国入口（暂不选省）</option></select>
+        </div>
+        <div class="an-date-warn" id="anDateWarn" hidden><b>非申报期 / 申报期已过提醒：</b>当前不在每年 1–6 月正常申报期内，本年度还没报年报的请直接选「补之前未申报的」。</div>
+        <p class="an-select-q"><span>第一步：先选你属于哪种情况？</span></p>
+        <div class="an-mode-grid" role="group" aria-label="选择申报类型">
+          <button type="button" class="an-mode-btn active" data-mode="normal" aria-pressed="true">
+            <strong>申报今年的年报</strong>
+            <small><b class="an-m-em">点这里＝填去年的数据（不是今年的）</b><br>正常按期报：今年 1–6 月办理</small>
+          </button>
+          <button type="button" class="an-mode-btn" data-mode="back" aria-pressed="false">
+            <strong>补之前未申报的</strong>
+            <small>往年漏报了年报 / 因未报年报被列异常，补往年欠账</small>
+          </button>
+        </div>
+
+        <p class="an-select-q" style="border-top:1px dashed #e5e5ea;padding-top:14px;margin-top:4px;"><span>第二步：你的执照是哪种主体？</span><span><span class="an-prog" id="anProg">个体户进度：已办 0 / 5 步</span> <small class="an-prog-note">（进度只存在这台设备的浏览器里，换电脑/清缓存不同步）</small></span></p>
+        <div class="segment tr-subject-seg an-subject-seg" id="anSubjectSeg" role="group" aria-label="选择主体查看对应年报流程" style="border-top:0;padding-top:0;">
+          <button type="button" class="seg-btn active" data-an-board="individual" aria-pressed="true">
+            <span class="tr-seg-t">个体工商户</span>
+            <span class="tr-seg-d">填几项就行 · 可用手机报</span>
+          </button>
+          <button type="button" class="seg-btn" data-an-board="company" aria-pressed="false">
+            <span class="tr-seg-t">有限公司</span>
+            <span class="tr-seg-d">多填股东出资和资产状况</span>
+          </button>
+        </div>
+
+        <div class="tr-stepnav" id="anStepNav" role="group" aria-label="跳到某一步" style="margin-top:12px;">
+          <a href="#an-s1" data-an-jump="1">1 登录</a>
+          <a href="#an-s2" data-an-jump="2">2 选年份</a>
+          <a href="#an-s3" data-an-jump="3">3 填表</a>
+          <a href="#an-s4" data-an-jump="4">4 提交公示</a>
+          <a href="#an-s5" data-an-jump="5">5 报完核对</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="subnav tr-subnav an-subnav" aria-label="工商年报页内导航">
+      <a href="#an-steps-card" data-an-target="an-steps-card">5 步流程</a>
+      <a href="#an-special" data-an-target="an-special">特殊情况</a>
+      <a href="#an-faq" data-an-target="an-faq">常见问题</a>
+      <a href="#an-policy" data-an-target="an-policy">政策依据</a>
+    </nav>
+
+    <section class="card tr-fold" id="an-diff">
+      <details>
+        <summary><span><strong>个体户和公司，年报有什么不同？</strong><small>三句话看懂</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <ul>
+            <li><b>公司多填几样：</b>比个体户多填股东认缴/实缴出资、资产利润和社保。</li>
+            <li><b>登录略有不同：</b>都能用联络员手机验证码或电子营业执照扫码；个体户还可以用经营者身份证号登录、手机小程序更方便。</li>
+            <li><b>公开范围不同：</b>联系电话、通信地址和股东出资都会公开；公司的资产利润数字可以选“不公示”；个体户如果连整个年报都不想公开，可以去市场监管所交纸质表（见底部「特殊情况」）。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <div class="card tr-card tr-steps-card" id="an-steps-card">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">照着做</p><h2 id="anStepsTitle">个体工商户 · 5 步报完今年年报</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" type="button" data-an-act="expand">全部展开</button><button class="tr-textbtn" type="button" data-an-act="collapse">全部收起</button></div>
+      </div>
+      <div id="anModeBanner" class="an-mode-banner normal"></div>
+      <div id="anStepsList"></div>
+      <div class="an-backtop-row"><a class="an-backtop-link" id="anBackTop">↑ 回顶部重新选主体 / 换申报类型</a></div>
+    </div>
+
+    <section class="card tr-fold" id="an-special">
+      <details>
+        <summary><span><strong>特殊情况</strong><small>不想公开年报、地址失联异常、多张执照、换手机号</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <p><b>① 个体户不想把年报内容公开给所有人看</b></p>
+          <ul><li>带<b>身份证和营业执照</b>去当地<b>市场监管所</b>领纸质《个体工商户年度报告表》填好交回，效果和网上报一样、年报内容不对外公开（年报是否报送的记录会公示）。也是在 <b>6月30日</b>前交。</li></ul>
+          <p><b>② 今年刚领的执照，或者一直没开张</b></p>
+          <ul><li>当年刚领照：从下一年 1–6 月再报（例如 2027 年领照，2028 年才第一次报）。</li><li>没开张或办了歇业：照样按时报（新成立但正常在营的选「开业」，办了歇业备案的选「歇业」）。</li></ul>
+          <p><b>③ 不是因为漏年报被列异常（如地址联系不上你）</b></p>
+          <ul><li>如果是因「通过登记的住所无法取得联系」被列异常，<b>光补年报消不了</b>：要先办理地址变更，或向市监证明原地址能联系到你，再申请移出。</li></ul>
+          <p><b>④ 名下有多张营业执照 / 联络员换人了</b></p>
+          <ul><li>开了两家店（多张执照）：<b>分开报</b>，一张执照对应一次年报，每个主体各报各的。</li><li>联络员换人/换手机号：登录页点「企业联络员变更」重新登记。</li></ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="an-faq">
+      <details>
+        <summary><span><strong>老板最常问的 7 个问题</strong><small>点开看短答案</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <div class="tr-faq-grid">
+            <div class="tr-faq"><strong>没收入、税务零申报，年报还要报吗？</strong><p>要。零申报是报给税务局的，年报是报给市场监管局的，两边各管各的，都要按时报。</p></div>
+            <div class="tr-faq"><strong>年报和 03 板块的「税务申报」是一回事吗？</strong><p>不是。税务申报在电子税务局（小规模通常按季）；工商年报在公示系统（每年 1–6 月）。两个都要做。</p></div>
+            <div class="tr-faq"><strong>微信收了钱没开发票，营业收入要算进去吗？</strong><p>要算！营业收入包括开票和未开票的实际收入。已经依法申报纳税的收入不会因为填进年报再多交一次税；故意瞒报被抽查到会列经营异常。</p></div>
+            <div class="tr-faq"><strong>年报要交钱吗？逾期补报会罚款吗？</strong><p>年报、补报、信用修复的手续本身都不收费。但逾期属于未按期报送，法规规定可处 1 万元以下罚款（是否罚、罚多少由当地市监依法决定）。</p></div>
+            <div class="tr-faq"><strong>手机上提交后，怎么确认成功了？</strong><p>让别人用电脑或手机搜你的店名，「年度报告信息」里出现了刚报的年份才算成功。刚提交若没搜到可能是同步延迟，等 10–30 分钟再查。</p></div>
+            <div class="tr-faq"><strong>以前被列过经营异常，补报后会自动消吗？</strong><p>不会自动消。补报公示后，还要按第 5 步主动申请「移出经营异常名录（信用修复）」，免费办理。</p></div>
+            <div class="tr-faq"><strong>6月底点保存/提交一直没反应怎么办？</strong><p>多是年报最后几天高峰期网络拥堵或浏览器不兼容。先别连续猛点，等 1–2 分钟；还不行换个浏览器（或切换极速/兼容模式），或早上/晚上错峰再试。</p></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="an-policy">
+      <details>
+        <summary><span><strong>政策依据与官方链接</strong><small>仅供核对原文，办年报不用看</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <ul>
+            <li><b>《企业信息公示暂行条例》（2024 修订）</b>：规定每年 1月1日至 6月30日报送上一年度年报，电话/地址等法定公示、资产状况可选公示。官网：<a href="https://www.samr.gov.cn" target="_blank" rel="noopener">国家市场监督管理总局官网</a></li>
+            <li><b>《个体工商户年度报告办法》（现行修正版）</b>：规定个体户报送时间、网上/纸质报送方式与公开选择权。原文：<a href="https://www.gov.cn/gongbao/2026/issue_12546/202602/content_7057451.html" target="_blank" rel="noopener">中国政府网公报</a></li>
+            <li><b>《市场监督管理信用修复管理办法》（总局令第 107 号，2025-12-25 施行）及各地指引</b>：信用修复入口、申请表与承诺书材料要求（<a href="https://scjg.xiaogan.gov.cn/c/xgsscjdglj/gstsyjcz/441908.jhtml" target="_blank" rel="noopener">信用修复指引参考</a>；<a href="https://scjdglj.guilin.gov.cn/tzgg/gsgg/t28075033.shtml" target="_blank" rel="noopener">经营异常修复指南</a>）。本页两份 Word 原件源自市监局官网公开发布的 107 号令文书模板，已存本站本地提供下载。</li>
+            <li><b>地方填报问答参考</b>：<a href="https://amr.hainan.gov.cn/yw/gzdt/202605/t20260526_4081272.html" target="_blank" rel="noopener">海南省监局年报问答</a>、<a href="https://scjgj.sh.gov.cn/056/20261230/2c984ad6a298191501a2c5a71bda3826.html" target="_blank" rel="noopener">上海市监局 2026 年度年报公告</a>；操作截图来自武汉市、日照市市监局官方年报指南（高清超分版），示意图已标注。</li>
+          </ul>
+          <p class="an-note">各省登录框布局、按钮名称（如「提交并公示 / 保存并公示」）、信用修复入口名称略有差异，以本省国家企业信用信息公示系统实际页面为准。具体处罚与信用问题以当地市场监管部门认定为准。</p>
+        </div>
+      </details>
+    </section>
+
+  </div>
+</section>
+
+<!-- ======================= 其余待填充板块容器 ======================= -->
 <section class="module-view" id="placeholderView" data-module-view="placeholder" aria-label="业务板块框架" hidden></section>
 
 <!-- A3：轻量测算口径弹层 -->
@@ -1553,11 +1692,68 @@
   <div class="footer-inner">
     <div class="footer-brand"><strong>轻税算</strong><span>经营主体办事指南与税费测算</span></div>
     <p class="footer-disclaimer">登记政策与测算结果仅供办事准备、经营预算和申报准备参考，不构成税务鉴证、法律意见或任何“包过”承诺。政策可能调整，办理与申报前请以登记机关、主管税务机关最新口径为准。本工具不提供虚开发票、买卖发票、隐瞒收入或拆分收入等违规方案。</p>
-    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v3.8</p>
+    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v3.9</p>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<div class="an-print-modal" id="anPrintModal" hidden>
+  <div class="an-print-bar no-print">
+    <div style="font-size:13px;line-height:1.5">
+      <b>两份官方制式空白表预览（第 1 页申请表、第 2 页承诺书）</b><br>
+      <span style="color:#ffd666">想存成 PDF 上传官网：点右边「打印 / 存 PDF」，打印机选「另存为 PDF」即可。</span>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button type="button" id="anDoPrintBtn" class="btn-blue">🖨 立即打印 / 另存为 PDF</button>
+      <button type="button" id="anClosePrintBtn" style="background:#fff;color:#1d1d1f;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer">关闭预览</button>
+    </div>
+  </div>
+  <div class="an-print-sheets" id="anPrintArea">
+    <div class="a4-sheet page-break">
+      <h2 class="a4-title">信用修复申请表</h2>
+      <table class="a4-tbl">
+        <tr><th rowspan="2">基本情况</th><td style="width:24%;font-weight:600">当事人</td><td></td></tr>
+        <tr><td style="font-weight:600">统一社会信用代码</td><td></td></tr>
+        <tr><th>法定代表人（负责人、<br>经营者）姓名及身份证件号码</th><td colspan="2" style="height:38px"></td></tr>
+        <tr><th>住 所<br>（经营场所）</th><td colspan="2" style="height:32px"></td></tr>
+        <tr><th>联系电话</th><td style="height:32px"></td><td><b>登记/发证机关：</b></td></tr>
+        <tr><th>经办人姓名</th><td style="height:32px"></td><td><b>经办人联系电话：</b></td></tr>
+        <tr><th>申请信用修复事项</th><td colspan="2" style="line-height:1.9">
+          <b>☑ 经营异常名录</b>（年报逾期修复保持勾选此项即可）<br>
+          □ 行政处罚信息 &nbsp;&nbsp; □ 严重违法失信名单
+        </td></tr>
+        <tr><th>决定书文号</th><td style="height:32px"></td><td><b>决定日期：</b>　　年　月　日</td></tr>
+        <tr><th>申请事实和理由</th><td colspan="2" style="height:105px;vertical-align:top;color:#888;font-size:11px;padding-top:6px"><span class="screen-only">（屏幕提示：照着左边框上方橙色框里的示例句子抄写，写清补报哪一年并已公示）</span></td></tr>
+        <tr><th>申请单位<br>签字盖章</th><td colspan="2" style="height:68px;line-height:2.1">
+          法定代表人（负责人、经营者）签字：　　　　　　　　　<br>
+          单位（公章）：　　　　　　申请日期：　　年　月　日
+        </td></tr>
+      </table>
+      <div class="a4-notes">
+        <b>填表须知：</b>1. 本申请书仅限向市场监督管理部门申请信用修复时使用。2. 申请人对所填内容的真实性、合法性负责。3. “申请信用修复事项”可单选或多选（仅年报逾期列入异常的，只勾「经营异常名录」）。4. “申请事实和理由”应说明履行义务、纠正失信行为情况，表格不够可另附页。5. 法人或组织须由法定代表人（负责人）签字并加盖单位公章；自然人或<b>个体工商户签字即可</b>。<br>
+        <span class="screen-only"><b>小提示（只在屏幕显示，不会打印出来）：</b>“决定书文号、决定日期”可在公示系统搜自己名字 → 「列入经营异常名录信息」里查到抄上；线上系统自动带出时以系统为准。</span>
+      </div>
+    </div>
+
+    <div class="a4-sheet">
+      <h2 class="a4-title">守 信 承 诺 书</h2>
+      <div class="a4-commit">
+        <p style="text-indent:0">＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿（当事人全称）郑重承诺：</p>
+        <p>一、已主动履行法定义务、纠正违法失信行为。</p>
+        <p>二、所提供资料均合法、真实、有效。若故意隐瞒真实情况、弄虚作假，由市场监督管理部门决定不予信用修复或者撤销准予信用修复的决定并公示三年，恢复公示或者列入状态且当事人三年内不得申请信用修复。</p>
+        <p>三、将严格遵守国家法律、法规及相关规定，守法经营，加强诚信自律，强化内部管理。自觉履行社会责任，自觉遵守社会公德，自觉接受政府、行业组织、社会公众、新闻媒体监督。</p>
+      </div>
+      <div style="margin-top:46px;font-size:14px;line-height:2.4;text-align:right;padding-right:20px">
+        承诺单位（公章）：　　　　　　　　<br>
+        法定代表人（负责人、经营者、自然人）签字：　　　　　　<br>
+        　　　　年　　月　　日
+      </div>
+      <p style="font-size:11.5px;color:#555;margin-top:24px">注：个体工商户无公章的，由经营者本人签字即可（具体以登记地市场监督管理部门要求为准）。</p>
+    </div>
+  </div>
+</div>
 
 <script src="engine.js"></script>
 <script src="app.js"></script>

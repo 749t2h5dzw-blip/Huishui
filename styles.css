@@ -2145,3 +2145,95 @@ body.tr-lb-open { overflow: hidden; }
 .mat-hint b { color: var(--ink); }
 .tr-cross-li { list-style: none; }
 @media print { .step-next-actions, .tr-cross-li { display: none !important; } .mat-hint { background: none; padding: 0; } }
+
+/* ===== v3.9 工商年报板块样式 ===== */
+/* 关键修复：主体/类型选择框不再吸顶 */
+.an-top-anchor { display: block; position: relative; top: -12px; visibility: hidden; }
+#annualReportView .an-select-card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 22px; padding: 20px 22px 14px; margin: 18px 0 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+#annualReportView .an-select-q { font-size: 13px; color: #6e6e73; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+#annualReportView .an-mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+#annualReportView .an-mode-btn { border: 1.5px solid #e5e5ea; background: #f5f5f7; border-radius: 14px; padding: 14px 16px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font-family: inherit; }
+#annualReportView .an-mode-btn strong { font-size: 17px; color: #1d1d1f; }
+#annualReportView .an-mode-btn small { font-size: 12.5px; color: #6e6e73; line-height: 1.45; }
+.an-mode-btn.active { background: #1d1d1f; border-color: #1d1d1f; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+.an-mode-btn.active strong { color: #fff; }
+.an-mode-btn.active small { color: rgba(255,255,255,.75); }
+.an-mode-btn[data-mode="back"].active { background: #b25000; border-color: #b25000; }
+#annualReportView .an-prog { display: inline-block; background: #eef4ff; color: #0a54c2; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+.an-prog.back { background: #fff4e5; color: #b25000; }
+#annualReportView .an-subject-seg { border-top: 1px dashed #e5e5ea; padding-top: 16px; }
+#annualReportView .an-mode-banner { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.65; margin-bottom: 12px; }
+.an-mode-banner.normal { background: #eef6ff; color: #1d3b63; border-left: 3px solid #0a84ff; }
+.an-mode-banner.back { background: #fff6eb; color: #7a3d00; border-left: 3px solid #e07b00; }
+#annualReportView .an-list { margin: 6px 0 10px; padding-left: 20px; }
+#annualReportView .an-list li { margin: 6px 0; line-height: 1.68; font-size: 14px; color: var(--ink); }
+#annualReportView .an-list li b { font-weight: 700; }
+#annualReportView .tr-shots.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+#annualReportView .an-subfold { border: 1px solid var(--hairline); border-radius: 12px; margin-top: 12px; background: #fafafc; }
+#annualReportView .an-subfold summary { cursor: pointer; padding: 11px 14px; font-size: 13.5px; font-weight: 600; color: #0a54c2; list-style: none; display: flex; justify-content: space-between; }
+#annualReportView .an-subfold summary::-webkit-details-marker { display: none; }
+#annualReportView .an-subfold summary::after { content: '＋'; font-weight: 400; }
+.an-subfold[open] summary::after { content: '－'; }
+#annualReportView .an-subfold .an-subfold-in { padding: 0 12px 12px; }
+#annualReportView .an-scope { border-left: 3px solid #0a84ff; background: #f0f6ff; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.65; color: #333; margin-top: 12px; }
+#annualReportView .an-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+#annualReportView .an-nextrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--hairline); }
+#annualReportView .btn-blue { background: #0a84ff; color: #fff; border: 0; border-radius: 11px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-block; text-decoration: none; }
+#annualReportView .btn-soon { background: #e8e8ed; color: #86868b; border: 0; border-radius: 11px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: not-allowed; }
+#annualReportView .an-shot-note { background: #f5f5f7; border: 1px dashed #c7c7cc; border-radius: 12px; padding: 12px 14px; font-size: 12.5px; color: #6e6e73; margin-top: 10px; }
+/* 登录跳转条 */
+#annualReportView .an-jump-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: #f0f6ff; border: 1px solid #d6e8ff; border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+#annualReportView .an-jump-link { display: inline-flex; align-items: center; gap: 6px; background: #0a84ff; color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 11px 18px; border-radius: 11px; }
+#annualReportView .an-jump-link:hover { background: #0070e0; }
+#annualReportView .an-copy-btn { background: #fff; color: #0a54c2; border: 1px solid #b7d7ff; border-radius: 11px; padding: 10px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.an-copy-btn.copied { background: #eaf5ee; color: #1d7f4f; border-color: rgba(29,127,79,.3); }
+#annualReportView .an-jump-tip { flex-basis: 100%; font-size: 12.5px; color: #55657a; line-height: 1.6; }
+#annualReportView .an-backtop-row { text-align: center; padding: 14px 0 4px; }
+#annualReportView .an-backtop-link { display: inline-block; font-size: 13.5px; color: #0a54c2; text-decoration: none; padding: 8px 16px; border-radius: 999px; background: #f2f7ff; cursor: pointer; }
+  #annualReportView .tr-step { scroll-margin-top: 20px; }
+@media (max-width: 720px) {
+  #annualReportView .tr-shots.grid2, .an-mode-grid { grid-template-columns: 1fr; }
+  #annualReportView .tr-step { scroll-margin-top: 20px; }
+  #annualReportView .an-select-card { border-radius: 18px; padding: 16px 14px 10px; }
+}
+.an-date-warn { background:#fff4e5;color:#7a3d00;border-left:3px solid #e07b00;border-radius:10px;padding:9px 13px;font-size:12.8px;margin-bottom:14px;line-height:1.6; }
+#annualReportView .an-mode-btn .an-m-em { color:#0a54c2;font-size:13px;font-weight:700; }
+.an-mode-btn.active .an-m-em { color:#ffe08a; }
+.an-prog-note { font-size:11.5px;color:#6e6e73;margin-left:6px; }
+#annualReportView .an-prov-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #f7f9fc; border: 1px solid #e6ecf5; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 12.8px; }
+#annualReportView .an-prov-row select { border: 1px solid #c6d6ec; border-radius: 8px; padding: 6px 12px; font-size: 13.5px; background: #fff; color: #1d1d1f; font-family: inherit; }
+#annualReportView .an-linkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #f7faff; border: 1px solid #e2eeff; border-radius: 11px; padding: 9px 12px; margin: 10px 0; }
+.an-linkbar-lb { font-size: 12px; color: #6e6e73; font-weight: 600; }
+#annualReportView .an-ext-link { display: inline-block; background: #fff; color: #0a54c2; text-decoration: none; font-size: 12.8px; font-weight: 600; border: 1px solid #cfe3ff; border-radius: 8px; padding: 5px 11px; }
+#annualReportView .an-ext-link:hover { background: #eaf4ff; text-decoration: underline; }
+#annualReportView .an-doc-box { background: #f2f8ff; border: 1px solid #cfe3ff; border-radius: 14px; padding: 14px 16px; margin: 10px 0 14px; }
+#annualReportView .an-doc-h { margin: 0 0 10px; font-size: 13.8px; color: #1d3b63; }
+#annualReportView .an-doc-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#annualReportView .an-doc-dl { display: inline-block; background: #fff; color: #0a54c2; text-decoration: none; font-size: 12.8px; font-weight: 600; border: 1px solid #b7d7ff; border-radius: 10px; padding: 8px 12px; }
+#annualReportView .an-doc-dl:hover { background: #eaf4ff; }
+#annualReportView .an-doc-tip { font-size: 12.3px; color: #4b5565; line-height: 1.65; margin: 10px 0 0; }
+.an-print-modal { position: fixed; inset: 0; z-index: 2000; background: #e9e9ee; overflow-y: auto; }
+.an-print-modal[hidden] { display: none; }
+.an-print-bar { position: sticky; top: 0; z-index: 3; background: #1d1d1f; color: #fff; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.an-print-sheets { max-width: 840px; margin: 20px auto 40px; padding: 0 14px; }
+.a4-sheet { background: #fff; color: #000; padding: 34px 38px; margin-bottom: 24px; border-radius: 6px; box-shadow: 0 4px 22px rgba(0,0,0,.12); font-size: 13.5px; line-height: 1.7; }
+.a4-title { text-align: center; font-size: 23px; font-weight: 800; margin: 0 0 16px; letter-spacing: .08em; }
+table.a4-tbl { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+table.a4-tbl td, table.a4-tbl th { border: 1px solid #333; padding: 7px 9px; vertical-align: middle; }
+table.a4-tbl th { font-weight: 700; text-align: center; width: 23%; }
+.a4-notes { font-size: 11px; line-height: 1.6; margin-top: 10px; color: #222; }
+.a4-commit { font-size: 14px; line-height: 1.95; }
+.a4-commit p { margin: 8px 0; text-indent: 2em; }
+@page { size: A4; margin: 12mm; }
+@media print {
+  body.an-printing-active > * { display: none !important; }
+  body.an-printing-active > #anPrintModal { display: block !important; position: static !important; background: #fff !important; overflow: visible !important; }
+  #anPrintModal .an-print-bar { display: none !important; }
+  #anPrintArea { display: block !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .a4-sheet { box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important; }
+  .a4-sheet.page-break { page-break-after: always !important; break-after: page !important; }
+  .screen-only { display: none !important; }
+}
+
+#annualReportView .tr-switch-row, #annualReportView .tr-switch-inner { position: static !important; top: auto !important; }
+#annualReportView .an-top-anchor { visibility: hidden; }

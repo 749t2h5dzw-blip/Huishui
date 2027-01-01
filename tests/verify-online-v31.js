@@ -21,7 +21,7 @@ const assert = require('assert');
   const names = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(names, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
   const footer = (await page.textContent('.footer-meta')).trim();
-  assert(footer.includes('v3.8'), footer);
+  assert(footer.includes('v3.9'), footer);
   const analyticsSrc = await page.getAttribute('script[src*="workbuddy-analytics"]', 'src');
   assert(analyticsSrc.includes('@0.1.4') && !analyticsSrc.includes('@latest'), analyticsSrc);
   console.log('home OK; footer:', footer);
@@ -71,11 +71,10 @@ const assert = require('assert');
   await page.waitForTimeout(200);
   console.log('tax-reg 02 OK; images:', trInfo.total);
 
-  // 04 占位页误跳按钮已删
+  // 04 工商年报已正式上线
   await page.click('[data-module-tab="annual-report"]');
-  await page.waitForSelector('#placeholderView:not([hidden])');
-  await page.waitForTimeout(150);
-  assert.strictEqual(await page.locator('#placeholderView .placeholder-actions button').count(), 2);
+  await page.waitForSelector('#annualReportView:not([hidden]) #anStepsList .tr-step');
+  assert.strictEqual(await page.locator('#placeholderView:not([hidden])').count(), 0);
 
   // 税务计算：默认金额 + 按月 12 格 + 冻结
   await page.click('[data-module-tab="tax-calc"]');

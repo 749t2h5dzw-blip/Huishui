@@ -50,18 +50,7 @@
       key: 'tax-reg', no: '02', name: '税务登记', filled: true
     },
     { key: 'tax-filing', no: '03', name: '税务申报', filled: true },
-    {
-      key: 'annual-report', no: '04', name: '工商年报申报', filled: false,
-      summary: '聚焦国家企业信用信息公示系统的年度报告与即时信息公示。本板块框架已就位，正式填充内容后续补充。',
-      plans: [
-        { t: '报送时间与主体范围', d: '拟梳理：每年 1月1日—6月30日窗口、当年新设主体次年首报规则、个体户与企业的报送差异。' },
-        { t: '登录方式与联络员验证', d: '拟梳理：公示系统联络员登录、电子营业执照登录、联络员变更与手机号更换处理。' },
-        { t: '年报逐项填写说明', d: '拟梳理：基本信息、股东出资、网站网店、资产状况、股权变更、对外担保、社保信息及个体户对应栏目。' },
-        { t: '即时信息 20 日公示', d: '拟梳理：认缴/实缴出资、股权变更等即时公示信息与年报的区别、逾期漏报风险。' },
-        { t: '更正、异常名录与移出', d: '拟梳理：6月30日前更正规则、经营异常名录列入原因与信用修复移出流程。' },
-        { t: '防诈骗与吊销红线', d: '拟梳理：年报免费原则、“年报缴费”钓鱼短信识别、连续未年报与吊销的关系。' }
-      ]
-    },
+    { key: 'annual-report', no: '04', name: '工商年报申报', filled: true },
     {
       key: 'invoicing', no: '05', name: '开票业务', filled: false,
       summary: '聚焦数电发票开具、额度与日常用票合规。本板块框架已就位，正式填充内容后续补充（具体征收率优惠与额度规则将在正式填充时核对最新财政部、税务总局公告）。',
@@ -621,13 +610,14 @@
     $('regView').hidden = key !== 'reg';
     if ($('taxRegView')) $('taxRegView').hidden = key !== 'tax-reg';
     if ($('taxFilingView')) $('taxFilingView').hidden = key !== 'tax-filing';
-    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'home';
+    if ($('annualReportView')) $('annualReportView').hidden = key !== 'annual-report';
+    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'annual-report' && key !== 'home';
     $('placeholderView').hidden = !isPlaceholder;
     if ($('moduleBar')) $('moduleBar').hidden = key === 'home';
 
     if ($('taxCalcTopnav')) $('taxCalcTopnav').hidden = key !== 'tax-calc';
     if ($('regTopnav')) $('regTopnav').hidden = key !== 'reg';
-    if (key !== 'tax-reg' && key !== 'reg') closeTrLightbox();
+    if (key !== 'tax-reg' && key !== 'reg' && key !== 'annual-report') closeTrLightbox();
 
     var skip = document.querySelector('.skip-link');
     if (skip) {
@@ -635,6 +625,7 @@
       else if (key === 'reg') { skip.setAttribute('href', '#reg-type'); skip.textContent = '跳到注册执照内容'; }
       else if (key === 'tax-reg') { skip.setAttribute('href', '#tr-start'); skip.textContent = '跳到税务登记内容'; }
       else if (key === 'tax-filing') { skip.setAttribute('href', '#tf-start'); skip.textContent = '跳到税务申报内容'; }
+      else if (key === 'annual-report') { skip.setAttribute('href', '#an-start'); skip.textContent = '跳到工商年报内容'; }
       else if (key === 'home') { skip.setAttribute('href', '#homeGrid'); skip.textContent = '跳到板块入口'; }
       else { skip.setAttribute('href', '#placeholderView'); skip.textContent = '跳到当前板块内容'; }
     }
@@ -745,6 +736,7 @@
     if (!state.trTouched && !safeGet(STORAGE_TR_TOUCHED) && state.trSubject !== lic) {
       setTrSubject(lic);
     }
+    if (typeof anState !== 'undefined' && anState.initialized && !anState.touchedBoard && anState.board !== lic) { anSetBoard(lic, false); }
   }
 
   function setProfile(key, val) {
@@ -1257,6 +1249,7 @@
   function setupPrintForModules() {
     window.addEventListener('beforeprint', function () {
       if (state.module === 'tax-calc' || state.module === 'home') return;
+      if (document.body.classList.contains('an-printing-active')) return;
       if (printBackup) return;
       printBackup = {
         title: document.title,
@@ -1276,6 +1269,10 @@
         tfPrintBackup = qa('#taxFilingView details').map(function (d) { return { d: d, open: d.open }; });
         tfPrintBackup.forEach(function (x) { x.d.open = true; });
         document.title = '轻税算-税务申报指南-' + (state.tfBoard === 'company' ? '有限公司' : '个体工商户');
+      } else if (state.module === 'annual-report') {
+        anPrintBackup = qa('#annualReportView details').map(function (d) { return { d: d, open: d.open }; });
+        anPrintBackup.forEach(function (x) { x.d.open = true; });
+        document.title = '轻税算-工商年报办理指南-' + (anState.board === 'company' ? '有限公司' : '个体工商户');
       } else {
         var cur = MODULES.filter(function (m) { return m.key === state.module; })[0];
         document.title = '轻税算-' + (cur ? cur.name : '');
@@ -1300,6 +1297,439 @@
         tfPrintBackup.forEach(function (x) { x.d.open = x.open; });
         tfPrintBackup = null;
       }
+      if (anPrintBackup) {
+        anPrintBackup.forEach(function (x) { x.d.open = x.open; });
+        anPrintBackup = null;
+      }
+    });
+  }
+
+  /* ==================== 04 工商年报申报板块（v3.9 正式版） ==================== */
+  var AN_KEY_DONE = 'qingshisuan-annual-done-v1';
+  var AN_KEY_PREFS = 'qingshisuan-annual-prefs-v1';
+  var AN_PROVS = [{"name":"北京","code":"110000","taxUrl":"https://etax.beijing.chinatax.gov.cn/"},{"name":"天津","code":"120000","taxUrl":"https://etax.tianjin.chinatax.gov.cn/"},{"name":"河北","code":"130000","taxUrl":"https://etax.hebei.chinatax.gov.cn/"},{"name":"山西","code":"140000","taxUrl":"https://etax.shanxi.chinatax.gov.cn/"},{"name":"内蒙古","code":"150000","taxUrl":"https://etax.neimenggu.chinatax.gov.cn/"},{"name":"辽宁","code":"210000","taxUrl":"https://etax.liaoning.chinatax.gov.cn/"},{"name":"吉林","code":"220000","taxUrl":"https://www.chinatax.gov.cn/"},{"name":"黑龙江","code":"230000","taxUrl":"https://etax.heilongjiang.chinatax.gov.cn/"},{"name":"上海","code":"310000","taxUrl":"https://etax.shanghai.chinatax.gov.cn/"},{"name":"江苏","code":"320000","taxUrl":"https://etax.jiangsu.chinatax.gov.cn/"},{"name":"浙江","code":"330000","taxUrl":"https://etax.zhejiang.chinatax.gov.cn/"},{"name":"安徽","code":"340000","taxUrl":"https://etax.anhui.chinatax.gov.cn/"},{"name":"福建","code":"350000","taxUrl":"https://etax.fujian.chinatax.gov.cn/"},{"name":"江西","code":"360000","taxUrl":"https://etax.jiangxi.chinatax.gov.cn/"},{"name":"山东","code":"370000","taxUrl":"https://etax.shandong.chinatax.gov.cn/"},{"name":"河南","code":"410000","taxUrl":"https://etax.henan.chinatax.gov.cn/"},{"name":"湖北","code":"420000","taxUrl":"https://etax.hubei.chinatax.gov.cn/"},{"name":"湖南","code":"430000","taxUrl":"https://etax.hunan.chinatax.gov.cn/"},{"name":"广东","code":"440000","taxUrl":"https://etax.guangdong.chinatax.gov.cn/"},{"name":"广西","code":"450000","taxUrl":"https://etax.guangxi.chinatax.gov.cn/"},{"name":"海南","code":"460000","taxUrl":"https://etax.hainan.chinatax.gov.cn/"},{"name":"重庆","code":"500000","taxUrl":"https://etax.chongqing.chinatax.gov.cn/"},{"name":"四川","code":"510000","taxUrl":"https://etax.sichuan.chinatax.gov.cn/"},{"name":"贵州","code":"520000","taxUrl":"https://etax.guizhou.chinatax.gov.cn/"},{"name":"云南","code":"530000","taxUrl":"https://etax.yunnan.chinatax.gov.cn/"},{"name":"西藏","code":"540000","taxUrl":"https://www.chinatax.gov.cn/"},{"name":"陕西","code":"610000","taxUrl":"https://etax.shaanxi.chinatax.gov.cn/"},{"name":"甘肃","code":"620000","taxUrl":"https://etax.gansu.chinatax.gov.cn/"},{"name":"青海","code":"630000","taxUrl":"https://etax.qinghai.chinatax.gov.cn/"},{"name":"宁夏","code":"640000","taxUrl":"https://www.chinatax.gov.cn/"},{"name":"新疆","code":"650000","taxUrl":"https://www.chinatax.gov.cn/"}];
+  var anState = { mode: 'normal', board: 'individual', prov: '', done: {}, open: { 1: true }, touchedBoard: false, initialized: false };
+  var anPrintBackup = null;
+
+  function anIsPlainObj(x) { return x !== null && typeof x === 'object' && !Array.isArray(x); }
+  function anProvObj() {
+    for (var i = 0; i < AN_PROVS.length; i++) if (AN_PROVS[i].name === anState.prov) return AN_PROVS[i];
+    return null;
+  }
+  function anGsxtCreditUrl() {
+    var p = anProvObj();
+    return p ? ('https://shiming.gsxt.gov.cn/subPubSys-' + p.code + '.html') : 'https://www.gsxt.gov.cn/index.html';
+  }
+  function anGsxtTaxUrl() {
+    var p = anProvObj();
+    return p ? p.taxUrl : 'https://www.chinatax.gov.cn/';
+  }
+  function anShot(name, alt, cap) {
+    return '<figure class="tr-shot"><img src="assets/annual/' + name + '.jpg" data-hd="assets/hd/annual/' + name + '.webp" decoding="async" alt="' + alt + '"><figcaption>' + cap + '</figcaption></figure>';
+  }
+  function anLinkBar(items) {
+    var s = items.map(function (it) {
+      var attr = it.provKind ? (' data-prov-link="' + it.provKind + '"' + (it.dyn ? ' data-dyn-text="1"' : '')) : '';
+      return '<a class="an-ext-link" href="' + it.href + '" target="_blank" rel="noopener noreferrer"' + attr + '>' + it.text + ' ↗</a>';
+    }).join('');
+    return '<div class="an-linkbar"><span class="an-linkbar-lb">快捷直达：</span>' + s + '</div>';
+  }
+  function anUpdateProvLinks() {
+    var view = $('annualReportView');
+    if (!view) return;
+    var p = anProvObj(), label = p ? p.name : '';
+    qa('[data-prov-link]', view).forEach(function (a) {
+      var kind = a.getAttribute('data-prov-link');
+      if (kind === 'credit') {
+        a.href = anGsxtCreditUrl();
+        if (a.hasAttribute('data-dyn-text')) a.textContent = (p ? (label + '·信用修复直达') : '本省直达（先选省）') + ' ↗';
+      } else if (kind === 'tax') {
+        a.href = anGsxtTaxUrl();
+        if (a.hasAttribute('data-dyn-text')) a.textContent = (p ? (label + '电子税务局') : '电子税务局（先选省直达）') + ' ↗';
+      }
+    });
+  }
+
+  function anJumpBox() {
+    return '<div class="an-jump-box">' +
+      '<a class="an-jump-link" href="https://www.gsxt.gov.cn/index.html" target="_blank" rel="noopener noreferrer">↗ 一键打开国家企业信用信息公示系统（官网）</a>' +
+      '<button type="button" class="an-copy-btn" data-an-copy="1">复制官网网址</button>' +
+      '<span class="an-jump-tip">点左边蓝色按钮会在<b>新标签页</b>打开官方申报网站，打开后点右上角「导航」选你所在的省份。如果浏览器拦了弹窗，点「复制官网网址」粘到浏览器地址栏打开。官网地址：<b>www.gsxt.gov.cn</b></span></div>';
+  }
+
+  function anLoginBody() {
+    return '<p><b>准备：</b>执照上的<b>统一社会信用代码</b>、联络员身份证号和手机（收验证码）；或者手机里已下载好的「电子营业执照」。</p>' +
+      '<div class="tr-tip"><b>第一次用电子营业执照？</b>微信搜小程序「电子营业执照」→ 点「<b>下载执照</b>」→ 法人/经营者<b>人脸识别</b>实名认证后下载，下载好了再回来扫码登录。</div>' +
+      anJumpBox() +
+      anLinkBar([
+        { text: '国家公示系统官网首页', href: 'https://www.gsxt.gov.cn/index.html' },
+        { text: (anProvObj() ? anProvObj().name + '·直达入口' : '本省直达（先选省）'), href: anGsxtCreditUrl(), provKind: 'credit', dyn: true }
+      ]) +
+      '<ol class="an-list">' +
+      '<li>进入官网后：点右上角「<b>导航</b>」选执照所在的省份 → 点「<b>企业信息填报</b>」。</li>' +
+      '<li>选「<b>工商联络员登录</b>」：填信用代码和联络员身份证号 → 点「获取验证码」输短信码 → 点「登录」。也可以切「<b>电子营业执照登录</b>」扫码。</li></ol>' +
+      (anState.board === 'individual'
+        ? '<div class="tr-tip"><b>个体户还能这么登：</b>多数省份支持直接用「<b>经营者身份证号</b>」登录；手机上用微信「<b>电子营业执照</b>」小程序首页点「年度报告」，或在微信/支付宝搜「国家企业信用信息公示系统」小程序选「年度报告」也能报。</div>'
+        : '') +
+      '<div class="tr-warn"><b>登不进去先看这两处：</b>第一次网上报提示找不到联络员 → 点登录框下方「<b>企业联络员注册</b>」；换手机号收不到码 → 点「<b>企业联络员变更</b>」。</div>' +
+      '<div class="tr-shots grid2">' +
+      anShot('s1-home', '公示系统首页企业信息填报入口', '<b>第 1 下点这里：</b>首页红框里的「企业信息填报」（右上角「导航」可换省份）。来源：市监局年报指南原图') +
+      anShot('s1-login', '工商联络员登录页面', '<b>登录页：</b>填框内信息、收短信验证码点「登录」；也可切上方「电子营业执照登录」。来源：市监局年报指南原图') +
+      '</div>';
+  }
+
+  function anFieldBlock(board) {
+    if (board === 'individual') {
+      return '<div class="tr-tip"><b>一句话照抄：</b>地址和电话填<b>现在能联系到你的</b>，经营和资产数字填<b>所报那一年</b>的。每填完一页点「<b>保存</b>」再翻下一页。</div>' +
+        '<table class="tr-mini">' +
+        '<tr><th style="width:30%">页面栏目</th><td><b>照着这样填</b></td></tr>' +
+        '<tr><th>联系电话 / 地址</th><td>填当前真实在用的电话和通信地址。<b>注意：联系电话会向社会公开（国家规定不能隐藏），通信地址也一样！</b>介意私人手机被推销骚扰的，可填店铺座机或工作手机号（要保证市监打电话能打通）。</td></tr>' +
+        '<tr><th>从业人数</th><td>上年 12 月末在职、发<b>工资</b>的职工人数（参考<b>劳动合同</b>与工资表口径）；经营者本人未领工资是否计入，以本省页面提示为准</td></tr>' +
+        '<tr><th>生产经营 / 资产</th><td>按该年实际营业收入填（含<b>未开票</b>收入：微信/支付宝收的钱没开票也要算）和资产情况；页面有「关联税务数据」授权按钮可勾选带入后核对，没有就照账手填</td></tr>' +
+        '<tr><th>网站或网店</th><td>有网店或网站：点「是」填名称、网址；纯线下门店：点「<b>否</b>」</td></tr></table>' +
+        '<div class="tr-warn"><b>单位看清是「万元」：</b>一般只填数字（比如 8 万元填 <b>8</b>），不要多加“万”字，更别把元直接填进去。提交前看一眼页面输入框旁标的单位字。</div>' +
+        anLinkBar([{ text: (anProvObj() ? anProvObj().name + '电子税务局' : '电子税务局（先选省直达）'), href: anGsxtTaxUrl(), provKind: 'tax', dyn: true }]);
+    }
+    return '<div class="tr-tip"><b>照抄原则：</b>地址电话填<b>现在</b>的，出资和资产填<b>该年末</b>的。每页点「保存」再翻页。</div>' +
+      '<table class="tr-mini">' +
+      '<tr><th style="width:25%">重点栏</th><td><b>照抄口径（单位万元）</b></td></tr>' +
+      '<tr><th>股东出资</th><td><b>每年都要重新填</b>（不变也重填保存）；<b>每个股东单独一行</b>：认缴按章程、实缴按公户到账累计，时间填最后一笔进账日；未实缴实缴栏按提示<b>留空</b>，到期没缴<b>照实填</b>。只公示出资额，<b>不公示身份证号</b></td></tr>' +
+      '<tr><th>金额单位 / 负号</th><td>只填数字（50万填50）。<b>亏损用负号</b>：亏 8 万元填 <b>-8</b>，别填 0</td></tr>' +
+      '<tr><th>税务数据带入</th><td><b>部分省份</b>支持授权带入：有「税务共享」按钮就带入核对，<b>没有就照财务报表手填</b>（不影响申报）；收入含<b>未开票</b>（微信收款也算），与税务口径<b>一致</b></td></tr>' +
+      '<tr><th>资产勾稽 / 纳税</th><td><b>勾稽</b>：资产=负债+所有者权益；资产/利润/纳税可选「<b>不公示</b>」（电话地址股东出资会公示）；纳税总额一般不含<b>代扣代缴</b>个税</td></tr></table>' +
+      '<div class="tr-shots grid2">' +
+      anShot('s3-co-base', '公司企业基本信息填写表', '<b>基本信息页：</b>红框「是否有网站或网店」没有点「否」，填完点底部「保存」') +
+      anShot('s3-co-invest', '股东及出资信息添加窗口', '<b>股东出资弹窗：</b>每个股东一行，认缴按章程、实缴按公户到账填（金额单位：万元）') +
+      '</div>' +
+      '<div class="tr-shots one">' + anShot('s3-co-asset', '资产状况信息表可选不公示', '<b>资产状况页：</b>红框里每行都是「万元」单位，右边可自选「公示 / 不公示」') + '</div>' +
+      '<details class="an-subfold"><summary>还有四小栏（股权变更、对外投资、社保、担保）怎么填？点开看</summary><div class="an-subfold-in"><table class="tr-mini">' +
+      '<tr><th style="width:28%">栏目</th><td><b>怎么填</b></td></tr>' +
+      '<tr><th>股权变更信息</th><td>两步走：先在「<b>基本信息</b>」页把「本年度是否发生股东股权转让」选成「是」，再到本栏填转让明细，别一是一否</td></tr>' +
+      '<tr><th>对外投资信息</th><td>该年度拿钱投资了别的公司才填；没有点「否」（开分公司不算）</td></tr>' +
+      '<tr><th>社保信息</th><td>参保人数填 12 月末人数；单位缴费基数填 <b>1-12月</b> 各月基数加起来的累计总数（不是一个月！）；缴费金额含单位+个人部分（不含补缴欠费和预缴）；没交的填 0。<br><a href="https://si.12333.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#0a54c2;font-weight:600">去国家社保平台查缴费记录 ↗</a></td></tr>' +
+      '<tr><th>对外担保（如有）</th><td>替别人做保证担保才填；<b>担保信息可单条选择是否公示（可不公示）</b>，但内容要如实填</td></tr>' +
+      '</table></div></details>' +
+      anLinkBar([{ text: (anProvObj() ? anProvObj().name + '电子税务局' : '电子税务局（先选省直达）'), href: anGsxtTaxUrl(), provKind: 'tax', dyn: true }]);
+  }
+
+  function anNextBtns() {
+    return '<div class="an-nextrow">' +
+      '<button type="button" class="btn-blue" data-an-go03="1">去 03 税务申报 · 看报税记录 →</button>' +
+      '<button type="button" class="btn-soon" disabled title="06 板块上线后自动开放">办理执照信息变更（06 板块 · 即将上线）</button></div>';
+  }
+
+  var AN_STEPS = {
+    normal: [
+      { no: 1, title: '登录公示系统，选对省份', sub: '可点下方按钮直接打开官网', tags: [['约 2 分钟',''],['必办','must']], body: anLoginBody },
+      { no: 2, title: '点「年度报告填写」，选对年份', sub: '选上一年度，勾「已阅」点确认', tags: [['约 1 分钟',''],['必办','must']], body: function () {
+        return anLinkBar([{ text: '打开公示系统（选省登录填报）', href: 'https://www.gsxt.gov.cn/index.html' }]) +
+          '<ol class="an-list"><li>登录后点「<b>年度报告填写</b>」。</li><li>年份选「<b>上一年度</b>」（例如 2027 年报「<b>2026年度报告</b>」）。</li><li>须知拉到最下勾「<b>已阅</b>」→ 点「<b>确认</b>」。</li></ol>' +
+          '<div class="tr-warn"><b>提示有往年漏报？</b>系统会要求先补旧年：直接回页面顶部，把申报类型切到「补之前未申报的」跟着走更顺。</div>' +
+          '<div class="tr-shots one">' + anShot('s2-year', '选择年度报告年份并勾选已阅界面示意', '<b>选年份 → 勾「已阅」→ 点「确认」：</b>各省按钮位置略有不同，认准这三个词（界面示意图）') + '</div>';
+      } },
+      { no: 3, title: '填表：按你的主体照下面口径填', sub: '', tags: [['',''],['必办','must']], body: anFieldBlock },
+      { no: 4, title: '提交并公示，查到记录才算完', sub: '只点「保存」不算报完，必须点「提交并公示」', tags: [['约 2 分钟',''],['最关键','must']], body: function () {
+        return '<ol class="an-list"><li>所有页填完点「<b>预览并公示</b>」。</li><li>拉到底点「<b>提交并公示</b>」（部分省份叫「保存并公示」）。</li><li>回公示系统首页<b>搜你的店名/公司名</b> → 点进详情页「<b>年度报告信息</b>」，看到刚报的年份 = <b>办完了</b>。</li></ol>' +
+          '<div class="tr-warn"><b>最多人栽在这一步：</b>只点每页的「保存」就关网页 = 只存草稿、没报上去！一定要点「提交并公示」并搜到记录。</div>' +
+          '<div class="tr-tip"><b>刚提交立刻搜没搜到？</b>可能是系统同步<b>延迟</b>（高峰期常见），先等 10–30 分钟再查；超过半小时还没有，再登录检查是否漏点「提交并公示」。本年度 6月30日前填错可以改完再提交。</div>' +
+          '<p style="font-size:12.5px;color:#666">在打印店或别人电脑上登录操作的，查完记得点页面右上角「<b>退出登录</b>」，免得别人误改。</p>' +
+          anLinkBar([{ text: '去公示系统首页搜名字查记录', href: 'https://www.gsxt.gov.cn/index.html' }]) +
+          '<div class="tr-shots one">' + anShot('s4-submit', '提交并公示按钮特写', '<b>认红框这个按钮：</b>预览页最下方中间的「提交并公示」（市监局指南原图局部）') + '</div>';
+      } },
+      { no: 5, title: '报完核对一下，明年别忘', sub: '确认「已公示」，明年 1–6 月接着报', tags: [['收尾','']], body: function () {
+        return anLinkBar([{ text: '去公示系统查年报记录', href: 'https://www.gsxt.gov.cn/index.html' }]) +
+          '<ol class="an-list">' +
+          '<li><b>查一次状态：</b>公示系统搜自己名字，确认「年度报告信息」里本年状态为「<b>已公示</b>」。</li>' +
+          '<li><b>记住明年时间：</b>明年 1月1日–6月30日接着报下一年的（今年刚领执照的，明年是第一次报）。</li>' +
+          '<li><b>别和报税搞混：</b>工商年报一年一次在这里办；增值税等按季报税在电子税务局（看 03 板块）。</li></ol>' + anNextBtns();
+      } }
+    ],
+    back: [
+      { no: 1, title: '登录公示系统（补报同样在这里登）', sub: '补报办事不收手续费', tags: [['约 2 分钟',''],['第一步','must']], body: anLoginBody },
+      { no: 2, title: '先查清：漏了哪几年？有没有被列异常？', sub: '列表里显示「未报送」的就是欠账年份', tags: [['先查清楚','must']], body: function () {
+        return anLinkBar([{ text: '去公示系统查漏报/查异常名录', href: 'https://www.gsxt.gov.cn/index.html' }]) +
+          '<ol class="an-list">' +
+          '<li>登录后点「<b>年度报告填写</b>」，看年份列表：状态是「<b>未报送</b>」的往年，就是漏掉的。</li>' +
+          '<li>想知道有没有被列异常：退回公示系统首页<b>搜自己名字</b>，进详情页看「<b>列入经营异常名录信息</b>」，看原因是不是「未依照规定报送年度报告」（如果是因为地址联系不上被列的，见底部特殊情况）。</li>' +
+          '<li>拿手机备忘录把漏掉的年份按<b>从早到晚</b>列出来（例如：先补 2024，再补 2025，最后报 2026）。</li></ol>' +
+          '<div class="tr-warn"><b>顺序别乱：</b>先把最早漏掉的年份补完，再补后面的年份，最后报今年的；不然系统会提示“存在未报送的上一年度”。</div>' +
+          '<div class="tr-shots one">' + anShot('s-back-list', '年度报告列表漏报年份补报顺序示意', '<b>看列表认「未报送」：</b>从最早漏报的年份点开始「去补报」（界面示意图）') + '</div>';
+      } },
+      { no: 3, title: '按最早年份开始，一年一年补填', sub: '每年的最后都要点「提交并公示」', tags: [['漏几年补几年','must']], body: function (b) {
+        return '<div class="tr-warn" style="background:#fff4e5;border-color:#f3c78b;color:#7a3d00"><b>两件事一定看清：</b><br>① <b>去年的账别填今年的数</b>：补哪一年，经营/资产数字就填那一年 12月31日 的账（地址电话填现在能找到你的）。<br>② <b>补报提交公示后不能再改</b>（跟本年度 6月30日前可改不一样）！点提交前逐字核对数字。</div>' +
+          anFieldBlock(b) +
+          '<div class="tr-tip"><b>一年一循环：</b>这一年填完 → 点「预览并公示」→ 核对无误点「提交并公示」→ 再回到年度列表，选下一年继续补。</div>';
+      } },
+      { no: 4, title: '逐个确认：每一年都显示「已公示」', sub: '只补进去不算，必须查到公示记录', tags: [['必查','must']], body: function () {
+        return '<ol class="an-list">' +
+          '<li>回到国家企业信用信息公示系统首页，在搜索框输入<b>你的店名/公司名</b>。</li>' +
+          '<li>点进详情页找「<b>年度报告信息</b>」，核对你补的每一个年份后面是否都显示「<b>已公示</b>」（刚补完若没刷出，等一会儿同步延迟后再查）。</li>' +
+          '<li>缺哪一年没显示 → 先检查那一年的「<b>提交并公示</b>」有没有点（只保存不算；提醒：往年补报提交后<b>不能再改</b>，所以当时务必核对准）。</li></ol>' +
+          '<div class="tr-tip"><b>顺手留凭证（下一步上传要用）：</b>在预览页点「<b>打印</b>」按钮把补报年报另存为 PDF，或直接截图「年度报告信息」已公示页面存好。</div>' +
+          anLinkBar([{ text: '去公示系统查已公示记录', href: 'https://www.gsxt.gov.cn/index.html' }]) +
+          '<div class="tr-shots one">' + anShot('s4-submit', '提交并公示按钮特写', '<b>补报的最后一步也是点它：</b>「提交并公示」按钮（市监局指南原图局部）') + '</div>';
+      } },
+      { no: 5, title: '最后一步：申请移出经营异常（信用修复）', sub: '补报不会自动消异常，这一步一定要做', tags: [['手续免费','must']], body: function () {
+        return '<p>补报只是把欠的年报交上去，之前因漏报被列进<b>经营异常名录</b>的记录，要<b>主动申请移出</b>才会消除。</p>' +
+          '<div class="an-doc-box">' +
+          '<p class="an-doc-h"><b>第一步：拿到两份表格（推荐直接用第一个按钮查看并打印）</b></p>' +
+          '<div class="an-doc-btns">' +
+          '<button type="button" class="btn-blue" data-open-print="1">查看并直接打印两份空白表（A4）</button>' +
+          '<a class="an-doc-dl" href="assets/annual/forms/repair-form.doc" download="信用修复申请表（官方模板）.doc">下载《信用修复申请表》官方 Word 原件 ↓</a>' +
+          '<a class="an-doc-dl" href="assets/annual/forms/promise-letter.doc" download="守信承诺书（官方模板）.doc">下载《守信承诺书》官方 Word 原件 ↓</a></div>' +
+          '<p class="an-doc-tip">两份官方 Word 已放在本站服务器，点即下载、不怕打不开。若手机上看不了 Word，用第一个按钮直接查看并打印成 A4（打印窗口也可选「另存为 PDF」）。公司由<b>法定代表人签字并盖公章</b>；个体户<b>经营者本人签字即可</b>（官方填表须知：个体户无需公章）。</p>' +
+          '<p class="an-doc-tip" style="background:#fff6eb;border-radius:8px;padding:7px 10px"><b>“申请事实和理由”不会写？照抄这句：</b>因未按规定期限报送 ____ 年度年度报告被列入经营异常名录，现已补报 ____ 年度年度报告并公示，履行了年报公示义务，特申请移出经营异常名录。</p></div>' +
+          anLinkBar([
+            { text: (anProvObj() ? anProvObj().name + '·信用修复直达' : '信用修复直达（先选省）'), href: anGsxtCreditUrl(), provKind: 'credit', dyn: true },
+            { text: '国家公示系统首页（点「信用修复」）', href: 'https://www.gsxt.gov.cn/index.html' },
+            { text: '全国 12315 平台（查属地电话）', href: 'https://www.12315.cn/' }
+          ]) +
+          '<ol class="an-list">' +
+          '<li><b>方式一（官网首页办，最通用）：</b>回到国家企业信用信息公示系统首页点「<b>信用修复</b>」→ 按提示用微信/支付宝<b>扫二维码</b>（用「电子营业执照」登录）→ 在可修复记录里选经营异常名录那条点「<b>去修复</b>」→ 上传两份 PDF 提交。</li>' +
+          '<li><b>方式二（年报后台办）：</b>用原登录方式进入本省年报系统，在菜单找「<b>信用信息修复</b>」（部分省份叫法略有不同）→ 选未报年报记录提交材料。</li>' +
+          '<li><b>线下办（同样免费）：</b>带上营业执照、两份表纸质版和补报凭证去登记地市场监管所/县区市监局窗口办（公司带公章，个体户本人到场签字即可）。</li>' +
+          '<li><b>多久好、还会留痕吗：</b>材料齐全一般 <b>5个工作日</b>内作移出决定（以当地审核为准）；移出后当前状态恢复正常，但以往「列入—移出」的<b>历史记录会保留</b>并归集公示。办完再搜自己名字确认状态已恢复。</li></ol>' +
+          '<div class="tr-tip"><b>少数地方可「免申即享」：</b>部分地区补报公示后系统自动移出异常。补完后先搜一下自己名字，<b>异常已消就不用再交申请了</b>。</div>' +
+          '<div class="tr-warn"><b>防骗与处罚说明：</b>信用修复<b>手续免费</b>，没有保证金或加急费（免费指办事不收手续费，<b>不代表免除罚款</b>——逾期是否罚、罚多少由当地市监依法裁量，规定可处 1 万元以下罚款）。说交钱能内部删记录的都是骗子，打 <b>12315</b> 核实。</div>' + anNextBtns();
+      } }
+    ]
+  };
+
+  function anIsPlainBucket(x) { return anIsPlainObj(x); }
+  function anBucket() {
+    if (!anIsPlainObj(anState.done)) anState.done = {};
+    var k = anState.mode + ':' + anState.board;
+    if (!anIsPlainBucket(anState.done[k])) anState.done[k] = {};
+    return anState.done[k];
+  }
+  function anSave() { try { safeSet(AN_KEY_DONE, JSON.stringify(anIsPlainObj(anState.done) ? anState.done : {})); } catch (e) {} }
+  function anSavePrefs() {
+    try {
+      var openArr = [];
+      for (var i = 1; i <= 5; i++) if (anState.open[i]) openArr.push(i);
+      safeSet(AN_KEY_PREFS, JSON.stringify({ mode: anState.mode, board: anState.board, prov: anState.prov, touchedBoard: !!anState.touchedBoard, open: openArr }));
+    } catch (e) {}
+  }
+
+  function anRenderSteps() {
+    var view = $('annualReportView');
+    if (!view) return;
+    var list = AN_STEPS[anState.mode];
+    var b = anBucket();
+    var html = list.map(function (st) {
+      var tagsHtml = st.tags.map(function (t) {
+        var txt = t[0];
+        if (st.no === 3 && !txt) txt = anState.board === 'individual' ? '约 5 分钟' : '约 10 分钟';
+        return '<span class="tr-tag' + (t[1] ? ' ' + t[1] : '') + '">' + txt + '</span>';
+      }).join('');
+      var sub = st.no === 3
+        ? (anState.board === 'individual' ? '个体户：电话地址会公开提醒、从业人数、网店有没有' : '公司：股东每年重填、万元与负号、亏损不填 0')
+        : st.sub;
+      return '<details class="tr-step" id="an-s' + st.no + '" data-an-step="' + st.no + '"' + (anState.open[st.no] ? ' open' : '') + '>' +
+        '<summary><span class="tr-step-no">' + st.no + '</span><span class="tr-step-t"><strong>' + st.title + '</strong><small>' + sub + '</small></span><span class="tr-step-tags">' + tagsHtml + '</span></summary>' +
+        '<div class="tr-step-body">' + st.body(anState.board) +
+        '<div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="' + st.no + '">标记为已完成</button></div></div></details>';
+    }).join('');
+    $('anStepsList').innerHTML = html;
+    $('anStepsTitle').textContent = (anState.board === 'individual' ? '个体工商户' : '有限公司') + (anState.mode === 'normal' ? ' · 5 步报完今年年报' : ' · 5 步补报往年 + 移出异常');
+    var navLabels = anState.mode === 'normal' ? ['1 登录', '2 选年份', '3 填表', '4 提交公示', '5 报完核对'] : ['1 登录', '2 查漏报年份', '3 按年补填', '4 查已公示', '5 移出异常'];
+    qa('[data-an-jump]', view).forEach(function (a, idx) { a.textContent = navLabels[idx]; });
+
+    var banner = $('anModeBanner');
+    banner.className = 'an-mode-banner ' + anState.mode;
+    banner.innerHTML = anState.mode === 'normal'
+      ? '<b>按期申报模式：</b>今年 1月1日–6月30日，填你去年的数据（本期报 2026 年度）。当年刚领执照的不用报，明年再报。'
+      : '<b>逾期补报模式：</b>漏几年补几年，办事手续免费。顺序：<b>先补旧年 → 最后报今年 → 第 5 步申请移出经营异常</b>。注意：往年补报一旦提交公示一般不能再自行修改！';
+
+    var mNow = new Date().getMonth() + 1;
+    var dw = $('anDateWarn');
+    if (dw) dw.hidden = (mNow >= 1 && mNow <= 6);
+
+    qa('[data-mode]', view).forEach(function (btn) {
+      var on = btn.getAttribute('data-mode') === anState.mode;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    qa('[data-an-board]', view).forEach(function (btn) {
+      var on = btn.getAttribute('data-an-board') === anState.board;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('anProg').classList.toggle('back', anState.mode === 'back');
+    anSyncDoneUI();
+    anUpdateProvLinks();
+  }
+
+  function anSyncDoneUI() {
+    var b = anBucket(), n = 0;
+    for (var j = 1; j <= 5; j++) if (b[j] === true) n++;
+    var view = $('annualReportView');
+    if (!view) return;
+    var prog = $('anProg');
+    if (prog) prog.textContent = (anState.mode === 'back' ? '补报·' : '') + (anState.board === 'individual' ? '个体户' : '公司') + '进度：已办 ' + n + ' / 5 步';
+    qa('.an-done-btn', view).forEach(function (btn) {
+      var st = btn.getAttribute('data-step'), on = b[st] === true;
+      btn.classList.toggle('is-done', on);
+      btn.textContent = on ? '已办妥 ✓（点击取消）' : '标记为已完成';
+    });
+  }
+
+  function anSetBoard(key, manual) {
+    if (key !== 'company') key = 'individual';
+    anState.board = key;
+    if (manual) anState.touchedBoard = true;
+    anSavePrefs();
+    anRenderSteps();
+  }
+
+  function anCopyUrl(btn) {
+    var txt = 'https://www.gsxt.gov.cn/index.html';
+    function ok() { toast('官网网址已复制，去浏览器粘贴即可'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { toast('复制受限，请手动输入 www.gsxt.gov.cn'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback);
+    else fallback();
+  }
+
+  function anOpenPrintModal() {
+    var pm = $('anPrintModal');
+    if (!pm) return;
+    pm.hidden = false;
+    document.body.classList.add('an-printing-active');
+    document.body.style.overflow = 'hidden';
+    pm.scrollTop = 0;
+  }
+  function anClosePrintModal() {
+    var pm = $('anPrintModal');
+    if (!pm || pm.hidden) return;
+    pm.hidden = true;
+    document.body.classList.remove('an-printing-active');
+    document.body.style.overflow = '';
+  }
+
+  function initAnnualModule() {
+    var view = $('annualReportView');
+    if (!view) return;
+    // 读 done（严格类型校验）
+    anState.done = {};
+    try {
+      var rawD = safeGet(AN_KEY_DONE);
+      if (rawD) { var pd = JSON.parse(rawD); if (anIsPlainObj(pd)) anState.done = pd; }
+    } catch (e) { anState.done = {}; }
+    // 读 prefs
+    var prefs = null;
+    try { var rawP = safeGet(AN_KEY_PREFS); if (rawP) { var p = JSON.parse(rawP); if (anIsPlainObj(p)) prefs = p; } } catch (e) { prefs = null; }
+    if (prefs) {
+      if (prefs.mode === 'normal' || prefs.mode === 'back') anState.mode = prefs.mode;
+      if (prefs.board === 'individual' || prefs.board === 'company') anState.board = prefs.board;
+      if (typeof prefs.prov === 'string' && (prefs.prov === '' || AN_PROVS.some(function (x) { return x.name === prefs.prov; }))) anState.prov = prefs.prov;
+      anState.touchedBoard = !!prefs.touchedBoard;
+      if (Array.isArray(prefs.open)) {
+        anState.open = {};
+        prefs.open.forEach(function (n) { if (typeof n === 'number' && n >= 1 && n <= 5) anState.open[n] = true; });
+      }
+    } else {
+      // 首次访问：跟随 01 主体；非 1–6 月默认补报提示
+      anState.board = state.license === 'company' ? 'company' : 'individual';
+      var m0 = new Date().getMonth() + 1;
+      anState.mode = (m0 >= 1 && m0 <= 6) ? 'normal' : 'back';
+    }
+    var sel = $('provSelect');
+    if (sel) {
+      AN_PROVS.forEach(function (p) {
+        var o = document.createElement('option'); o.value = p.name; o.textContent = p.name; sel.appendChild(o);
+      });
+      sel.value = anState.prov;
+      sel.addEventListener('change', function () { anState.prov = sel.value; anSavePrefs(); anRenderSteps(); });
+    }
+    anState.initialized = true;
+    anRenderSteps();
+
+    // 打印弹层按钮绑定（全局元素）
+    var pm = $('anPrintModal');
+    if (pm) {
+      var doBtn = $('anDoPrintBtn'), clBtn = $('anClosePrintBtn');
+      if (doBtn) doBtn.addEventListener('click', function () { window.print(); });
+      if (clBtn) clBtn.addEventListener('click', anClosePrintModal);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pm && !pm.hidden) anClosePrintModal(); });
+    }
+
+    // 步骤 details toggle 记忆展开状态
+    var listEl = $('anStepsList');
+    if (listEl) {
+      listEl.addEventListener('toggle', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-an-step')) {
+          anState.open[e.target.getAttribute('data-an-step')] = e.target.open;
+          anSavePrefs();
+        }
+      }, true);
+    }
+
+    // 页内事件委托
+    view.addEventListener('click', function (e) {
+      var t = e.target;
+      var mBtn = t.closest && t.closest('[data-mode]');
+      if (mBtn) { anState.mode = mBtn.getAttribute('data-mode'); anSavePrefs(); anRenderSteps(); return; }
+      var bBtn = t.closest && t.closest('[data-an-board]');
+      if (bBtn) { anSetBoard(bBtn.getAttribute('data-an-board'), true); return; }
+      var actBtn = t.closest && t.closest('[data-an-act]');
+      if (actBtn) {
+        var isExp = actBtn.getAttribute('data-an-act') === 'expand';
+        anState.open = {};
+        for (var i = 1; i <= 5; i++) anState.open[i] = isExp;
+        anSavePrefs();
+        qa('details.tr-step', view).forEach(function (d) { d.open = isExp; });
+        return;
+      }
+      var jump = t.closest && t.closest('[data-an-jump]');
+      if (jump) {
+        e.preventDefault();
+        var no = jump.getAttribute('data-an-jump');
+        var d = view.querySelector('[data-an-step="' + no + '"]');
+        if (d) {
+          anState.open[no] = true; d.open = true; anSavePrefs();
+          setTimeout(function () { scrollToId(d.id); }, 30);
+        }
+        return;
+      }
+      var backTop = t.closest && t.closest('#anBackTop');
+      if (backTop) { e.preventDefault(); scrollToId('an-start'); return; }
+      var doneBtn = t.closest && t.closest('.an-done-btn');
+      if (doneBtn) {
+        var st = doneBtn.getAttribute('data-step'), bk = anBucket();
+        bk[st] = bk[st] === true ? false : true;
+        anSave(); anSyncDoneUI(); return;
+      }
+      var copyBtn = t.closest && t.closest('[data-an-copy]');
+      if (copyBtn) { anCopyUrl(copyBtn); return; }
+      var go03 = t.closest && t.closest('[data-an-go03]');
+      if (go03) {
+        setTfBoard(anState.board);
+        switchModule('tax-filing', { history: 'push' });
+        toast('已跳到 03 税务申报（' + (anState.board === 'individual' ? '个体户' : '公司') + '）');
+        return;
+      }
+      var op = t.closest && t.closest('[data-open-print]');
+      if (op) { anOpenPrintModal(); return; }
+      var shot = t.closest && t.closest('figure.tr-shot img');
+      if (shot) {
+        openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), shot.getAttribute('data-hd'), shot.naturalWidth, shot.naturalHeight);
+      }
+    });
+
+    // 页内顶部导航平滑滚动
+    qa('#annualReportView .an-subnav a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = $(a.getAttribute('data-an-target'));
+        if (!target) return;
+        if (target.tagName.toLowerCase() === 'section' && target.querySelector('details') && !target.classList.contains('tr-steps-card')) target.querySelector('details').open = true;
+        scrollToId(target.id);
+      });
     });
   }
 
@@ -1356,7 +1786,7 @@
       setRegLicense(card.getAttribute('data-license-card'));
     });
 
-    ['regView', 'taxRegView'].forEach(function (vid) {
+    ['regView', 'taxRegView', 'annualReportView'].forEach(function (vid) {
       var v = $(vid);
       if (!v) return;
       var hover = function (e) {
@@ -1660,6 +2090,7 @@
     setRegLicense(state.license);
     setTrSubject(state.trSubject);
     setTfBoard(state.tfBoard);
+    initAnnualModule();
     bindEvents();
     setupRegNav();
     setupTfNav();
@@ -1683,6 +2114,8 @@
       getActiveModule: function () { return state.module; },
       getRegLicense: function () { return state.license; },
       getTrSubject: function () { return state.trSubject; },
+      setAnnualBoard: function (k) { anSetBoard(k, true); },
+      getAnnualState: function () { return { mode: anState.mode, board: anState.board, prov: anState.prov }; },
       getProfile: function () { return effectiveProfile(state.license); }
     };
   }

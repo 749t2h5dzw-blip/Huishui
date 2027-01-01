@@ -37,7 +37,7 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert.strictEqual(await page.locator('.home-card').count(), 8);
   const homeNames = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(homeNames, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
-  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 4, '01、02、03 与 08 显示可直接使用');
+  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 5, '01、02、03、04 与 08 显示可直接使用');
   const homeText = await page.textContent('#homeView');
   assert(homeText.includes('从哪一步开始？') && homeText.includes('框架已建 · 内容完善中') && homeText.includes('上次查看') === false);
   assert(!(await page.isVisible('#moduleBar')));
@@ -296,12 +296,12 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForTimeout(250);
   assert((await page.textContent('#stepBody3')).includes('东莞') === false);
   assert.strictEqual(await page.inputValue('#regProvince'), '广东', '省份选择刷新保持');
-  // 04 占位页按钮已删
+  // 04 已正式填充：不再是占位页，能正常打开 5 步年报流程
   await page.click('[data-module-tab="annual-report"]');
-  await page.waitForTimeout(150);
-  assert.strictEqual(await page.locator('#placeholderView .placeholder-actions button').count(), 2);
-  assert.strictEqual(await page.locator('#placeholderView [data-ph-action="reg-policy"]').count(), 0);
-  pass('5. 第 3 步：31 省下拉 + 官方入口（gjzwfw / chinatax / dj.samr 实测 200）＋默认收起的填表照抄卡；省份选择持久化；04 占位页误跳按钮已删除');
+  await page.waitForSelector('#annualReportView:not([hidden]) #anStepsList .tr-step');
+  assert.strictEqual(await page.locator('#placeholderView:not([hidden])').count(), 0, '04 不应再显示占位页');
+  assert.strictEqual(await page.locator('#annualReportView #anStepsList .tr-step').count(), 5, '04 应为 5 步流程');
+  pass('5. 第 3 步：31 省下拉 + 官方入口 + 填表照抄卡；省份持久化；04 已正式填充可正常进入 5 步年报');
 
   // ================= 6. 跨板块带主体去测算 =================
   await page.click('[data-module-tab="reg"]');
