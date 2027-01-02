@@ -218,7 +218,7 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert(indShots.includes('assets/reg/name-ind.jpg') && indShots.includes('assets/reg/sign-qr-ind.jpg') && !indShots.some(src => src.includes('-co.')), '个体户视图 19 张配图全部加载且不混入公司专属图');
   assert((await page.textContent('#stepBody1')).includes('名称自主申报（个体户）'), '个体户第 1 步配图图注：名称自主申报');
   const capText3 = await page.textContent('#stepBody3');
-  assert(capText3.includes('组成形式选「个人经营」') && !capText3.includes('家庭经营'), '个体户第 3 步配图图注与现行口径一致（只有个人经营）');
+  assert(capText3.includes('组成形式选「个人经营」') && capText3.includes('只能写一名经营者') && capText3.includes('建议注册有限公司'), '个体户第 3 步配图图注与现行口径一致（只选个人经营，多人合伙引导有限公司）');
   // 01 配图：点击放大、缩放、Esc 关闭
   await page.evaluate(() => { const el = document.querySelector('#regView figure.tr-shot img'); el.scrollIntoView({ block: 'center' }); });
   await page.waitForTimeout(250);

@@ -21,7 +21,7 @@ const assert = require('assert');
   const names = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(names, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
   const footer = (await page.textContent('.footer-meta')).trim();
-  assert(footer.includes('v4.1'), footer);
+  assert(footer.includes('v4.2'), footer);
   const analyticsSrc = await page.getAttribute('script[src*="workbuddy-analytics"]', 'src');
   assert(analyticsSrc.includes('@0.1.4') && !analyticsSrc.includes('@latest'), analyticsSrc);
   console.log('home OK; footer:', footer);

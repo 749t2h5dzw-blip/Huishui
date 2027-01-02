@@ -117,7 +117,7 @@
     }
   ];
   var WIZ_HINTS = {
-    venue: { online: '纯网店：用平台出具的“网络经营场所证明”，向经营者住所所在地登记；登记后经营范围会标注“（仅通过网络开展经营活动）”，属正常。' }
+    venue: { online: '纯网店：用平台出具的“网络经营场所证明”，向经营者住所所在地登记；登记后经营范围会标注“（仅通过网络开展经营活动）”，属正常。一般<b>一张执照可以在多个平台开店</b>（登记时经营场所填主平台网址即可，各平台入驻规则以平台审核为准），不用每家平台办一张。' }
   };
 
   /* ---------- 第 2 步：材料清单（按主体 + 向导答案动态筛选） ---------- */
@@ -266,7 +266,7 @@
           shotsHtml = regShots([
             ['entry-ind.jpg', '甘肃政务服务网“特色服务”区：蓝色“高效办成一件事”横幅下方，红框标出“市场监管服务一网通办”入口', '<b>① 从本省政务服务网进（以甘肃为例）：</b>登录本省政务服务网 → 在「特色服务 / 高效办成一件事」里找【市场监管服务一网通办】→ 进【市场主体登记注册办理】→【企业开办一网通办】。'],
             ['type-ind.jpg', '“业务办理选择”弹窗：红框标出“个体工商户”图标，旁边还有企业、农民专业合作社等选项', '<b>② 选主体类型：</b>弹窗里点【个体工商户】（红框）；公司就点【企业】。'],
-            ['basic-ind.jpg', '“个体工商户基本信息”表单：住所行政区划、申请机关、营业执照副本数、从业人数、组成形式（已选“个人经营”）、经营场所面积、经营方式等，红框标出“个人经营”“实体经营场所开展经营活动”等选项', '<b>③ 基本信息：</b>住所行政区划选到街道；组成形式选「个人经营」（红框）；经营方式按实际选（纯网店选“仅通过网络开展经营活动”）；经营场所面积、从业人数按实际填，再添加实体经营场所地址。'],
+            ['basic-ind.jpg', '“个体工商户基本信息”表单：住所行政区划、申请机关、营业执照副本数、从业人数、组成形式（已选“个人经营”）、经营场所面积、经营方式等，红框标出“个人经营”“实体经营场所开展经营活动”等选项', '<b>③ 基本信息：</b>住所行政区划选到街道；组成形式选「个人经营」（红框）；经营方式按实际选（纯网店选“仅通过网络开展经营活动”）；经营场所面积、从业人数按实际填，再添加实体经营场所地址。<b>注意：个体户执照只能写一名经营者</b>（家庭经营可备案参与经营的家庭成员，但不等于股东）；两人以上合伙出资、共担分红，建议注册有限公司，或先签书面合伙协议把出资和分配写清楚，免得以后扯皮。'],
             ['staff-ind.jpg', '“经营者”和“登记联络员信息”两个列表页，红框标出右侧“增加”“添加联络员”按钮', '<b>④ 经营者 / 联络员：</b>点红框【增加】/【添加联络员】，填经营者（本人）和联络员；联络员可以就是经营者本人。'],
             ['mode-ind.jpg', '“后续办理方式”页：红框标出“全程网办（网上申报信息 + 网上提交材料 + 网上电子签名）”“不需要材料辅导”“到各登记机关领取纸质营业执照”等选项', '<b>⑤ 后续办理方式：</b>选「全程网办」＋「不需要材料辅导」；纸质执照选「到登记机关领取」或邮寄（个体户也可只领电子执照）→【下一步】。'],
             ['mats-ind.jpg', '“材料预览”页：列出《个体工商户登记（备案）申请书》、经营者身份证明、经营场所使用文件等，红框标出“上传”按钮和“经营者住所相关文件”“经营场所使用文件”', '<b>⑥ 材料预览与提交：</b>系统自动生成申请书等；带 * 的「经营者住所相关文件」「经营场所使用文件」点【上传】（房产证、租赁合同拍照或 PDF）；核对无误点【提交】。']
@@ -321,6 +321,7 @@
           '<li><b>领电子执照：</b>' + who + '在微信/支付宝搜“电子营业执照”小程序，本人刷脸下载，立刻可用。</li>' +
           '<li><b>领纸质执照：</b>按提交时选的“邮寄”或到政务大厅自取。</li>' +
           '<li><b>被退回补正：</b>按短信提示改（最常见：地址证明照片糊、经营范围选错、身份证过期），改完重交即可。</li>' +
+          '<li><b>纸质执照遗失了？</b>不用慌：在国家企业信用信息公示系统（gsxt.gov.cn）做执照作废声明（或按当地登记系统要求发遗失公告），再申请补领；期间办事可用电子营业执照。</li>' +
           '</ul>' +
           regShots(REG_ELICENSE_PHONE, 'phone');
       }
@@ -347,7 +348,7 @@
             '<div class="step-warn"><b>公司特别注意：公户上的钱不能随意转到老板个人卡。</b>对公账户的钱属于公司，不是老板个人的。只有“有合理理由”才能转私户，例如：① 发工资（有工资表、签劳动合同、按个税申报）；② 报销费用（有真实发票：差旅、采购、办公用品）；③ 还借款（须有当初的借款协议和转账记录，写清“借款”）；④ 支付合法的服务费/货款给对方个人，有合同有发票；⑤ 给股东分红——要依法代扣代缴 <b>20% 股息红利个税</b>。没有真实理由把钱转给自己，税务上会被当作“分红”，照样补 20% 个税，还可能被认定抽逃出资或公私财产混同。</div>' + goCalcLink();
         }
         return '<ol>' +
-          '<li><b>刻章（按需）：</b>要开票、签合同、开对公户时再刻公章；餐饮等需要开票的再刻发票章、财务章；很多地区对新设个体户首套印章免费，先问当地政策。</li>' +
+          '<li><b>刻章（按需）：</b>要签合同、开对公户时再刻公章、财务章；<b>数电票不用发票专用章</b>（票面自带电子签名，不用盖章，见 05 板块），确需开纸质发票等特殊情况再按需刻；很多地区对新设个体户首套印章免费，先问当地政策。</li>' +
           '<li><b>税务信息确认（领照 30 日内，法定）：</b>登录电子税务局 →「个体工商户信息确认」→ 核对并补全信息 → 按需勾新办纳税人套餐；带执照、经营者身份证、银行卡。之后没收入也要按期零申报。领照超过 30 日才来办的：尽快补办即可，一般不处罚；该报不报才有罚款 / 信用风险，拿不准打 12366。</li>' +
           '<li><b>开对公账户（可选）：</b>个体户可以用经营者个人银行卡收付；要开就带执照、公章、经营者身份证去银行。开了公户或想用银行卡自动扣税：开户后 15 日内做「存款账户账号报告」，再签三方协议。</li>' +
           '<li><b>办后置许可（要经营才办）：</b>餐饮办《食品经营许可证》（需现场核查）；卖烟办烟草证；只卖预包装食品做备案；招人办社保登记。</li>' +
@@ -1415,7 +1416,7 @@
   function anNextBtns() {
     return '<div class="an-nextrow">' +
       '<button type="button" class="btn-blue" data-an-go03="1">去 03 税务申报 · 看报税记录 →</button>' +
-      '<button type="button" class="btn-soon" disabled title="06 板块上线后自动开放">办理执照信息变更（06 板块 · 即将上线）</button></div>';
+      '<button type="button" class="btn-text" data-an-go06="1">执照信息要改？去 06 · 执照信息变更 →</button></div>';
   }
 
   var AN_STEPS = {
@@ -1713,6 +1714,13 @@
         toast('已跳到 03 税务申报（' + (anState.board === 'individual' ? '个体户' : '公司') + '）');
         return;
       }
+      var go06 = t.closest && t.closest('[data-an-go06]');
+      if (go06) {
+        chSetBoard(anState.board);
+        switchModule('biz-change', { history: 'push' });
+        toast('已跳到 06 执照信息变更（' + (anState.board === 'individual' ? '个体户' : '公司') + '）');
+        return;
+      }
       var op = t.closest && t.closest('[data-open-print]');
       if (op) { anOpenPrintModal(); return; }
       var shot = t.closest && t.closest('figure.tr-shot img');
@@ -1950,6 +1958,13 @@
         setTfBoard(opState.board);
         switchModule('tax-filing', { history: 'push' });
         toast('已跳到 03 税务申报（' + (opState.board === 'individual' ? '个体户' : '公司') + '）');
+        return;
+      }
+      var go06 = t.closest && t.closest('[data-op-go06]');
+      if (go06) {
+        chSetBoard(opState.board);
+        switchModule('biz-change', { history: 'push' });
+        toast('已跳到 06 执照信息变更（' + (opState.board === 'individual' ? '个体户' : '公司') + '）');
         return;
       }
       var shot = t.closest && t.closest('figure.tr-shot img');
@@ -2227,7 +2242,7 @@
     if (go) go.textContent = n === 0 ? '去下面选事项 ↓' : (n === 1 ? '看这项的流程 ↓' : '看这 ' + n + ' 项的流程 ↓');
     if (nx) {
       nx.hidden = n === 0;
-      nx.textContent = n === 1 ? '下一步：看这项的备材料 ↓' : ('下一步：看这 ' + n + ' 项的备材料 ↓');
+      nx.textContent = n === 0 ? '下一步：先看材料说明 ↓' : (n === 1 ? '下一步：看这项的备材料 ↓' : '下一步：看这 ' + n + ' 项的备材料 ↓');
     }
   }
 
@@ -2790,6 +2805,28 @@
   }
 
   /* ---------- 初始化 ---------- */
+  /* ---------- v4.2 手机端 03 税务申报：把每步的多组截图收进默认折叠，保证单步 ≤2 屏 ---------- */
+  function compactTfShotsMobile() {
+    var view = $('taxFilingView');
+    if (!view || view.getAttribute('data-mshots') === '1') return;
+    if (window.innerWidth > 720) return;
+    view.setAttribute('data-mshots', '1');
+    qa('.tr-step', view).forEach(function (step) {
+      var body = step.querySelector('.tr-step-body') || step;
+      var kids = [];
+      for (var i = 0; i < body.children.length; i++) kids.push(body.children[i]);
+      var shots = kids.filter(function (el) { return el.classList && el.classList.contains('tr-shots'); });
+      if (shots.length < 2) return;
+      var fold = document.createElement('details');
+      fold.className = 'tr-mshots';
+      var sum = document.createElement('summary');
+      sum.innerHTML = '<b>📸 本步截图（' + shots.length + ' 组）</b><span>点开左右滑动查看，点图看高清大图</span>';
+      fold.appendChild(sum);
+      body.insertBefore(fold, shots[0]);
+      shots.forEach(function (s) { fold.appendChild(s); });
+    });
+  }
+
   function init() {
     loadSaved();
 
@@ -2809,6 +2846,7 @@
     setupRegNav();
     setupTfNav();
     setupPrintForModules();
+    compactTfShotsMobile();
 
     // 每次打开默认先落主菜单；仅深链（#reg / #tax-calc 等）直接进入对应板块
     switchModule(initialModule, { keepScroll: true, instant: true, history: 'replace' });
