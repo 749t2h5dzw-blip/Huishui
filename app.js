@@ -1991,7 +1991,8 @@
     }).join('');
 
     $('filingCard').innerHTML =
-      '<div class="card-head"><div><p class="eyebrow">申报清单</p><h3>接下来怎么报税</h3><p class="card-sub">按你的主体和征收方式整理，具体日期以电子税务局为准，遇到节假日顺延。</p></div>' +
+      '<div class="card-head"><div><p class="eyebrow">申报清单</p><h3>接下来怎么报税</h3><p class="card-sub">按你的主体和征收方式整理，具体日期以电子税务局为准，遇到节假日顺延。</p>' +
+        '<p class="card-sub"><button type="button" class="btn-text" id="filingGo03Btn">这些税怎么一步步报？去 03 税务申报板块看算例 →</button></p></div>' +
         '<button type="button" class="btn-outline btn-ics" id="exportIcsBtn">导出日历提醒 (.ics)</button></div>' +
       '<div class="filing-grid">' +
         '<div class="filing-col"><h4>重要时间</h4><ol class="timeline">' + timeline.map(function (it, i) {
@@ -2159,6 +2160,15 @@
     });
     card.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('#exportIcsBtn')) downloadIcs();
+      if (e.target && e.target.closest && e.target.closest('#filingGo03Btn')) {
+        var lic = (current && current.state && current.state.license) || readState().license;
+        if (window.QingshisuanModules && window.QingshisuanModules.switchModule) {
+          window.QingshisuanModules.setTfBoard(lic === 'company' ? 'company' : 'individual');
+          window.QingshisuanModules.switchModule('tax-filing', { history: 'push' });
+        } else {
+          location.hash = '#tax-filing';
+        }
+      }
     });
   }
 

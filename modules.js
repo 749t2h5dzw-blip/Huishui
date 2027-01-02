@@ -2455,6 +2455,11 @@
         toast('已跳到 07 执照注销（' + (chState.board === 'individual' ? '个体户' : '公司') + '）');
         return;
       }
+      var go08 = t.closest && t.closest('[data-ch-go08]');
+      if (go08) {
+        goToTaxCalc(chState.board);
+        return;
+      }
       var shot = t.closest && t.closest('figure.tr-shot img');
       if (shot) {
         openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), shot.getAttribute('data-hd'), shot.naturalWidth, shot.naturalHeight);
