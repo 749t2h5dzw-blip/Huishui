@@ -3291,6 +3291,25 @@
     zxSyncOpen();
   }
 
+  /* ---------- v4.4 手机端 08：把方案试算卡与征收方式对比表默认收进折叠，单区 ≤2 屏 ---------- */
+  function compactTaxCalcMobile() {
+    var view = $('taxCalcView');
+    if (!view || window.innerWidth > 720 || view.getAttribute('data-folded') === '1') return;
+    view.setAttribute('data-folded', '1');
+    [['plannerCard', '税费方案 · 多拿真实成本票能少交多少？', '点开试算'],
+     ['modeCard', '征收方式对比：查账 / 核定 / 定额，哪个更合适？', '点开看']].forEach(function (it) {
+      var el = $(it[0]);
+      if (!el || el.closest('.tax-mfold')) return;
+      var d = document.createElement('details');
+      d.className = 'tax-mfold';
+      var s = document.createElement('summary');
+      s.innerHTML = '<b>' + it[1] + '</b><span>' + it[2] + ' ▾</span>';
+      d.appendChild(s);
+      el.parentNode.insertBefore(d, el);
+      d.appendChild(el);
+    });
+  }
+
   function init() {
     loadSaved();
 
@@ -3312,6 +3331,7 @@
     setupTfNav();
     setupPrintForModules();
     compactTfShotsMobile();
+    compactTaxCalcMobile();
 
     // 每次打开默认先落主菜单；仅深链（#reg / #tax-calc 等）直接进入对应板块
     switchModule(initialModule, { keepScroll: true, instant: true, history: 'replace' });

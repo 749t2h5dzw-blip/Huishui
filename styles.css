@@ -2450,3 +2450,13 @@ table.a4-tbl th { font-weight: 700; text-align: center; width: 23%; }
 .tr-mshots[open] { background: #fff; }
 .tr-mshots > .tr-shots { margin: 0 0 4px; padding: 0 10px; }
 .tr-mshots > .tr-shots::before { display: none; }
+
+/* v4.4 手机端 08：方案试算 / 对比表折叠壳 */
+.tax-mfold { border: 1px solid var(--hairline); border-radius: 12px; margin: 10px 0; background: #f7f9fc; overflow: hidden; }
+.tax-mfold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; color: #0a3f99; }
+.tax-mfold > summary::-webkit-details-marker { display: none; }
+.tax-mfold > summary b { font-weight: 700; }
+.tax-mfold > summary span { font-size: 12px; color: #6e6e73; flex: 0 0 auto; }
+.tax-mfold[open] { background: #fff; }
+.tax-mfold[open] > summary { border-bottom: 1px solid var(--hairline-2); }
+.tax-mfold > #plannerCard, .tax-mfold > #modeCard { margin: 0; border: 0; }
