@@ -53,18 +53,7 @@
     { key: 'annual-report', no: '04', name: '工商年报申报', filled: true },
     { key: 'invoicing', no: '05', name: '开票业务', filled: true },
     { key: 'biz-change', no: '06', name: '执照信息变更业务', filled: true },
-    {
-      key: 'biz-cancel', no: '07', name: '注销执照业务', filled: false,
-      summary: '覆盖执照退出市场的完整流程与注销后义务。本板块框架已就位，正式填充将对普通注销、简易注销、强制注销等最新规则逐项核验。',
-      plans: [
-        { t: '注销路径选择：普通 / 简易', d: '拟梳理：简易注销适用范围、负面清单与排除情形、普通注销的完整清算流程（正式填充核对公示天数与材料原文）。' },
-        { t: '税务清税与清税证明', d: '拟梳理：清税申报、未办结涉税事项处理、税务即办条件与个体户简易注销免交清税证明的情形。' },
-        { t: '清算组、公告与注销申请', d: '拟梳理：公司清算义务与清算组公示、债权人公告、2026 版注销申请书材料与签署简化点。' },
-        { t: '银行账户、社保、印章收尾', d: '拟梳理：基本户与一般户注销顺序、社保公积金账户注销、印章缴销或自行封存处理。' },
-        { t: '吊销≠注销与异常主体退出', d: '拟梳理：被吊销执照后的清算注销义务、经营异常/严重违法失信状态处理、股东失联与代位注销最新政策（届时专项核实）。' },
-        { t: '注销后账簿保存与责任追溯', d: '拟梳理：账簿凭证法定保存年限、简易注销承诺不实的法律责任与恢复登记限制。' }
-      ]
-    },
+    { key: 'biz-cancel', no: '07', name: '注销执照业务', filled: true },
     { key: 'tax-calc', no: '08', name: '税务计算', filled: true }
   ];
   var LICENSE_NAMES = { company: '有限公司', individual: '个体工商户' };
@@ -592,13 +581,14 @@
     if ($('annualReportView')) $('annualReportView').hidden = key !== 'annual-report';
     if ($('openingView')) $('openingView').hidden = key !== 'invoicing';
     if ($('changeView')) $('changeView').hidden = key !== 'biz-change';
-    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'annual-report' && key !== 'invoicing' && key !== 'biz-change' && key !== 'home';
+    if ($('cancelView')) $('cancelView').hidden = key !== 'biz-cancel';
+    var isPlaceholder = key !== 'tax-calc' && key !== 'reg' && key !== 'tax-reg' && key !== 'tax-filing' && key !== 'annual-report' && key !== 'invoicing' && key !== 'biz-change' && key !== 'biz-cancel' && key !== 'home';
     $('placeholderView').hidden = !isPlaceholder;
     if ($('moduleBar')) $('moduleBar').hidden = key === 'home';
 
     if ($('taxCalcTopnav')) $('taxCalcTopnav').hidden = key !== 'tax-calc';
     if ($('regTopnav')) $('regTopnav').hidden = key !== 'reg';
-    if (key !== 'tax-reg' && key !== 'reg' && key !== 'annual-report' && key !== 'invoicing' && key !== 'biz-change') closeTrLightbox();
+    if (key !== 'tax-reg' && key !== 'reg' && key !== 'annual-report' && key !== 'invoicing' && key !== 'biz-change' && key !== 'biz-cancel') closeTrLightbox();
 
     var skip = document.querySelector('.skip-link');
     if (skip) {
@@ -609,6 +599,7 @@
       else if (key === 'annual-report') { skip.setAttribute('href', '#an-start'); skip.textContent = '跳到工商年报内容'; }
       else if (key === 'invoicing') { skip.setAttribute('href', '#op-start'); skip.textContent = '跳到开票业务内容'; }
       else if (key === 'biz-change') { skip.setAttribute('href', '#ch-start'); skip.textContent = '跳到执照信息变更内容'; }
+      else if (key === 'biz-cancel') { skip.setAttribute('href', '#zx-select'); skip.textContent = '跳到执照注销内容'; }
       else if (key === 'home') { skip.setAttribute('href', '#homeGrid'); skip.textContent = '跳到板块入口'; }
       else { skip.setAttribute('href', '#placeholderView'); skip.textContent = '跳到当前板块内容'; }
     }
@@ -1266,6 +1257,10 @@
         chPrintBackup = qa('#changeView details').map(function (d) { return { d: d, open: d.open }; });
         chPrintBackup.forEach(function (x) { x.d.open = true; });
         document.title = '轻税算-执照信息变更办理指南-' + (chState.board === 'company' ? '有限公司' : '个体工商户');
+      } else if (state.module === 'biz-cancel') {
+        zxPrintBackup = qa('#cancelView details').map(function (d) { return { d: d, open: d.open }; });
+        zxPrintBackup.forEach(function (x) { x.d.open = true; });
+        document.title = '轻税算-执照注销办理指南-' + (zxState.board === 'company' ? '有限公司' : '个体工商户');
       } else {
         var cur = MODULES.filter(function (m) { return m.key === state.module; })[0];
         document.title = '轻税算-' + (cur ? cur.name : '');
@@ -1301,6 +1296,10 @@
       if (chPrintBackup) {
         chPrintBackup.forEach(function (x) { x.d.open = x.open; });
         chPrintBackup = null;
+      }
+      if (zxPrintBackup) {
+        zxPrintBackup.forEach(function (x) { x.d.open = x.open; });
+        zxPrintBackup = null;
       }
     });
   }
@@ -1987,6 +1986,7 @@
   var CH_LABEL = { name: '改名称', addr: '改地址', scope: '改经营范围', person: '换负责人', shareholder: '换股东', capital: '改注册资本' };
   var chState = { board: 'individual', prov: '', items: [], done: { individual: {}, company: {} }, open: { 1: true, 2: false, 3: false, 4: false, 5: false }, touchedBoard: false, initialized: false };
   var chPrintBackup = null;
+  var zxPrintBackup = null;
 
   // 第 1 步：每项的要点（按主体区分，避免混入另一主体的内容）
   var CH_S1_ITEM = {
@@ -2448,6 +2448,13 @@
         toast('已跳到 03 税务申报（' + (chState.board === 'individual' ? '个体户' : '公司') + '）');
         return;
       }
+      var go07 = t.closest && t.closest('[data-ch-go07]');
+      if (go07) {
+        zxSetBoard(chState.board);
+        switchModule('biz-cancel', { history: 'push' });
+        toast('已跳到 07 执照注销（' + (chState.board === 'individual' ? '个体户' : '公司') + '）');
+        return;
+      }
       var shot = t.closest && t.closest('figure.tr-shot img');
       if (shot) {
         openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), shot.getAttribute('data-hd'), shot.naturalWidth, shot.naturalHeight);
@@ -2513,7 +2520,7 @@
       setRegLicense(card.getAttribute('data-license-card'));
     });
 
-    ['regView', 'taxRegView', 'annualReportView', 'openingView', 'changeView'].forEach(function (vid) {
+    ['regView', 'taxRegView', 'annualReportView', 'openingView', 'changeView', 'cancelView'].forEach(function (vid) {
       var v = $(vid);
       if (!v) return;
       var hover = function (e) {
@@ -2827,6 +2834,458 @@
     });
   }
 
+/* ---------- 07 执照注销模块（v4.3，从预览版移植；键 qingshisuan-cancel-*） ---------- */
+  var ZX_KEY_DONE = 'qingshisuan-cancel-done-v1';
+  var ZX_KEY_PREFS = 'qingshisuan-cancel-prefs-v1';
+  var ZX_ITEM_ORDER = ['noclose', 'noinv', 'notax', 'nosocial', 'nodebt', 'allhere'];
+  var ZX_ITEM_LABEL = {
+    noclose: '没开张（没实际经营）',
+    noinv: '没领过发票',
+    notax: '没欠税没罚款',
+    nosocial: '员工社保已结清',
+    nodebt: '货款借款都结清了',
+    allhere: '执照印章账本都找得到'
+  };
+  var zxState = {
+    board: 'individual',
+    prov: '',
+    items: [],
+    done: { individual: {}, company: {} },
+    open: { 1: true, 2: false, 3: false, 4: false, 5: false },
+    touchedBoard: false
+  };
+
+  function zxIsPlainObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+  function zxSanitizeItems(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    ZX_ITEM_ORDER.forEach(function (k) { if (arr.indexOf(k) >= 0) out.push(k); });
+    return out;
+  }
+  function zxSaveDone() {
+    var out = { individual: {}, company: {} };
+    for (var i = 1; i <= 5; i++) {
+      if (zxState.done.individual[i] === true) out.individual[i] = true;
+      if (zxState.done.company[i] === true) out.company[i] = true;
+    }
+    safeSet(ZX_KEY_DONE, JSON.stringify(out));
+  }
+  function zxSavePrefs() {
+    var o = {};
+    for (var i = 1; i <= 5; i++) o[i] = zxState.open[i] === true;
+    safeSet(ZX_KEY_PREFS, JSON.stringify({ board: zxState.board, prov: zxState.prov, open: o, items: zxState.items, touchedBoard: zxState.touchedBoard }));
+  }
+  function zxBoardLabel() { return zxState.board === 'individual' ? '个体户' : '公司'; }
+  function zxProvObj() {
+    for (var i = 0; i < AN_PROVS.length; i++) if (AN_PROVS[i].name === zxState.prov) return AN_PROVS[i];
+    return null;
+  }
+  function zxTaxUrl() { var p = zxProvObj(); return p && p.taxUrl ? p.taxUrl : 'https://www.chinatax.gov.cn/'; }
+  function zxUpdateProvLinks() {
+    var view = $('cancelView');
+    if (!view) return;
+    var p = zxProvObj();
+    qa('[data-prov-link="tax"]', view).forEach(function (a) {
+      a.href = zxTaxUrl();
+      if (a.hasAttribute('data-dyn-text')) a.textContent = p ? (p.name + '电子税务局 ↗') : '电子税务局（先选省直达） ↗';
+    });
+  }
+
+  /* 情况解释（按主体隔离） */
+  var ZX_SITU_INFO = {
+    noclose: '领照后<b>没有实际经营</b>：税务端没报过税、没领过票，基本不用补什么，是注销最快的情况。<span data-board-only="individual">个体户简易注销免公示、免承诺书，推送税务等部门 10 日内无异议直接办。</span><span data-board-only="company" hidden>公司公示 20 日后申请，未办过涉税事宜的<b>免办清税证明</b>。</span>',
+    noinv: '<b>没领过发票（含代开）</b>：没有票种核定和发票结存；<span data-board-only="individual">清税很轻；</span><span data-board-only="company" hidden>同时无欠税罚款、无其他未办结涉税事项的，<b>免予到税务部门单独办清税证明</b>，可直接申请简易注销。</span>领过税控盘 / UKey、纸质发票的先缴销。',
+    notax: '<b>无欠税（滞纳金）、无罚款、无未办结涉税事项</b>：简易注销的硬条件之一，也是免办清税证明的前提之一。自查：电子税务局【我要查询】看欠税和未申报记录。',
+    nosocial: '<b>员工社保已结清</b>：没有欠缴的社保费，员工工资、补偿处理完——这是《市场主体登记管理条例》简易注销的法定条件之一；社保 / 公积金单位账户注销放在第 5 步。',
+    nodebt: '<b>债权债务已结清</b>：没有未清偿的货款、借款、租金等——简易注销的核心条件。<span data-board-only="company" hidden>承诺「无债务」不实的，股东对注销前的债务承担<b>连带责任</b>。</span>有纠纷的找会计公司或律师。',
+    allhere: '<b>执照、印章、账本都找得到</b>：注销登记要<b>缴回纸质执照正、副本</b>；账簿等涉税资料<b>保存 10 年</b>不能销毁；执照遗失的先在公示系统作废声明再办（见 01 板块）。'
+  };
+
+  /* 路径判定：noclose 隐含无票、无税、无社保、无债务；顺序 debt > tax > social > easy */
+  function zxVerdict() {
+    var has = function (k) { return zxState.items.indexOf(k) >= 0; };
+    var closed = has('noclose');
+    if (!closed && !has('nodebt')) {
+      return {
+        key: 'debt', cls: 'bad',
+        title: '还没确认「债务都结清了」——先处理债务，再谈注销',
+        text: '你没勾「货款借款都结清了」。先把债务还清或与债权人书面达成一致，再办注销；<span data-board-only="company" hidden>如果确实有没结清的债务，公司走<b>一般注销</b>（45 日债权人公告 + 清算报告）；</span>有债务纠纷、正在被起诉或被调查的，直接找会计公司或律师，别硬走简易注销——<span data-board-only="company" hidden>承诺不实股东要承担连带责任。</span>'
+      };
+    }
+    if (!closed && !has('notax')) {
+      return {
+        key: 'tax', cls: 'warn',
+        title: '先把税务的尾巴补干净，再回来',
+        text: '有欠税、滞纳金、罚款或没报的税，要先<b>补申报、补缴</b>（怎么补申报看 03 板块），办完清税再注销。补完后你的情况就满足简易条件了，回到第 2 步按流程走。'
+      };
+    }
+    if (!closed && !has('nosocial')) {
+      return {
+        key: 'social', cls: 'warn',
+        title: '先结清员工社保，再办注销',
+        text: '有员工社保没结清的，先结清社保费用、处理完员工工资和补偿（这是简易注销的法定条件），社保 / 公积金单位账户的注销放到第 5 步收尾一起办。'
+      };
+    }
+    var v = {
+      key: 'easy', cls: 'ok',
+      title: zxState.board === 'individual' ? '✅ 可以走简易注销（最快的一条路）' : '✅ 可以走简易注销（公示 20 天）',
+      text: zxState.board === 'individual'
+        ? (closed ? '没开张 = 没实际经营，税务端没报过税、没领过票 → 个体户简易注销：<b>免公示、免承诺书</b>，直接提交注销登记，登记机关推送税务等部门，<b>10 日内无异议直接办</b>。未办过涉税事宜的，连清税证明都免办。'
+                  : '无债权债务、税社保都干净 → 个体户简易注销：<b>免公示、免承诺书</b>，直接提交注销登记，登记机关推送税务等部门，<b>10 日内无异议直接办</b>。未领票且无欠税的，清税证明也免办。')
+        : (closed ? '没开张 = 没实际经营，未办过涉税事宜 → 公司简易注销：公示系统公告《简易注销全体投资人承诺书》<b>20 日</b>（全体投资人签字）→ 期满无异议 20 日内申请注销，<b>免办清税证明</b>。公示期别再经营；承诺不实股东担连带责任。'
+                  : '无债权债务、税社保都干净 → 公司简易注销：公示系统公告《简易注销全体投资人承诺书》<b>20 日</b>（全体投资人签字）→ 期满无异议 20 日内申请注销。<b>未领票且无欠税罚款的，免办清税证明</b>。公示期别再经营；承诺不实股东担连带责任。')
+    };
+    if (!has('allhere')) {
+      v.text += ' 你没勾「执照印章账本都找得到」：执照遗失的先在公示系统做<b>作废声明</b>再注销（见 01 板块）；账簿等涉税资料<b>保存 10 年</b>。';
+    }
+    return v;
+  }
+
+  /* 判定后按所选情况合并办理要点 */
+  function zxMultiRows() {
+    var isCo = zxState.board === 'company';
+    var v = zxVerdict();
+    var has = function (k) { return zxState.items.indexOf(k) >= 0; };
+    var rows = [];
+    rows.push({
+      m: '注销登记申请书（一份）',
+      h: '系统自动生成、不用盖章；' + (isCo ? '由法定代表人 / 联络员实名签名' : '由经营者本人实名签名') + '。',
+      c: '注销登记'
+    });
+    if (v.key === 'easy' || v.key === 'tax' || v.key === 'social' || v.key === 'debt') {
+      var taxNote;
+      if (has('noclose')) taxNote = '没开张、没办过涉税事宜的<b>免办清税证明</b>；办过的按下面一般情形核验。';
+      else if (has('noinv') && has('notax')) taxNote = '你「没领过发票 + 没欠税罚款」——<b>免予单独办清税证明</b>，清税信息部门共享自动核验。';
+      else taxNote = '电子税务局办「清税申报」后开具；已共享信息的<b>不用交纸质</b>。' + (isCo ? '' : '个体户还要办完经营所得个税的汇算清缴 / 清算申报。');
+      rows.push({ m: '清税证明', h: taxNote, c: '清税申报（第 2 步）' });
+    }
+    if (isCo && v.key === 'easy') {
+      rows.push({
+        m: '《简易注销全体投资人承诺书》',
+        h: '公示系统下载模板 → <b>全体投资人</b>签字 → 上传发布，公告 <b>20 日</b>；期满无异议 20 日内申请注销。官方制式模板，不用自己写。',
+        c: '简易注销公告（第 3 步）'
+      });
+    }
+    if (isCo && v.key === 'debt') {
+      rows.push({
+        m: '解散决议 + 清算报告 + 债权人公告',
+        h: '一般注销三件套：解散决议（代表 <b>2/3 以上表决权</b>股东签）、清算报告（股东会确认）、债权人公告（<b>45 日</b>，公示系统发布免报纸）。较复杂，建议找会计公司。',
+        c: '一般注销（第 3 步）'
+      });
+    }
+    if (!has('allhere')) {
+      rows.push({
+        m: '执照作废声明 / 遗失公告',
+        h: '纸质执照遗失的：公示系统作废声明（或当地要求公告）后再缴回 / 注销；见 01 板块「纸质执照遗失」。',
+        c: '执照没找齐'
+      });
+    }
+    rows.push({
+      m: '营业执照正、副本',
+      h: '已领纸质执照的<b>缴回</b>；电子执照核准注销后自动失效。',
+      c: '注销登记（第 4 步）'
+    });
+    return rows;
+  }
+
+  function zxRenderMulti(n) {
+    var view = $('cancelView');
+    if (!view) return;
+    var head = $('zxMultiHead');
+    var items = $('zxMultiItems');
+    var mats = $('zxMultiMats');
+    if (n < 2) {
+      if (head) head.innerHTML = '';
+      if (items) items.innerHTML = '';
+      if (mats) mats.innerHTML = '';
+      zxApplyBoardOnly();
+      return;
+    }
+    var names = zxState.items.map(function (k) { return ZX_ITEM_LABEL[k]; }).join('、');
+    var v = zxVerdict();
+    if (head) head.innerHTML = '你勾了 ' + n + ' 项情况（' + names + '）→ 判定：<b>' + v.title + '</b> ' + v.text;
+    if (items) {
+      var h = '';
+      zxState.items.forEach(function (k, i) {
+        var d = ZX_SITU_INFO[k];
+        if (!d) return;
+        h += '<div class="an-multi-item"><p class="an-multi-t">' + (i + 1) + '. ' + ZX_ITEM_LABEL[k] + '</p><p>' + d + '</p></div>';
+      });
+      items.innerHTML = h;
+    }
+    if (mats) {
+      var rows = zxMultiRows();
+      var m = '<p class="an-multi-sub"><b>按你的情况合并好的办理要点（重复的只说一次）：</b></p><table class="tr-mini"><tr><th style="width:30%">要办的 / 要备的</th><td><b>怎么来 / 说明</b></td></tr>';
+      rows.forEach(function (r) {
+        m += '<tr><th>' + r.m + '</th><td>' + r.h + '<span class="an-mat-cov">用于：' + r.c + '</span></td></tr>';
+      });
+      m += '</table>';
+      mats.innerHTML = m;
+    }
+    zxApplyBoardOnly();
+  }
+
+  function zxRenderInlineAdd() {
+    var view = $('cancelView');
+    if (!view) return;
+    var box = $('zxInlineAdd');
+    if (!box) return;
+    var n = zxState.items.length;
+    if (n === 0) { box.hidden = true; box.innerHTML = ''; return; }
+    var rest = ZX_ITEM_ORDER.filter(function (k) { return zxState.items.indexOf(k) < 0; });
+    if (!rest.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var html = '<span class="an-inline-lb">还有要补充的情况？点一下加进来：</span>';
+    rest.forEach(function (k) {
+      html += '<button type="button" class="an-chip an-chip-add" data-add-item="' + k + '">' + ZX_ITEM_LABEL[k] + '</button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function zxSyncPickUI() {
+    var n = zxState.items.length;
+    var sum = $('zxPickSummary');
+    var go = $('zxPickGo');
+    var nx = $('zxS1Next');
+    if (sum) {
+      if (n === 0) {
+        sum.textContent = '还没勾情况：点上面按钮逐项确认（符合的都点上）';
+        sum.className = 'an-pick-sum';
+      } else {
+        var v = zxVerdict();
+        sum.textContent = '已勾 ' + n + ' 项 → 判定：' + v.title;
+        sum.className = 'an-pick-sum is-on';
+      }
+    }
+    if (go) go.textContent = n === 0 ? '去下面看判定 ↓' : (n === 1 ? '看这项判定和要点 ↓' : '看判定和合并要点 ↓');
+    if (nx) {
+      nx.hidden = n === 0;
+      nx.textContent = n === 0 ? '' : '下一步：清税申报（第 2 步）↓';
+    }
+  }
+
+  function zxApplyBoardOnly() {
+    var view = $('cancelView');
+    if (!view) return;
+    qa('[data-board-only]', view).forEach(function (el) {
+      el.hidden = el.getAttribute('data-board-only') !== zxState.board;
+    });
+  }
+
+  function zxApplyItem() {
+    zxState.items = zxSanitizeItems(zxState.items);
+    var n = zxState.items.length;
+    var view = $('cancelView');
+    if (!view) return;
+    zxRenderMulti(n);
+    zxRenderInlineAdd();
+    zxApplyBoardOnly();
+    qa('[data-item-btn]', view).forEach(function (b) {
+      var it = b.getAttribute('data-item-btn');
+      var on = zxState.items.indexOf(it) >= 0;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    qa('[data-item]', view).forEach(function (el) {
+      var k = el.getAttribute('data-item');
+      var show;
+      if (k === 'none') show = n === 0;
+      else if (k === 'multi') show = n >= 2;
+      else show = n === 1 && zxState.items[0] === k;
+      el.hidden = !show;
+    });
+    zxSyncPickUI();
+  }
+
+  function zxApplyBoard() {
+    var view = $('cancelView');
+    if (!view) return;
+    qa('[data-board]', view).forEach(function (b) {
+      var on = b.getAttribute('data-board') === zxState.board;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    zxApplyBoardOnly();
+    zxApplyItem();
+    zxSyncDoneUI();
+  }
+
+  function zxSyncDoneUI() {
+    var b = zxState.done[zxState.board] || {}, n = 0;
+    for (var i = 1; i <= 5; i++) if (b[i] === true) n++;
+    var prog = $('zxProg');
+    if (prog) prog.textContent = zxBoardLabel() + '进度：已办 ' + n + ' / 5 步';
+    var view = $('cancelView');
+    if (!view) return;
+    qa('.zx-done-btn', view).forEach(function (btn) {
+      var st = btn.getAttribute('data-step'), on = b[st] === true;
+      btn.classList.toggle('is-done', on);
+      btn.textContent = on ? '已办妥 ✓（点击取消）' : '标记为已完成';
+    });
+  }
+
+  function zxSyncOpen() {
+    for (var i = 1; i <= 5; i++) {
+      var d = $('zx-s' + i);
+      if (d) d.open = zxState.open[i] === true;
+    }
+  }
+
+  function zxJumpToStep(no) {
+    var d = $('zx-s' + no);
+    if (!d) return;
+    zxState.open[no] = true; zxSavePrefs();
+    d.open = true;
+    setTimeout(function () { scrollToId(d.id); }, 30);
+  }
+
+  function zxSetBoard(key, manual) {
+    if (key !== 'company') key = 'individual';
+    zxState.board = key;
+    if (manual) zxState.touchedBoard = true;
+    zxApplyBoard();
+    zxSavePrefs();
+  }
+
+  function initCancelModule() {
+    var view = $('cancelView');
+    if (!view) return;
+
+    var rawD = safeGet(ZX_KEY_DONE);
+    if (rawD) {
+      try {
+        var pd = JSON.parse(rawD);
+        if (zxIsPlainObj(pd)) {
+          var clean = { individual: {}, company: {} };
+          ['individual', 'company'].forEach(function (b) {
+            if (zxIsPlainObj(pd[b])) { for (var i = 1; i <= 5; i++) if (pd[b][i] === true) clean[b][i] = true; }
+          });
+          zxState.done = clean;
+        }
+      } catch (e) { /* 忽略脏数据 */ }
+    }
+
+    var rawP = safeGet(ZX_KEY_PREFS);
+    var prefs = null;
+    if (rawP) {
+      try { var p = JSON.parse(rawP); if (zxIsPlainObj(p)) prefs = p; } catch (e) { prefs = null; }
+    }
+    if (prefs) {
+      if (prefs.board === 'individual' || prefs.board === 'company') zxState.board = prefs.board;
+      if (typeof prefs.prov === 'string' && (prefs.prov === '' || AN_PROVS.some(function (x) { return x.name === prefs.prov; }))) zxState.prov = prefs.prov;
+      zxState.touchedBoard = !!prefs.touchedBoard;
+      if (Array.isArray(prefs.items)) zxState.items = zxSanitizeItems(prefs.items);
+      if (zxIsPlainObj(prefs.open)) {
+        for (var n = 1; n <= 5; n++) zxState.open[n] = prefs.open[n] === true;
+        if (!zxState.open[1] && !zxState.open[2] && !zxState.open[3] && !zxState.open[4] && !zxState.open[5]) zxState.open[1] = true;
+      }
+    } else {
+      zxState.board = state.license === 'company' ? 'company' : 'individual';
+    }
+
+    // 省份下拉
+    var sel = $('zxProvSelect');
+    if (sel) {
+      AN_PROVS.forEach(function (pr) {
+        var o = document.createElement('option');
+        o.value = pr.name; o.textContent = pr.name;
+        sel.appendChild(o);
+      });
+      sel.value = zxState.prov;
+      sel.addEventListener('change', function () {
+        zxState.prov = sel.value;
+        zxSavePrefs();
+        zxUpdateProvLinks();
+      });
+    }
+
+    // 步骤展开记忆
+    var card = $('zx-steps-card');
+    if (card) {
+      card.addEventListener('toggle', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-step')) {
+          zxState.open[e.target.getAttribute('data-step')] = e.target.open === true;
+          zxSavePrefs();
+        }
+      }, true);
+    }
+
+    // 全部展开 / 收起
+    var exp = $('zxExpand');
+    var col = $('zxCollapse');
+    if (exp) exp.addEventListener('click', function () {
+      for (var i = 1; i <= 5; i++) zxState.open[i] = true;
+      zxSavePrefs(); zxSyncOpen();
+    });
+    if (col) col.addEventListener('click', function () {
+      for (var i = 1; i <= 5; i++) zxState.open[i] = false;
+      zxSavePrefs(); zxSyncOpen();
+    });
+
+    // 步骤小导航 + 选择区按钮
+    qa('[data-jump]', view).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        zxJumpToStep(a.getAttribute('data-jump'));
+      });
+    });
+    var pickGo = $('zxPickGo');
+    if (pickGo) pickGo.addEventListener('click', function () { zxJumpToStep(1); });
+
+    // 页内事件委托
+    view.addEventListener('click', function (e) {
+      var t = e.target;
+      var bBtn = t.closest && t.closest('[data-board]');
+      if (bBtn && view.contains(bBtn)) { zxSetBoard(bBtn.getAttribute('data-board'), true); return; }
+      var itemBtn = t.closest && t.closest('[data-item-btn]');
+      if (itemBtn) {
+        var it = itemBtn.getAttribute('data-item-btn');
+        if (ZX_ITEM_ORDER.indexOf(it) >= 0) {
+          var idx = zxState.items.indexOf(it);
+          if (idx >= 0) zxState.items.splice(idx, 1);
+          else zxState.items.push(it);
+          zxApplyItem(); zxSavePrefs();
+        }
+        return;
+      }
+      var addBtn = t.closest && t.closest('[data-add-item]');
+      if (addBtn) {
+        var ak = addBtn.getAttribute('data-add-item');
+        if (ZX_ITEM_ORDER.indexOf(ak) >= 0 && zxState.items.indexOf(ak) < 0) {
+          zxState.items.push(ak);
+          zxApplyItem(); zxSavePrefs();
+        }
+        return;
+      }
+      var doneBtn = t.closest && t.closest('.zx-done-btn');
+      if (doneBtn) {
+        var st = doneBtn.getAttribute('data-step');
+        if (!zxState.done[zxState.board]) zxState.done[zxState.board] = {};
+        if (zxState.done[zxState.board][st] === true) delete zxState.done[zxState.board][st];
+        else zxState.done[zxState.board][st] = true;
+        zxSaveDone(); zxSyncDoneUI();
+        return;
+      }
+      var crossGo = t.closest && t.closest('[data-zx-go]');
+      if (crossGo) {
+        var dest = crossGo.getAttribute('data-zx-go');
+        if (dest === 'tax-reg') { setTrSubject(zxState.board === 'company' ? 'company' : 'individual'); switchModule('tax-reg', { history: 'push' }); toast('已跳到 02 税务登记（' + zxBoardLabel() + '）'); return; }
+        if (dest === 'tax-filing') { setTfBoard(zxState.board === 'company' ? 'company' : 'individual'); switchModule('tax-filing', { history: 'push' }); toast('已跳到 03 税务申报（' + zxBoardLabel() + '）'); return; }
+        return;
+      }
+      var backTop = t.closest && t.closest('#zxBackTop');
+      if (backTop) { e.preventDefault(); scrollToId('zx-select'); return; }
+      var shot = t.closest && t.closest('figure.tr-shot img');
+      if (shot) {
+        openTrLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), shot.getAttribute('data-hd'), shot.naturalWidth, shot.naturalHeight);
+      }
+    });
+
+    zxApplyBoard();
+    zxUpdateProvLinks();
+    zxSyncOpen();
+  }
+
   function init() {
     loadSaved();
 
@@ -2842,6 +3301,7 @@
     initAnnualModule();
     initOpeningModule();
     initChangeModule();
+    initCancelModule();
     bindEvents();
     setupRegNav();
     setupTfNav();
@@ -2872,6 +3332,8 @@
       getOpeningState: function () { return { board: opState.board, prov: opState.prov, done: opState.done }; },
       setChangeBoard: function (k) { chSetBoard(k, true); },
       getChangeState: function () { return { board: chState.board, prov: chState.prov, items: chState.items.slice(), done: chState.done }; },
+      setCancelBoard: function (k) { zxSetBoard(k, true); },
+      getCancelState: function () { return { board: zxState.board, prov: zxState.prov, items: zxState.items.slice(), done: zxState.done }; },
       getProfile: function () { return effectiveProfile(state.license); }
     };
   }

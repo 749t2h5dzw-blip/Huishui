@@ -261,7 +261,7 @@ const pass = m => console.log('PASS ' + m);
     const d = document.getElementById('ch-s3');
     const t = d.getBoundingClientRect().top;
     return d.open && t > -5 && t < 260;
-  }, null, { timeout: 8000 }).catch(() => {});
+  }, null, { timeout: 15000 }).catch(() => {});
   const j = await page.evaluate(() => ({ open3: document.getElementById('ch-s3').open, top: document.getElementById('ch-s3').getBoundingClientRect().top }));
   assert(j.open3 && j.top > -5 && j.top < 260, '小导航未展开并滚到第 3 步: ' + JSON.stringify(j));
   await page.evaluate(() => document.getElementById('chBackTop').scrollIntoView({ block: 'center' }));

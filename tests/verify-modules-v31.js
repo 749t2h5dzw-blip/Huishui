@@ -37,9 +37,9 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   assert.strictEqual(await page.locator('.home-card').count(), 8);
   const homeNames = await page.$$eval('.home-card-name', els => els.map(e => e.textContent.trim()));
   assert.deepStrictEqual(homeNames, ['注册执照', '税务登记', '税务申报', '工商年报申报', '开票业务', '执照信息变更业务', '注销执照业务', '税务计算']);
-  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 7, '01、02、03、04、05、06 与 08 显示可直接使用');
+  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 8, '01-08 全部板块显示可直接使用');
   const homeText = await page.textContent('#homeView');
-  assert(homeText.includes('从哪一步开始？') && homeText.includes('框架已建 · 内容完善中') && homeText.includes('上次查看') === false);
+  assert(homeText.includes('从哪一步开始？') && !homeText.includes('框架已建 · 内容完善中') && homeText.includes('上次查看') === false);
   assert(!(await page.isVisible('#moduleBar')));
   const tabTexts = await page.$$eval('.module-tab', bs => bs.map(b => b.textContent.replace(/\s+/g, '').trim()));
   assert.deepStrictEqual(tabTexts, ['01注册执照', '02税务登记', '03税务申报', '04工商年报申报', '05开票业务', '06执照信息变更业务', '07注销执照业务', '08税务计算']);
@@ -323,18 +323,20 @@ const pass = (m) => { report.push(m); console.log('PASS ' + m); };
   await page.waitForTimeout(350);
   assert.strictEqual(await page.inputValue('#license'), 'company');
   assert.strictEqual(await page.getAttribute('#licenseSeg .seg-btn.active', 'data-value'), 'company');
-  // 占位页跳测算带回个体户
+  // 07 页签直达 + 跳测算带回个体户（07 已上线，占位页不再出现）
   await page.evaluate(() => window.QingshisuanModules.setRegLicense('individual'));
   await page.click('[data-module-tab="biz-cancel"]');
-  await page.waitForTimeout(150);
-  await page.click('#placeholderView [data-ph-action="tax-calc"]');
+  await page.waitForSelector('#cancelView:not([hidden])');
+  assert.strictEqual(await page.evaluate(() => window.QingshisuanModules.getActiveModule()), 'biz-cancel');
+  assert.strictEqual(await page.evaluate(() => document.getElementById('placeholderView').innerHTML), '', '占位页应为空');
+  await page.click('[data-module-tab="tax-calc"]');
   await page.waitForSelector('#taxCalcView:not([hidden]) .summary-amount');
   await page.waitForTimeout(350);
-  assert.strictEqual(await page.inputValue('#license'), 'individual');
+  assert.strictEqual(await page.inputValue('#license'), 'company');
   await page.click('#resetBtn');
   await page.waitForTimeout(200);
   assert.strictEqual((await page.textContent('.summary-amount')).trim(), '¥25,791.96');
-  pass('6. 注册页与占位页“去测算”均携带当前主体进入 08，并保留原草稿数据；恢复默认后总览仍 ¥25,791.96');
+  pass('6. 注册页跳测算携带主体、07 页签直达不覆盖测算草稿；恢复默认后总览仍 ¥25,791.96');
 
   // ================= 7. 按月 12 个月真实计算 =================
   await page.fill('#specialRate', '0');

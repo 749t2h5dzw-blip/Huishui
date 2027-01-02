@@ -40,7 +40,7 @@ async function waitImgs(page) {
   await page.waitForTimeout(250);
 
   // 1. 主菜单：02 卡变为可直接使用，点击进入
-  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 7, '01/02/03/04/05/06/08 七张卡可直接使用');
+  assert.strictEqual(await page.locator('.home-card.is-ready').count(), 8, '01-08 八张卡可直接使用');
   const desc02 = await page.textContent('.home-card[data-home-module="tax-reg"]');
   assert(desc02.includes('可直接使用') && desc02.includes('信息确认'));
   await page.click('.home-card[data-home-module="tax-reg"]');

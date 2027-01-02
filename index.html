@@ -63,7 +63,7 @@
   </div>
   <div class="home-wrap">
     <div class="home-grid" id="homeGrid"></div>
-    <p class="home-foot">注册执照、税务登记、税务申报、工商年报、开票业务、执照信息变更与税务计算可直接使用；07 注销执照即将上线。</p>
+    <p class="home-foot">注册执照、税务登记、税务申报、工商年报、开票业务、执照信息变更、执照注销与税务计算全部可直接使用。</p>
   </div>
 </section>
 
@@ -746,7 +746,7 @@
             <li>经营范围涉及<b>跨境电商 / 进出口、境外贸易</b>，或<b>特殊行业许可</b>（医疗、办学、娱乐场所等）的：本站不涉及这些业务，建议找<b>会计公司 / 代办机构</b>办理。</li>
             <li>地址、经营者信息变了及时变更；官方全程不收费、账号本人使用、截图遮住身份证号/手机号/税号。</li>
             <li><b>留 3 张图</b>：信息确认“已完成”、税费种认定（申报日历）、发票额度页。</li>
-            <li><b>以后不干了：</b>先办「清税申报」拿清税证明，再办市场监管的注销——<b>税务注销在前、工商注销在后</b>，顺序别反；线上办不了的带执照和身份证去大厅。过渡期拿不准先找会计公司；<b>07 注销执照板块上线后有完整指引</b>。</li>
+            <li><b>以后不干了：</b>先办「清税申报」拿清税证明，再办市场监管的注销——<b>税务注销在前、工商注销在后</b>，顺序别反；线上办不了的带执照和身份证去大厅。过渡期拿不准先找会计公司；<b>完整指引见 07 注销执照板块</b>。</li>
           </ul>
         </div>
       </details>
@@ -875,7 +875,7 @@
             <li class="tr-cross-li no-print"><button type="button" class="btn-text" data-go-reg="company" data-step="6">去 01 注册执照 · 看「公司特别注意」→</button></li>
             <li>地址、法人、财务负责人等变了及时变更；官方不收费、账号本人使用、截图遮码。</li>
             <li><b>留 3 张图</b>：信息确认“已完成”、税费种认定（申报日历）、发票额度页。</li>
-            <li><b>以后不干了：</b>先办「清税申报」拿清税证明，再办市场监管的注销——<b>税务注销在前、工商注销在后</b>，顺序别反；线上办不了的带执照和身份证去大厅。过渡期拿不准先找会计公司；<b>07 注销执照板块上线后有完整指引</b>。</li>
+            <li><b>以后不干了：</b>先办「清税申报」拿清税证明，再办市场监管的注销——<b>税务注销在前、工商注销在后</b>，顺序别反；线上办不了的带执照和身份证去大厅。过渡期拿不准先找会计公司；<b>完整指引见 07 注销执照板块</b>。</li>
           </ul>
         </div>
       </details>
@@ -2298,7 +2298,7 @@
           </div>
           <div class="an-nextrow">
             <button type="button" class="btn-blue" data-ch-go03="1">去 03 税务申报 · 改完去确认税务信息 →</button>
-            <button type="button" class="btn-soon" disabled title="07 板块上线后自动开放">办理执照注销（07 板块 · 即将上线）</button>
+            <button type="button" class="btn-text" data-ch-go07="1">店不开了？去 07 · 执照注销 →</button>
           </div>
           <div class="step-done no-print"><button type="button" class="step-done-btn an-done-btn" data-step="5">标记为已完成</button></div>
         </div>
@@ -2393,6 +2393,339 @@
   </div>
 </section>
 
+<!-- ======================= 07 执照注销板块（v4.3 正式版） ======================= -->
+<section class="module-view" id="cancelView" data-module-view="biz-cancel" aria-label="执照注销板块" hidden>
+<header class="tr-hero">
+    <p class="eyebrow">开店到经营全流程 · 执照注销</p>
+    <h1>执照注销，5 步干净退场</h1>
+    <p class="tr-lead">店不开了别一扔了之：先在<b>税务</b>把税结清（清税申报），再到<b>市场监管</b>办注销登记、缴回执照，最后收尾银行、印章、社保。税务在前、工商在后，顺序别反。</p>
+    <div class="an-scope"><b>适用范围：</b>只做国内生意的小规模个体户和小规模有限公司的正常注销。<b>做出口、外贸业务（有海关登记 / 进出口经营权）的企业注销不适用本页</b>——涉及出口退（免）税清算，建议直接找会计公司或代账公司。<br><b>执照被吊销、被列入经营异常名录、有债务纠纷或正在被立案调查的</b>，属于复杂注销，先咨询会计公司或律师。</div>
+  </header>
+
+  <div class="tr-wrap" style="padding-left:0;padding-right:0;max-width:none;">
+
+    <div class="an-select-card" id="zx-select">
+      <div class="an-prov-row">
+        <label for="provSelect"><b>执照登记省份</b>（选好后，下面「本省电子税务局」等链接自动跟着变）：</label>
+        <select id="zxProvSelect"><option value="">全国入口（暂不选省）</option></select>
+      </div>
+
+      <p class="an-select-q"><span>第一步：你的执照是哪种主体？</span><span class="an-prog" id="zxProg">个体户进度：已办 0 / 5 步</span></p>
+      <div class="segment tr-subject-seg an-subject-seg" role="group" aria-label="选择主体查看注销说明" style="padding-top:0;border-top:0;margin-bottom:14px;">
+        <button type="button" class="seg-btn active" data-board="individual" aria-pressed="true">
+          <span class="tr-seg-t">个体工商户</span>
+          <span class="tr-seg-d">简易注销免公示 · 登记机关推送税务 10 日无异议直接办</span>
+        </button>
+        <button type="button" class="seg-btn" data-board="company" aria-pressed="false">
+          <span class="tr-seg-t">有限公司</span>
+          <span class="tr-seg-d">简易公示 20 天 · 一般清算公告 45 天</span>
+        </button>
+      </div>
+
+      <div class="an-pickbox" id="zx-pickbox">
+        <div class="an-pickbox-head">
+          <span class="an-pickbox-title">第二步：你的情况自查<span class="an-pickbox-badge">逐项确认 · 可多选</span></span>
+          <span class="an-pickbox-sub">符合的都点上（比如「没开张 + 没领过发票 + 没欠税」三项一起选），选完系统告诉你能走哪条注销路。</span>
+        </div>
+        <div class="an-item-row" role="group" aria-label="勾选你的注销情况（可多选）">
+          <button type="button" class="an-chip" data-item-btn="noclose" aria-pressed="false">没开张（没实际经营）</button>
+          <button type="button" class="an-chip" data-item-btn="noinv" aria-pressed="false">没领过发票</button>
+          <button type="button" class="an-chip" data-item-btn="notax" aria-pressed="false">没欠税没罚款</button>
+          <button type="button" class="an-chip" data-item-btn="nosocial" aria-pressed="false">员工社保已结清</button>
+          <button type="button" class="an-chip" data-item-btn="nodebt" aria-pressed="false">货款借款都结清了</button>
+          <button type="button" class="an-chip" data-item-btn="allhere" aria-pressed="false">执照印章账本都找得到</button>
+        </div>
+        <p class="an-item-hint">有哪项不符合就先别勾——勾完下面会明确告诉你先补什么、再走哪条路。</p>
+        <div class="an-pick-foot">
+          <span class="an-pick-sum" id="zxPickSummary">还没勾情况：点上面按钮逐项确认（符合的都点上）</span>
+          <button type="button" class="an-pick-go" id="zxPickGo">去下面看判定 ↓</button>
+        </div>
+      </div>
+
+      <div class="tr-stepnav" role="group" aria-label="跳到某一步" style="margin-top:12px;">
+        <a href="#zx-s1" data-jump="1">1 对号入座</a>
+        <a href="#zx-s2" data-jump="2">2 清税申报</a>
+        <a href="#zx-s3" data-jump="3">3 公示公告</a>
+        <a href="#zx-s4" data-jump="4">4 注销登记</a>
+        <a href="#zx-s5" data-jump="5">5 收尾确认</a>
+      </div>
+    </div>
+
+    <!-- 只显示当前主体自己的要点，不再混排另一主体内容 -->
+    <section class="card tr-fold" id="zx-diff">
+      <details>
+        <summary><span><strong>先看关键点</strong><small>三句话记住你这个主体的注销</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner" data-board-only="individual">
+          <ul>
+            <li><b>个体户注销最简单：</b>未开业或无债权债务（含已结清税款、工资、社保）的，走<b>简易注销</b>——「两证整合」后设立的<b>免公示、免承诺书</b>，登记机关把申请推送税务等部门，<b>10 日内无异议直接办注销</b>。</li>
+            <li><b>顺序铁律：税务在前。</b>先把没报的税补报、该缴的税款缴清（电子税务局「清税申报」）；清税信息部门共享，一般<b>不用交纸质清税证明</b>。</li>
+            <li><b>被吊销 ≠ 可以不管：</b>执照被吊销、被列经营异常的<b>不适用简易注销</b>；吊销转注销、有债务纠纷的复杂情形，直接找会计公司或律师，别自己硬办。</li>
+          </ul>
+        </div>
+        <div class="tr-fold-inner" data-board-only="company" hidden>
+          <ul>
+            <li><b>公司注销两条路：</b>未开业或无债权债务已结清 → <b>简易注销</b>（公示系统公告《简易注销全体投资人承诺书》<b>20 日</b>，期满无异议 20 日内申请）；要清算的走<b>一般注销</b>（解散决议 → 清算组公示 → <b>债权人公告 45 日</b> → 清算报告）。</li>
+            <li><b>顺序铁律：税务在前。</b>先清税再注销登记；<b>未办过涉税事宜、或未领用发票且无欠税罚款的，免办清税证明</b>，可直接申请简易注销。</li>
+            <li><b>承诺书不是白签的：</b>简易注销承诺「无债务」不实的，股东对注销前的债务承担<b>连带责任</b>；被列经营异常、股权冻结、有分支机构未注销的<b>不适用简易</b>。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <div class="card tr-card tr-steps-card" id="zx-steps-card">
+      <div class="tr-card-head">
+        <div><p class="tr-eyebrow2">照着做</p><h2 id="anStepsTitle">5 步干净退场</h2></div>
+        <div class="tr-steps-tools"><button class="tr-textbtn" type="button" id="zxExpand">全部展开</button><button class="tr-textbtn" type="button" id="zxCollapse">全部收起</button></div>
+      </div>
+
+      <!-- 第 1 步 -->
+      <details class="tr-step" id="zx-s1" data-step="1" open>
+        <summary><span class="tr-step-no">1</span><span class="tr-step-t"><strong>对号入座：你的情况走哪条路？</strong><small>简易还是一般 → 有尾巴先补什么</small></span><span class="tr-step-tags"><span class="tr-tag">约 3 分钟</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" href="https://www.gsxt.gov.cn/index.html" target="_blank" rel="noopener noreferrer">国家企业信用信息公示系统 ↗</a>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+          </div>
+
+          <!-- 还没勾情况：直接在这里点选（可多选） -->
+          <div data-item="none">
+            <div class="an-quickpick" role="group" aria-label="点选你的注销情况（可多选）">
+              <span class="an-quickpick-lb">👇 你的情况？符合的都点上（可多选，选完自动判定走哪条路）：</span>
+              <span class="an-quickpick-btns">
+                <button type="button" class="an-chip an-chip-add" data-add-item="noclose">没开张（没实际经营）</button>
+                <button type="button" class="an-chip an-chip-add" data-add-item="noinv">没领过发票</button>
+                <button type="button" class="an-chip an-chip-add" data-add-item="notax">没欠税没罚款</button>
+                <button type="button" class="an-chip an-chip-add" data-add-item="nosocial">员工社保已结清</button>
+                <button type="button" class="an-chip an-chip-add" data-add-item="nodebt">货款借款都结清了</button>
+                <button type="button" class="an-chip an-chip-add" data-add-item="allhere">执照印章账本都找得到</button>
+              </span>
+            </div>
+            <p class="an-empty-note">选好后这里会显示<b>路径判定</b>（简易 / 一般 / 先补什么），第 2 步会列出按你情况合并好的办理要点——重复的只说一次。</p>
+          </div>
+
+          <!-- 单项说明（只显示所选情况） -->
+          <div data-item="noclose" hidden>
+            <p><b>「没开张」＝领照后没有实际经营。</b>这是注销最快的情况：<span data-board-only="individual">个体户走简易注销<b>免公示、免承诺书</b>，登记机关推送税务等部门 10 日内无异议直接办；</span><span data-board-only="company" hidden>公司走简易注销，公示 20 日后申请，<b>未办过涉税事宜的免办清税证明</b>；</span>税务那头没报过税、没领过票，基本不用补什么。</p>
+            <div class="tr-tip"><b>注意：</b>只要开过一张发票、报过一次税、雇佣过员工交过社保，就不算「没开张」，按对应情况补齐材料。</div>
+          </div>
+          <div data-item="noinv" hidden>
+            <p><b>「没领过发票」（含去税务局代开）。</b>这意味着税务端没有票种核定和发票结存：<span data-board-only="individual">个体户清税很轻；</span><span data-board-only="company" hidden>公司只要同时无欠税（滞纳金）罚款、无其他未办结涉税事项，<b>免予到税务部门单独办清税证明</b>，可直接申请简易注销；</span>即使办过税务登记也能走「免清税」通道。</p>
+            <div class="tr-tip"><b>注意：</b>数电票没有纸质票要缴销；如果领过税控盘 / UKey 或纸质发票，先缴销再注销。</div>
+          </div>
+          <div data-item="notax" hidden>
+            <p><b>「没欠税没罚款」＝无欠税（滞纳金）、无罚款、无未办结涉税事项。</b>这是走<b>简易注销</b>的硬条件之一，也是免办清税证明的前提之一。</p>
+            <div class="tr-tip"><b>自查方法：</b>电子税务局 →【我要查询】看欠税信息、未申报记录；有未申报月份的先去补申报（03 税务申报板块有算例），补完再回来。</div>
+          </div>
+          <div data-item="nosocial" hidden>
+            <p><b>「员工社保已结清」＝没有欠缴的社保费，员工手续已办完。</b>有员工的注销前要结清社保费、处理完员工工资和补偿（这条是《市场主体登记管理条例》里简易注销的法定条件之一）。</p>
+            <div class="tr-tip"><b>没结清的：</b>先结清社保费用，再办注销；社保 / 公积金单位账户的注销放在第 5 步收尾一起做。</div>
+          </div>
+          <div data-item="nodebt" hidden>
+            <p><b>「货款借款都结清了」＝没有未清偿的债权债务。</b>这是简易注销的核心条件；没结清的要先还清或与债权人达成书面一致。</p>
+            <div class="tr-warn"><b>有债务别硬走简易：</b>公司简易注销承诺「无债务」不实的，股东对注销前的债务承担<b>连带责任</b>；有债务纠纷、被告或正在被立案调查的，直接找会计公司或律师，走一般程序或诉讼处理。</div>
+          </div>
+          <div data-item="allhere" hidden>
+            <p><b>「执照印章账本都找得到」＝材料齐、好收尾。</b>注销登记要<b>缴回纸质执照正、副本</b>；账簿、记账凭证等涉税资料按《税收征收管理法》要<b>保存 10 年</b>，不能擅自销毁。</p>
+            <div class="tr-tip"><b>执照遗失的也能办：</b>在公示系统做执照作废声明（或按当地要求公告），再办注销；流程见 01 板块「纸质执照遗失」。</div>
+          </div>
+
+          <!-- 多选合并：勾了 2 项及以上 → 路径判定 + 合并要点 -->
+          <div data-item="multi" hidden>
+            <div class="an-multi-head" id="zxMultiHead"></div>
+            <div id="zxMultiItems"></div>
+            <div id="zxMultiMats"></div>
+            <div id="zxMultiWarns"></div>
+            <div class="tr-warn"><b>顺序铁律：</b>不管走哪条路，都是<b>先税务、后工商</b>：清税（或免办清税）→ 注销登记 → 银行、印章、社保收尾。顺序反了会被登记机关退回。</div>
+          </div>
+
+          <div class="an-inline-add" id="zxInlineAdd" hidden></div>
+
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/cancel/s1-path.jpg" data-hd="assets/hd/cancel/s1-path.webp" loading="lazy" alt="注销一件事路径选择界面示意：没开张或无债权债务走简易注销，普通情形走一般注销，复杂情形咨询会计公司"><figcaption><b>注销路径长这样：</b>政务网「注销一件事」会按你的情况推荐简易 / 一般路径；个体户简易免公示，公司简易公示 20 日（界面示意图）</figcaption></figure>
+          </div>
+          <div class="an-nextrow an-nextrow-s1">
+            <button type="button" class="btn-blue" id="zxS1Next" data-jump="2">下一步：清税申报（第 2 步）↓</button>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn zx-done-btn" data-step="1">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 2 步 -->
+      <details class="tr-step" id="zx-s2" data-step="2">
+        <summary><span class="tr-step-no">2</span><span class="tr-step-t"><strong>清税申报：先把税务的尾巴清干净</strong><small>没报的补报、欠的补缴；符合条件免办清税证明</small></span><span class="tr-step-tags"><span class="tr-tag">约 20–40 分钟</span><span class="tr-tag must">最关键</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" data-prov-link="tax" data-dyn-text="1" href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">电子税务局（先选省直达） ↗</a>
+          </div>
+          <div class="tr-warn"><b>顺序铁律：税务注销在前，工商注销在后。</b>没清税就提交注销登记，会被退回。</div>
+          <ol class="an-list">
+            <li><b>自查三件事：</b>登录电子税务局 →【我要查询】：① 有没有<b>未申报</b>的月份（有 → 先补申报，怎么报看 03 板块）；② 有没有<b>欠税、滞纳金、罚款</b>（有 → 补缴）；③ <b>发票结存</b>（数电票没有纸质票要缴销；领过税控盘 / UKey、纸质发票的先缴销）。</li>
+            <li><b>办清税申报：</b>搜「<b>清税申报</b>」（部分省叫「注销税务登记」）→ 按提示提交 → 系统核验通过后<b>开具清税证明</b>。<span data-board-only="individual">个体户还要把<b>经营所得个税</b>的汇算清缴 / 清算申报办完（自然人电子税务局）。</span></li>
+            <li><b>能免办的情形：</b>未办理过涉税事宜，或办理过涉税事宜但<b>未领用发票（含代开）、无欠税（滞纳金）及罚款、无其他未办结涉税事项</b>的——<b>免予到税务部门单独办清税证明</b>，直接进第 4 步申请注销，清税信息由部门共享核验。</li>
+            <li><b>有员工的：</b>结清社保费（02 板块「有员工」处讲了在哪报）；社保 / 公积金账户注销放到第 5 步收尾。</li>
+          </ol>
+          <div class="tr-tip"><b>清税证明不用自己送：</b>市场监管登记机关与税务已共享清税信息，注销登记时<b>一般不用交纸质清税证明</b>，系统自动核验。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/cancel/s3-tax.jpg" data-hd="assets/hd/cancel/s3-tax.webp" loading="lazy" alt="电子税务局清税申报界面示意：未申报记录、欠税罚款、发票结存逐项核验，开具清税证明"><figcaption><b>清税申报长这样：</b>未申报、欠税、发票结存逐项核验，全绿后开清税证明；未领票且无欠税的免办（界面示意图）</figcaption></figure>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn zx-done-btn" data-step="2">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 3 步 -->
+      <details class="tr-step" id="zx-s3" data-step="3">
+        <summary><span class="tr-step-no">3</span><span class="tr-step-t"><strong>公示 / 公告：公司要公示，个体户简易免公示</strong><small>简易 20 天承诺书公告 · 一般 45 天债权人公告</small></span><span class="tr-step-tags"><span class="tr-tag">公示 20 / 45 天</span><span class="tr-tag must">公司必办</span></span></summary>
+        <div class="tr-step-body">
+          <div data-board-only="individual">
+            <p><b>个体户简易注销：不需要公示、不需要承诺书。</b>「两证整合」后设立的个体工商户，直接进第 4 步提交注销登记，登记机关把申请<b>推送税务等部门，10 日内没有异议就直接办注销</b>。</p>
+            <div class="tr-tip"><b>个体户什么时候要走一般程序？</b>被吊销营业执照、责令关闭、撤销，或被列入经营异常名录的，<b>不适用简易注销</b>；有债务纠纷的先解决债务。这些复杂情形建议直接找会计公司或律师，别自己硬办。</div>
+          </div>
+          <div data-board-only="company" hidden>
+            <p><b>公司简易注销（公示 20 天）：</b>登录国家企业信用信息公示系统 →【企业信息填报】→【注销公告填报】→ 选<b>「简易注销公告填报」</b>→ 下载《简易注销全体投资人承诺书》→ <b>全体投资人</b>签字 → 上传发布，<b>公示期 20 日</b>。</p>
+            <ol class="an-list">
+              <li><b>公示期内：</b>利害关系人可通过公示系统「异议留言」提出异议；<b>公示后不得从事与注销无关的经营活动</b>。</li>
+              <li><b>公示期满无异议：</b>在期满之日起 <b>20 日内</b>向登记机关申请注销（有特殊情况的宽展期最长不超过 30 日，最晚公示期满 50 日内办）。</li>
+              <li><b>有人提异议：</b>按异议内容处理（债务、税务等）；处理完可重新公示，或转一般程序；承诺书文字、形式不规范的，补正后受理，<b>不用重新公示</b>。</li>
+              <li><b>公司一般注销（要清算的）：</b>股东会决议解散（代表 <b>2/3 以上表决权</b>股东通过）→ 公示<b>解散事由</b> → 成立清算组并公示 → 发布<b>债权人公告（45 日）</b>（公示系统发布，免交报纸）→ 清理债权债务、编制清算报告（股东会确认）。较复杂，<b>建议找会计公司</b>。</li>
+            </ol>
+            <div class="tr-warn"><b>这些情况不适用简易注销：</b>被列入经营异常名录、股权（财产份额）被冻结 / 出质 / 动产抵押、所属非法人分支机构未办理注销登记、被吊销或责令关闭等——异常状态消失后可再公示申请简易，或走一般程序。</div>
+            <div class="tr-shots one">
+              <figure class="tr-shot"><img src="assets/cancel/s2-gsxt.jpg" data-hd="assets/hd/cancel/s2-gsxt.webp" loading="lazy" alt="国家企业信用信息公示系统简易注销公告填报界面示意：下载承诺书、全体投资人签署上传、公示期20日"><figcaption><b>简易注销公告长这样：</b>下载承诺书 → 全体投资人签字上传 → 公示 20 日 → 期满无异议申请注销（界面示意图）</figcaption></figure>
+            </div>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn zx-done-btn" data-step="3">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 4 步 -->
+      <details class="tr-step" id="zx-s4" data-step="4">
+        <summary><span class="tr-step-no">4</span><span class="tr-step-t"><strong>提交注销登记，缴回执照</strong><small>政务网「注销一件事」或登记系统全程网办</small></span><span class="tr-step-tags"><span class="tr-tag">约 20 分钟＋3 个工作日</span><span class="tr-tag must">必办</span></span></summary>
+        <div class="tr-step-body">
+          <div class="an-linkbar">
+            <span class="an-linkbar-lb">快捷直达：</span>
+            <a class="an-ext-link" href="https://gjzwfw.www.gov.cn/" target="_blank" rel="noopener noreferrer">国家政务服务平台 ↗</a>
+            <a class="an-ext-link" href="https://www.gsxt.gov.cn/index.html" target="_blank" rel="noopener noreferrer">国家企业信用信息公示系统 ↗</a>
+          </div>
+          <div class="tr-tip"><b>入口在哪：</b>本省政务服务网搜「<b>注销登记</b>」或「<b>企业注销一件事</b>」专区；手机可用本省政务 App / 小程序（部分省支持）。「一件事」专区可把<b>执照、税务、社保、银行预约</b>并联办理，一次申请、一表填报。</div>
+          <ol class="an-list">
+            <li><b>登录：</b><span data-board-only="company">公司用法定代表人 / 联络员账号（电子营业执照或政务 App）登录。</span><span data-board-only="individual">个体户用<b>经营者本人</b>账号登录。</span></li>
+            <li><b>填申请：</b>选注销程序（<span data-board-only="company">简易 / 普通</span><span data-board-only="individual">简易</span>）→ 申请书<b>系统自动生成</b>、不用盖章 → 清税信息<b>部门共享自动核验</b>，一般免交纸质清税证明。</li>
+            <li><b>传材料 → 实名 → 电子签名 → 提交：</b>按系统提示扫脸实名；<span data-board-only="company">简易程序附公告页关联的承诺书；普通程序另附解散决议、清算报告、债权人公告（公示系统发布过的免交报纸）。</span></li>
+            <li><b>缴回执照：</b>已领纸质执照正、副本的要缴回；电子营业执照在核准注销后<b>自动失效</b>。</li>
+            <li><b>等审核：</b>材料齐全当场或 <b>3 个工作日内</b>办结（复杂可再延 3 个工作日）；被退回按「驳回原因」改完重交。<span data-board-only="individual">个体户简易注销：登记机关推送税务等部门，<b>10 日内无异议直接核准</b>。</span></li>
+          </ol>
+          <div class="tr-tip"><b>注销前把存货处理掉：</b>仓库里的货卖出或分配给股东，一般<b>视同销售</b>，要按市场价申报纳税，别当废品直接扔；存货多、有留抵税额的，先找会计公司算清楚再动。</div>
+          <div class="tr-shots one" data-board-only="individual">
+            <figure class="tr-shot"><img src="assets/cancel/s4-ind.jpg" data-hd="assets/hd/cancel/s4-ind.webp" loading="lazy" alt="个体工商户注销登记申请界面示意：注销原因、清税信息自动核验、材料清单"><figcaption><b>个体户注销登记长这样：</b>申请书自动生成，清税信息共享免交纸质，简易程序推送税务 10 日无异议直接办（界面示意图）</figcaption></figure>
+          </div>
+          <div class="tr-shots one" data-board-only="company" hidden>
+            <figure class="tr-shot"><img src="assets/cancel/s4-co.jpg" data-hd="assets/hd/cancel/s4-co.webp" loading="lazy" alt="企业注销登记申请界面示意：简易程序与普通程序选择，公告期核验，材料清单"><figcaption><b>公司注销登记长这样：</b>选简易 / 普通程序，简易的公告期自动关联核验，普通程序另传清算材料（界面示意图）</figcaption></figure>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn zx-done-btn" data-step="4">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <!-- 第 5 步 -->
+      <details class="tr-step" id="zx-s5" data-step="5">
+        <summary><span class="tr-step-no">5</span><span class="tr-step-t"><strong>收尾别漏这几件，确认状态变「注销」</strong><small>银行、印章、社保、许可证、商标、商户号</small></span><span class="tr-step-tags"><span class="tr-tag">约 1 小时＋</span><span class="tr-tag must">必看</span></span></summary>
+        <div class="tr-step-body">
+          <ol class="an-list">
+            <li><b>银行对公账户销户（开了户的）：</b>带注销通知书 / 核准文书、经营者（法定代表人）身份证、印鉴去开户银行办销户；不销户可能继续产生账户管理费。<b>销户前公户余额先处理：</b>直接转给老板个人属于「无合理理由转私户」，税务上按<b>股息红利代扣 20% 个税</b>；合规路径（发工资、报销、还借款、分红）见 01 板块「公司特别注意」。</li>
+            <li><b>印章缴销 / 销毁（刻过章的）：</b>按当地公安备案要求缴销或自行销毁公章、财务章；别留着旧章，防止被冒用。</li>
+            <li><b>社保 / 公积金单位账户注销（开过户的）：</b>结清费用后办理注销登记。</li>
+            <li><b>许可证注销：</b>食品经营许可证、烟草专卖零售许可证等一并注销，避免证被占用或后续找麻烦。</li>
+            <li><b>名下有商标的：</b>商标在主体注销后<b>仍然有效</b>，但放着不管可能因「连续三年不使用」被别人申请撤销；打算继续用的，注销前先把商标<b>转让</b>到经营者 / 股东个人或其他主体名下（要办转让手续，建议找商标代理或会计公司）。</li>
+            <li><b>确认办完：</b>到<b>国家企业信用信息公示系统</b>搜自己的名称，登记状态显示「<b>注销</b>」才算干净退场；账簿、记账凭证等涉税资料<b>保存 10 年</b>，别扔；<b>微信支付 / 支付宝等商户号（商家收款）</b>要主动注销——先<b>提现清余额</b>，再在商户平台申请注销；绑定执照的平台店铺同步闭店、解绑收款码。</li>
+          </ol>
+          <div class="tr-warn"><b>不注销、放任不管的后果：</b>① 不报年报 → 列入经营异常名录 → 罚款；② 长期不经营会被<b>吊销</b>——吊销不等于注销，<b>债权债务还在</b>，还被吊销的法定代表人 <b>3 年内不能再当其他公司的董事、监事、高管</b>，影响再创业、贷款、投标；③ 税务长期不申报变「非正常户」，再办新执照会被卡。注销才是唯一干净的退场。</div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/cancel/s5-after.jpg" data-hd="assets/hd/cancel/s5-after.webp" loading="lazy" alt="注销收尾事项清单示意：银行销户、印章缴销、社保公积金注销、许可证注销"><figcaption><b>收尾清单：</b>银行、印章、社保公积金、许可证四件事按实际情况逐项处理，一件事专区可并联办（界面示意图）</figcaption></figure>
+          </div>
+          <div class="tr-shots one">
+            <figure class="tr-shot"><img src="assets/cancel/s5-state.jpg" data-hd="assets/hd/cancel/s5-state.webp" loading="lazy" alt="公示系统查询结果显示注销状态示意：登记状态注销、注销日期、注销公告"><figcaption><b>最终确认：</b>公示系统状态变「注销」＝市场监管办结；个体户同样在此查询（界面示意图）</figcaption></figure>
+          </div>
+          <div class="an-nextrow">
+            <button type="button" class="btn-blue" data-zx-go="tax-reg">去 02 税务登记 · 注销前要补申报先去补 →</button>
+            <button type="button" class="btn-blue" data-zx-go="tax-filing">去 03 税务申报 · 看补申报算例 →</button>
+          </div>
+          <div class="step-done no-print"><button type="button" class="step-done-btn zx-done-btn" data-step="5">标记为已完成</button></div>
+        </div>
+      </details>
+
+      <div class="an-backtop-row"><a class="an-backtop-link" id="zxBackTop">↑ 回顶部换主体 / 换省份</a></div>
+    </div>
+
+    <section class="card tr-fold" id="zx-special">
+      <details>
+        <summary><span><strong>特殊情况</strong><small>复杂情形一句话看懂：拿不准找会计公司 / 律师</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <p><b>执照被吊销了</b></p>
+          <ul>
+            <li>吊销 ≠ 注销：债务还在，法定代表人受任职限制。吊销转注销要走清算流程（成立清算组、公告、清税），<b>复杂、强烈建议找会计公司或律师</b>，别自己硬办。</li>
+          </ul>
+          <p><b>被列入经营异常名录</b></p>
+          <ul>
+            <li>不适用简易注销。先处理异常（补年报、变地址）申请<b>移出异常（信用修复，免费，流程见 04 板块）</b>，恢复正常后再走简易注销；着急关店的走一般程序。</li>
+          </ul>
+          <p><b>有没结清的债务 / 正在打官司</b></p>
+          <ul>
+            <li>先还清或达成书面和解再注销；公司走一般注销（45 日公告 + 清算报告）；有纠纷的找律师，简易注销承诺不实股东要承担连带责任。</li>
+          </ul>
+          <p data-board-only="company"><b>股东失联 / 不配合签字</b></p>
+          <ul data-board-only="company" hidden>
+            <li>简易注销要<b>全体投资人</b>签承诺书，失联就签不了：只能走一般程序（股东会按章程和《公司法》表决），涉及僵局的找律师。</li>
+          </ul>
+          <p><b>有分公司 / 分支机构</b></p>
+          <ul>
+            <li><b>先把分支机构注销掉</b>，再注销主体（总公司）；个体户没有分支机构问题。</li>
+          </ul>
+          <p><b>做出口、外贸（有海关登记 / 进出口经营权）</b></p>
+          <ul>
+            <li>不在本页服务范围内：涉及出口退（免）税清算、海关登记注销，<b>直接找会计公司或代账公司办理</b>。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="zx-faq">
+      <details>
+        <summary><span><strong>老板最常问的 8 个问题</strong><small>点开看短答案</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <div class="tr-faq-grid">
+            <div class="tr-faq"><strong>注销要多久？</strong><p><span data-board-only="individual">个体户简易注销最快：提交后税务等部门 10 日内无异议直接核准。</span><span data-board-only="company" hidden>公司简易注销：公示 20 日＋期满 20 日内申请＋登记 3 个工作日；一般注销另加 45 日债权人公告和清算时间。</span>有欠税、未申报要先补，时间另算。</p></div>
+            <div class="tr-faq"><strong>注销收费吗？</strong><p>市场监管注销登记<b>不收费</b>，清税也不收费。会花钱的通常是找代办 / 会计公司的服务费、公告登报（用公示系统发布免报纸）。</p></div>
+            <div class="tr-faq"><strong>店不开了，执照放着不管行不行？</strong><p>不行：不报年报列经营异常、有罚款；长期不经营会被<b>吊销</b>——吊销不等于注销，债务还在，法定代表人 3 年内不能当其他公司的董监高，影响再创业、贷款。税务不申报还会变「非正常户」。</p></div>
+            <div class="tr-faq"><strong>简易注销公示期有人提异议怎么办？</strong><p><span data-board-only="company">按异议内容处理（多半是债务、税务没结清）；处理完可以重新公示，或转一般程序。承诺书文字、形式不规范被提异议的，补正后受理，不用重新公示。</span><span data-board-only="individual" hidden>个体户简易注销不需要公示，登记机关推送税务等部门 10 日内无异议直接办；税务等部门有异议的按提示处理。</span></p></div>
+            <div class="tr-faq"><strong>有欠税、罚款还能注销吗？</strong><p>能，但要<b>先补缴</b>：把欠税、滞纳金、罚款结清，未申报的补申报，再办清税和注销；确实一次性缴不动的，先和主管税务机关沟通分期方案，拿不准找会计公司。</p></div>
+            <div class="tr-faq"><strong>简易注销和一般注销走哪条快？</strong><p><span data-board-only="individual">个体户符合无债权债务条件的，简易注销最快（免公示，10 日左右）。</span><span data-board-only="company" hidden>公司无债务的简易注销（约 20 天公示＋几天登记）远快于一般注销（45 天公告＋清算）；但有债务的必须走一般，硬走简易要担连带责任。</span></p></div>
+            <div class="tr-faq"><strong>注销后，发票、账本、旧章怎么处理？</strong><p>数电票没有纸质票要缴销；领过税控设备 / 纸质票的注销前缴销。账簿、记账凭证等涉税资料<b>保存 10 年</b>，不能擅自销毁；旧章按规定缴销或销毁，别留着。</p></div>
+            <div class="tr-faq"><strong>税务注销完了，工商拖着不办会有问题吗？</strong><p>会：清税只是税务那边结清，执照在市场监管那边还是「<b>存续</b>」状态，照样要报年报，拖久了可能被列入经营异常甚至吊销；拿到清税结果后尽快办注销登记，别当成「已经办完了」。</p></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card tr-fold" id="zx-policy">
+      <details>
+        <summary><span><strong>政策依据与官方链接</strong><small>仅供核对原文，办注销不用看</small></span><span class="tr-fold-hint">展开</span></summary>
+        <div class="tr-fold-inner">
+          <ul>
+            <li><b>《企业注销指引（2025年修订）》</b>（市场监管总局等六部门公告，2025-12 发布）：简易注销公示 20 日、免办清税情形、个体户简易注销免公示、一般注销清算流程。原文：<a href="https://www.gov.cn/zhengce/zhengceku/202512/content_7053238.htm" target="_blank" rel="noopener" data-ext="1">中国政府网 ↗</a></li>
+            <li><b>《市场主体登记管理条例》第 31、33 条</b>：简易注销条件（未发生债权债务或已清偿完结，并结清费用、工资、社保、补偿金、税款）；个体户简易程序无需公示，推送税务等部门 10 日内无异议直接办理。原文：<a href="https://gjzwfw.www.gov.cn/fwmh/item/item_113304003136238310300013100400001.do" target="_blank" rel="noopener" data-ext="1">国家政务服务平台 ↗</a></li>
+            <li data-board-only="individual"><b>《个体工商户注销登记提交材料规范（2026年版）》</b>：申请书＋清税证明材料（部门共享免纸质）；简易程序只交申请书和经办人身份证明；缴回执照正副本。原文：<a href="http://amr.xizang.gov.cn/content/clgf/69fdb13ee4b092dcf7455dfa.htm" target="_blank" rel="noopener" data-ext="1">西藏自治区市场监管局 ↗</a></li>
+            <li data-board-only="company" hidden><b>《公司注销登记提交材料规范（2026年版）》</b>：普通程序（解散决议、清算报告、债权人公告 45 日、清税证明）、简易程序（申请书＋公示满 20 日的全体投资人承诺书）。原文：<a href="https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/fea7d6eeedbe4701b4df0ed3069b8d00.pdf" target="_blank" rel="noopener" data-ext="1">市场监管总局 PDF ↗</a></li>
+            <li><b>官方查询 / 办理工具</b>：<a href="https://www.gsxt.gov.cn/index.html" target="_blank" rel="noopener" data-ext="1">国家企业信用信息公示系统（公告、状态查询）↗</a>；<a href="https://gjzwfw.www.gov.cn/" target="_blank" rel="noopener" data-ext="1">国家政务服务平台（注销一件事）↗</a></li>
+          </ul>
+          <p class="an-note">各省注销「一件事」专区入口、公告填报菜单名称略有差异，以本省实际页面为准；是否处罚、税额核定以主管机关认定为准。个体户「两证整合」前设立的按当地窗口口径办理。</p>
+        </div>
+      </details>
+    </section>
+
+  </div>
+</section>
+
 <!-- ======================= 其余待填充板块容器 ======================= -->
 <section class="module-view" id="placeholderView" data-module-view="placeholder" aria-label="业务板块框架" hidden></section>
 
@@ -2452,7 +2785,7 @@
   <div class="footer-inner">
     <div class="footer-brand"><strong>轻税算</strong><span>经营主体办事指南与税费测算</span></div>
     <p class="footer-disclaimer">登记政策与测算结果仅供办事准备、经营预算和申报准备参考，不构成税务鉴证、法律意见或任何“包过”承诺。政策可能调整，办理与申报前请以登记机关、主管税务机关最新口径为准。本工具不提供虚开发票、买卖发票、隐瞒收入或拆分收入等违规方案。</p>
-    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v4.2</p>
+    <p class="footer-meta">政策口径：2026-12 · 本地离线计算 · 版本 v4.3</p>
   </div>
 </footer>
 
